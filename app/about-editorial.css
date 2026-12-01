@@ -223,3 +223,13 @@
 @media (prefers-reduced-motion: reduce) {
   .about-editorial *, .about-editorial *::before, .about-editorial *::after { animation: none !important; transition: none !important; }
 }
+
+/* Toolkit: two rows on desktop so the added tools fit */
+@media (min-width: 1001px) {
+  .about-editorial .toolkit-groups { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 32px; }
+  .about-editorial .toolkit-group:nth-child(1) { grid-column: span 2; }
+  .about-editorial .toolkit-group:nth-child(2) { grid-column: span 1; }
+  .about-editorial .toolkit-group:nth-child(3) { grid-column: span 3; }
+  .about-editorial .toolkit-group:nth-child(4) { grid-column: span 2; border-left: 0; padding-left: 0; }
+  .about-editorial .toolkit-group:nth-child(5) { grid-column: span 4; }
+}

@@ -1,0 +1,14 @@
+{
+  "runtime": "production preview on port 4178",
+  "finiteLineAnimation": {
+    "duration": "1.1s",
+    "iterations": 1
+  },
+  "keyboardPause": {
+    "lineAnimation": "none",
+    "mode": "paused",
+    "paused": "true"
+  },
+  "osReducedMotion": "CSS/source inspection; OS preference not changed",
+  "keyboardResumeDownload": "C:/Users/warre/Downloads/Sean_Villanueva_Resume (3).docx"
+}

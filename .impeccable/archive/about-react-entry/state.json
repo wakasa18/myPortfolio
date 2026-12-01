@@ -1,0 +1,351 @@
+{
+  "tool": "build-phase",
+  "version": 2,
+  "startedAt": "2026-10-27T05:53:42.608Z",
+  "comp": ".impeccable/mocks/about-journey.png",
+  "direction": "none",
+  "breakpoint": "1536x1024",
+  "artifact": "components/ui/about-section.tsx",
+  "phase": "hero",
+  "phases": {
+    "comps": {
+      "status": "closed",
+      "openedAt": "2026-10-27T05:53:42.608Z",
+      "closedAt": "2026-10-27T05:59:56.542Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "3 comps, 1 approved",
+        "approved": ".impeccable/mocks/about-journey.png",
+        "at": "2026-10-27T05:59:56.541Z"
+      },
+      "forced": null
+    },
+    "spec": {
+      "status": "closed",
+      "openedAt": "2026-10-27T05:59:56.542Z",
+      "closedAt": "2026-10-27T06:03:23.111Z",
+      "attempts": 3,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "22 regions, 0 plates, 16 text regions measured",
+        "at": "2026-10-27T06:03:23.111Z"
+      },
+      "forced": null
+    },
+    "plates": {
+      "status": "closed",
+      "openedAt": "2026-10-27T06:03:23.111Z",
+      "closedAt": "2026-10-27T06:10:26.985Z",
+      "attempts": 2,
+      "notes": [
+        {
+          "at": "2026-10-27T06:07:14.702Z",
+          "text": "User chose about-journey.png in the direct composition question. The five-item semantic plan review is open at http://127.0.0.1:59455/ (revision ed6f661d114f1f79883f66a664eea7315e8f8bd28441778a0b4e5be81ca18f51). Existing Manrope/DM Sans/Georgia typography is user-pinned; catalog-only font ranking is unavailable in a browser. No production UI changes have been made while plan acceptance is pending."
+        }
+      ],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no plates owed",
+        "at": "2026-10-27T06:10:26.975Z"
+      },
+      "forced": null
+    },
+    "hero": {
+      "status": "open",
+      "openedAt": "2026-10-27T06:10:26.985Z",
+      "closedAt": null,
+      "attempts": 3,
+      "notes": [
+        {
+          "at": "2026-10-27T06:27:11.542Z",
+          "text": "Plan approval is verified. The first isolated real-component capture scores 82% overall but retains geometry findings. The background consists of two exact circular borders, a flat shape system approved as code; replacing its SVG wrapper with CSS borders preserves that geometry and avoids the checker's blanket large-SVG illustration false positive. Manrope/DM Sans/Georgia remain the pinned existing faces."
+        }
+      ],
+      "gate": {
+        "ok": false,
+        "reasons": [
+          "region availability is missing (detail 0%, structure 72%): the comp shows material the build does not",
+          "control resume-action drifts to 60% (structure 75%, color 73%): open .impeccable/review/diff/hero/regions/resume-action.png and compare its lettering and visible shape separately; use the measured readings and preserve the region's control classification"
+        ],
+        "regionReasons": {
+          "availability": [
+            "region availability is missing (detail 0%, structure 72%): the comp shows material the build does not"
+          ],
+          "resume-action": [
+            "control resume-action drifts to 60% (structure 75%, color 73%): open .impeccable/review/diff/hero/regions/resume-action.png and compare its lettering and visible shape separately; use the measured readings and preserve the region's control classification"
+          ]
+        },
+        "summary": "hero 86% (match)",
+        "score": 0.8597,
+        "verdict": "match",
+        "report": ".impeccable/review/diff/hero/report.json",
+        "sideBySide": "C:/videoplayerrr/MyPortfolio/.impeccable/review/diff/hero/side-by-side.png",
+        "worst": [
+          "availability missing 51%",
+          "resume-action drift 60%"
+        ],
+        "worstIds": [
+          "availability",
+          "resume-action"
+        ],
+        "worstCrops": [
+          {
+            "id": "availability",
+            "verdict": "missing",
+            "score": {
+              "overall": 0.5125,
+              "structure": 0.7158,
+              "color": 0.6183,
+              "colorIntersection": 0.3625,
+              "paletteMatch": 0.756,
+              "detail": 0,
+              "detailRaw": 0.066,
+              "detailAdded": 0.3854,
+              "bands": 0
+            },
+            "file": ".impeccable/review/diff/hero/regions/availability.png"
+          },
+          {
+            "id": "resume-action",
+            "verdict": "drift",
+            "score": {
+              "overall": 0.5973,
+              "structure": 0.7453,
+              "color": 0.7289,
+              "colorIntersection": 0.6157,
+              "paletteMatch": 0.7899,
+              "detail": 0.034,
+              "detailRaw": 0.1851,
+              "detailAdded": 0.3021,
+              "bands": 0.2
+            },
+            "file": ".impeccable/review/diff/hero/regions/resume-action.png"
+          }
+        ],
+        "advisories": [
+          "(advisory, above the 72% bar; fix in the polish pass before responsive) 6 readings:",
+          "  text availability: cap height 11.5px in the build, 31.5px in the comp (-63%); set font-size so the cap height renders at 31.5px",
+          "  text education-school: the face renders 31% lighter than the comp's (ink density 0.52 vs 0.75); raise a weight step or use the ranked face",
+          "  text project-bio: the face renders 50% heavier than the comp's (ink density 0.61 vs 0.41); drop a weight step or use the ranked face",
+          "  text availability: ink is #c4d9d7 in the build, #3f5951 in the comp; use the comp's colour",
+          "  control resume-action: its rule sits 1px into the box in the comp and 46px in the build (+45px), so the strip is taller than the comp's; match the height, not only the position",
+          "  chrome frontend-tools: its rule sits 33px into the box in the comp and 39px in the build (+6px), so the strip is taller than the comp's; match the height, not only the position"
+        ],
+        "regionVerdicts": {
+          "about-ground": "match",
+          "about-label": "drift",
+          "intro-heading": "drift",
+          "intro-role": "drift",
+          "education-heading": "drift",
+          "education-line": "drift",
+          "degree-title": "drift",
+          "education-school": "drift",
+          "education-period": "drift",
+          "period-label": "drift",
+          "education-year": "drift",
+          "year-label": "drift",
+          "education-section": "drift",
+          "section-label": "drift",
+          "intro-bio": "drift",
+          "project-bio": "drift",
+          "resume-action": "drift",
+          "availability": "missing",
+          "toolkit-heading": "drift",
+          "backend-tools": "drift",
+          "database-tools": "drift",
+          "frontend-tools": "drift"
+        },
+        "at": "2026-10-27T06:30:18.249Z"
+      },
+      "forced": null,
+      "readingsSeen": {
+        "text availability: letter-spacing is wider than the comp's (gap 0.074 vs 0.032 of the cap height); set letter-spacing to close it by about 1px": 2,
+        "text education-school: the face renders 30% lighter than the comp's (ink density 0.52 vs 0.75); raise a weight step or use the ranked face": 2,
+        "text education-heading: ink is #b0cef2 in the build, #8391c7 in the comp; use the comp's colour": 2,
+        "text section-label: ink is #202854 in the build, #7e8ebe in the comp; use the comp's colour": 2,
+        "control resume-action: its rule sits 1px into the box in the comp and 57px in the build (+56px), so the strip is taller than the comp's; match the height, not only the position": 2,
+        "chrome backend-tools: its rule sits 34px into the box in the comp and 14px in the build (-20px), so the strip is shorter than the comp's; match the height, not only the position": 2,
+        "chrome frontend-tools: its rule sits 33px into the box in the comp and 14px in the build (-19px), so the strip is shorter than the comp's; match the height, not only the position": 2,
+        "text education-school: cap height 9.1px in the build, 15px in the comp (-39%); set font-size so the cap height renders at 15px": 1,
+        "text education-period: letter-spacing is wider than the comp's (gap 0.107 vs 0.071 of the cap height); set letter-spacing to close it by about 1px": 1,
+        "text availability: ink is #c7ddd8 in the build, #3f5951 in the comp; use the comp's colour": 1,
+        "control resume-action: its rule sits 1px into the box in the comp and 55px in the build (+54px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "chrome backend-tools: its rule sits 34px into the box in the comp and 48px in the build (+14px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "chrome frontend-tools: its rule sits 33px into the box in the comp and 48px in the build (+15px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "text availability: cap height 11.5px in the build, 31.5px in the comp (-63%); set font-size so the cap height renders at 31.5px": 1,
+        "text education-school: the face renders 31% lighter than the comp's (ink density 0.52 vs 0.75); raise a weight step or use the ranked face": 1,
+        "text project-bio: the face renders 50% heavier than the comp's (ink density 0.61 vs 0.41); drop a weight step or use the ranked face": 1,
+        "text availability: ink is #c4d9d7 in the build, #3f5951 in the comp; use the comp's colour": 1,
+        "control resume-action: its rule sits 1px into the box in the comp and 46px in the build (+45px), so the strip is taller than the comp's; match the height, not only the position": 1,
+        "chrome frontend-tools: its rule sits 33px into the box in the comp and 39px in the build (+6px), so the strip is taller than the comp's; match the height, not only the position": 1
+      },
+      "records": 1,
+      "history": [
+        {
+          "at": "2026-10-27T06:24:01.647Z",
+          "score": 0.8157,
+          "worstIds": [
+            "database-tools",
+            "backend-tools",
+            "resume-action"
+          ],
+          "blockingReasons": [
+            "region about-label is missing (detail 0%, structure 73%): the comp shows material the build does not",
+            "region toolkit-heading is missing (detail 0%, structure 77%): the comp shows material the build does not",
+            "region backend-tools is missing (detail 1%, structure 54%): the comp shows material the build does not",
+            "region database-tools is missing (detail 4%, structure 64%): the comp shows material the build does not",
+            "region resume-action (control) is contradicted (structure 73%, detail added 2%): this control differs from the comp: inspect its lettering and visible shape separately against the crop and the measured readings; preserve the region's control classification",
+            "artifact draws an illustration in inline SVG: <svg className=\"about-orbital-lines\" viewBox=\"0 0 560 560\" fill=\"none\" aria-hidden=\"...> (2 shapes, 0 chars of path data, 560px). Drawings, diagrams, notation, and leader lines are plates or belong to the plate they annotate; only icon-sized SVG (under 64px, a few paths) is code"
+          ],
+          "regionVerdicts": {
+            "about-ground": "match",
+            "about-label": "missing",
+            "intro-heading": "drift",
+            "intro-role": "drift",
+            "education-heading": "drift",
+            "education-line": "drift",
+            "degree-title": "drift",
+            "education-school": "drift",
+            "education-period": "drift",
+            "period-label": "drift",
+            "education-year": "drift",
+            "year-label": "drift",
+            "education-section": "drift",
+            "section-label": "drift",
+            "intro-bio": "drift",
+            "project-bio": "drift",
+            "resume-action": "contradicted",
+            "availability": "drift",
+            "toolkit-heading": "missing",
+            "backend-tools": "missing",
+            "database-tools": "missing",
+            "frontend-tools": "drift"
+          },
+          "artifactHash": "e1afae00490f"
+        },
+        {
+          "at": "2026-10-27T06:28:27.580Z",
+          "score": 0.8607,
+          "worstIds": [
+            "education-school",
+            "period-label",
+            "section-label"
+          ],
+          "blockingReasons": [
+            "region education-school is missing (detail 0%, structure 63%): the comp shows material the build does not",
+            "region period-label is missing (detail 0%, structure 71%): the comp shows material the build does not",
+            "region year-label is missing (detail 0%, structure 79%): the comp shows material the build does not",
+            "region section-label is missing (detail 0%, structure 72%): the comp shows material the build does not"
+          ],
+          "regionVerdicts": {
+            "about-ground": "match",
+            "about-label": "drift",
+            "intro-heading": "drift",
+            "intro-role": "drift",
+            "education-heading": "drift",
+            "education-line": "drift",
+            "degree-title": "drift",
+            "education-school": "missing",
+            "education-period": "drift",
+            "period-label": "missing",
+            "education-year": "drift",
+            "year-label": "missing",
+            "education-section": "drift",
+            "section-label": "missing",
+            "intro-bio": "drift",
+            "project-bio": "drift",
+            "resume-action": "drift",
+            "availability": "drift",
+            "toolkit-heading": "drift",
+            "backend-tools": "drift",
+            "database-tools": "drift",
+            "frontend-tools": "drift"
+          },
+          "artifactHash": "b46aa045348b"
+        },
+        {
+          "at": "2026-10-27T06:30:18.266Z",
+          "score": 0.8597,
+          "worstIds": [
+            "availability",
+            "resume-action"
+          ],
+          "blockingReasons": [
+            "region availability is missing (detail 0%, structure 72%): the comp shows material the build does not",
+            "control resume-action drifts to 60% (structure 75%, color 73%): open .impeccable/review/diff/hero/regions/resume-action.png and compare its lettering and visible shape separately; use the measured readings and preserve the region's control classification"
+          ],
+          "regionVerdicts": {
+            "about-ground": "match",
+            "about-label": "drift",
+            "intro-heading": "drift",
+            "intro-role": "drift",
+            "education-heading": "drift",
+            "education-line": "drift",
+            "degree-title": "drift",
+            "education-school": "drift",
+            "education-period": "drift",
+            "period-label": "drift",
+            "education-year": "drift",
+            "year-label": "drift",
+            "education-section": "drift",
+            "section-label": "drift",
+            "intro-bio": "drift",
+            "project-bio": "drift",
+            "resume-action": "drift",
+            "availability": "missing",
+            "toolkit-heading": "drift",
+            "backend-tools": "drift",
+            "database-tools": "drift",
+            "frontend-tools": "drift"
+          },
+          "artifactHash": "b46aa045348b"
+        }
+      ]
+    },
+    "sections": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "motion": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "responsive": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "review": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    }
+  },
+  "finish": null,
+  "sessionId": "01a17656-5b5d-7160-a42d-ecf4af17d808",
+  "plates": {}
+}

@@ -1,0 +1,176 @@
+{
+  "rangeChecks": [
+    {
+      "active": "01Point of sale",
+      "height": 850,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "02Inventory",
+      "height": 850,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "03Transaction history",
+      "height": 850,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "01Point of sale",
+      "height": 900,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "02Inventory",
+      "height": 900,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "03Transaction history",
+      "height": 900,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "01Point of sale",
+      "height": 950,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "02Inventory",
+      "height": 950,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "03Transaction history",
+      "height": 950,
+      "overflow": false,
+      "pinned": "false",
+      "stageHeight": 828,
+      "trackHeight": 828,
+      "width": 1440
+    },
+    {
+      "active": "01Point of sale",
+      "height": 1024,
+      "overflow": false,
+      "pinned": "true",
+      "stageHeight": 828,
+      "trackHeight": 2324,
+      "width": 1440
+    },
+    {
+      "active": "01Point of sale",
+      "height": 1024,
+      "overflow": false,
+      "pinned": "true",
+      "stageHeight": 828,
+      "trackHeight": 2324,
+      "width": 1440
+    },
+    {
+      "active": "02Inventory",
+      "height": 1024,
+      "overflow": false,
+      "pinned": "true",
+      "stageHeight": 828,
+      "trackHeight": 2324,
+      "width": 1440
+    }
+  ],
+  "checks": [
+    {
+      "credentials": "The live system opens to the staff sign-in page.\n\nCashier login\nUsername\ncashier\nPassword\ncashier123",
+      "height": 740,
+      "overflow": false,
+      "pinned": "false",
+      "previews": [
+        "block",
+        "block",
+        "block"
+      ],
+      "tables": [
+        {
+          "parent": 247,
+          "width": 247
+        },
+        {
+          "parent": 247,
+          "width": 247
+        }
+      ],
+      "width": 320
+    },
+    {
+      "active": "01Point of sale",
+      "credentials": "The live system opens to the staff sign-in page.\n\nCashier login\nUsername\ncashier\nPassword\ncashier123",
+      "height": 1024,
+      "overflow": false,
+      "pinned": "true",
+      "width": 1536
+    },
+    {
+      "action": "PageDown from first chapter",
+      "active": "02Inventory",
+      "height": 1024,
+      "loginVisible": true,
+      "pinned": "true",
+      "scrollY": 4111,
+      "stageTop": 112,
+      "width": 1440
+    },
+    {
+      "credentials": "The live system opens to the staff sign-in page.\n\nCashier login\nUsername\ncashier\nPassword\ncashier123",
+      "height": 844,
+      "overflow": false,
+      "pinned": "false",
+      "previews": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "width": 390
+    }
+  ],
+  "verified": [
+    "mouse chapter selection",
+    "Enter chapter selection; third chapter settles to03",
+    "PageDown advances POS to Inventory with stageTop112 and cashier login visible",
+    "cashier / cashier123 visible in desktop chapters and mobile summary",
+    "mobile320 and390 all previews visible and no horizontal overflow",
+    "850/900/950px direct-selection stage and track heights remain828px in every chapter",
+    "1024px pinned stage828px / track2324px remain stable across chapters"
+  ],
+  "captureNote": "Valid: desktop-inventory-viewport.png, mobile-login-final.png, mobile-inventory.png, mobile-320.png, output/design/work-section-implemented.png. Older selected-state clip captures reset scroll during capture and are excluded. Tall-screen range snapshots include intermediate states while smooth scrolling; settled keyboard checks confirm final selection."
+}

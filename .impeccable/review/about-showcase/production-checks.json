@@ -1,0 +1,118 @@
+{
+  "capturedAt": "2026-10-27T12:00:51.912Z",
+  "source": "Production worker http://127.0.0.1:4178/",
+  "motion": "paused for capture",
+  "captureNotes": "Desktop, 320 and 390 captures are full section crops. Tablet evidence is split into production-768.png and tablet-lower.png after full-section crop failed. Measurements include all requested widths.",
+  "checks": [
+    {
+      "clip": {
+        "height": 1221,
+        "width": 1536,
+        "x": 0,
+        "y": 5909
+      },
+      "eyebrows": 0,
+      "markerCenterOffsets": [
+        0,
+        0,
+        0
+      ],
+      "overflow": false,
+      "resumeContained": true,
+      "toolCount": 7,
+      "valueGaps": [
+        165.3125,
+        199.9375
+      ],
+      "width": 1536
+    },
+    {
+      "clip": {
+        "height": 1872,
+        "width": 375,
+        "x": 0,
+        "y": 6446
+      },
+      "eyebrows": 0,
+      "markerCenterOffsets": [
+        0,
+        0,
+        0
+      ],
+      "overflow": false,
+      "resumeContained": true,
+      "toolCount": 7,
+      "valueGaps": [
+        60.5,
+        61.515625
+      ],
+      "width": 390
+    },
+    {
+      "clip": {
+        "height": 2094,
+        "width": 305,
+        "x": 0,
+        "y": 6310
+      },
+      "eyebrows": 0,
+      "markerCenterOffsets": [
+        0,
+        0,
+        0
+      ],
+      "overflow": false,
+      "resumeContained": true,
+      "toolCount": 7,
+      "valueGaps": [
+        25.5,
+        26.515625
+      ],
+      "width": 320
+    },
+    {
+      "clip": {
+        "height": 1438,
+        "width": 753,
+        "x": 0,
+        "y": 6350
+      },
+      "eyebrows": 0,
+      "markerCenterOffsets": [
+        0,
+        0,
+        0
+      ],
+      "overflow": false,
+      "resumeContained": true,
+      "toolCount": 7,
+      "valueGaps": [
+        219.796875,
+        225.734375
+      ],
+      "width": 768
+    },
+    {
+      "clip": {
+        "height": 1268,
+        "width": 1425,
+        "x": 0,
+        "y": 5647
+      },
+      "eyebrows": 0,
+      "markerCenterOffsets": [
+        0,
+        0,
+        0
+      ],
+      "overflow": false,
+      "resumeContained": true,
+      "toolCount": 7,
+      "valueGaps": [
+        161.828125,
+        196.46875
+      ],
+      "width": 1440
+    }
+  ]
+}

@@ -4,9 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObje
 import { ArrowDownLeft, ArrowUpRight, Boxes, Check, ChevronDown, History, Package, Pill, Plus, Search, ShieldCheck, ShoppingCart, SlidersHorizontal } from "lucide-react";
 
 export const projectChapters = [
-  { id: "pos", title: "Point of sale", caption: "From cart to recorded sale.", description: "I contributed to the point-of-sale screen and saving sales transactions to the MySQL database." },
-  { id: "inventory", title: "Inventory", caption: "Stock that keeps up with sales.", description: "My inventory work includes records and automatic stock updates as items are sold." },
-  { id: "history", title: "Transaction history", caption: "A clear record of what happened.", description: "I contributed to transaction history, including return and refund processing." },
+  { id: "pos", title: "Point of sale", caption: "From cart to recorded sale.", description: "I built the point-of-sale screen and saving sales transactions to the MySQL database." },
+  { id: "inventory", title: "Inventory", caption: "Stock that keeps up with sales.", description: "I built inventory records, automatic stock updates as items are sold, and expiry tracking." },
+  { id: "history", title: "Transaction history", caption: "A clear record of what happened.", description: "I built transaction history, including return and refund processing." },
 ] as const;
 
 type Chapter = typeof projectChapters[number]["id"];

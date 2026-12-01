@@ -1,0 +1,749 @@
+{
+  "tool": "comp-spec inspect-map",
+  "version": 1,
+  "referenceOnly": true,
+  "stateChanged": false,
+  "comp": "output/design/work-section-concept-v1.png",
+  "compSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inputRegionCount": 14,
+  "regions": [
+    {
+      "id": "navigation",
+      "kind": "chrome",
+      "note": "Existing wordmark, main navigation and Email me; unchanged site chrome.",
+      "grid": null,
+      "box": {
+        "x": 0.0365,
+        "y": 0.0293,
+        "w": 0.9245,
+        "h": 0.0771
+      },
+      "px": {
+        "x": 56,
+        "y": 30,
+        "w": 1420,
+        "h": 79
+      },
+      "aspect": 17.9747,
+      "palette": [
+        {
+          "hex": "#081828",
+          "coverage": 0.957
+        },
+        {
+          "hex": "#404c6b",
+          "coverage": 0.0244
+        },
+        {
+          "hex": "#606b92",
+          "coverage": 0.0091
+        },
+        {
+          "hex": "#f1f3f8",
+          "coverage": 0.0077
+        },
+        {
+          "hex": "#717787",
+          "coverage": 0.0017
+        }
+      ],
+      "detail": {
+        "energy": 17.7333
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 1,
+      "cropPath": "region-1.png"
+    },
+    {
+      "id": "work-heading",
+      "kind": "text",
+      "note": "Selected work heading, with lavender italic serif work.",
+      "grid": null,
+      "box": {
+        "x": 0.0378,
+        "y": 0.1475,
+        "w": 0.3678,
+        "h": 0.083
+      },
+      "px": {
+        "x": 58,
+        "y": 151,
+        "w": 565,
+        "h": 85
+      },
+      "aspect": 6.6471,
+      "palette": [
+        {
+          "hex": "#081728",
+          "coverage": 0.753
+        },
+        {
+          "hex": "#f3f4f8",
+          "coverage": 0.1602
+        },
+        {
+          "hex": "#b9c1f8",
+          "coverage": 0.0666
+        },
+        {
+          "hex": "#353960",
+          "coverage": 0.011
+        },
+        {
+          "hex": "#8891a6",
+          "coverage": 0.0093
+        }
+      ],
+      "detail": {
+        "energy": 76.1391
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 2,
+      "cropPath": "region-2.png"
+    },
+    {
+      "id": "work-intro",
+      "kind": "text",
+      "note": "Short factual account of Sean's ongoing team project.",
+      "grid": null,
+      "box": {
+        "x": 0.7956,
+        "y": 0.1631,
+        "w": 0.1693,
+        "h": 0.0674
+      },
+      "px": {
+        "x": 1222,
+        "y": 167,
+        "w": 260,
+        "h": 69
+      },
+      "aspect": 3.7681,
+      "palette": [
+        {
+          "hex": "#091629",
+          "coverage": 0.8515
+        },
+        {
+          "hex": "#657389",
+          "coverage": 0.0548
+        },
+        {
+          "hex": "#bcc7dc",
+          "coverage": 0.045
+        },
+        {
+          "hex": "#929db5",
+          "coverage": 0.031
+        },
+        {
+          "hex": "#4b5070",
+          "coverage": 0.0176
+        }
+      ],
+      "detail": {
+        "energy": 57.9804
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 3,
+      "cropPath": "region-3.png"
+    },
+    {
+      "id": "chapter-controls",
+      "kind": "control",
+      "note": "Three numbered chapter buttons for point of sale, inventory and transaction history.",
+      "grid": null,
+      "box": {
+        "x": 0.0384,
+        "y": 0.2637,
+        "w": 0.9219,
+        "h": 0.0508
+      },
+      "px": {
+        "x": 59,
+        "y": 270,
+        "w": 1416,
+        "h": 52
+      },
+      "aspect": 27.2308,
+      "palette": [
+        {
+          "hex": "#0b182c",
+          "coverage": 0.9336
+        },
+        {
+          "hex": "#39486b",
+          "coverage": 0.0273
+        },
+        {
+          "hex": "#181848",
+          "coverage": 0.025
+        },
+        {
+          "hex": "#c8caf6",
+          "coverage": 0.0097
+        },
+        {
+          "hex": "#657295",
+          "coverage": 0.0044
+        }
+      ],
+      "detail": {
+        "energy": 10.4912
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 4,
+      "cropPath": "region-4.png"
+    },
+    {
+      "id": "project-title",
+      "kind": "text",
+      "note": "Pharxmaco project name.",
+      "grid": null,
+      "box": {
+        "x": 0.0397,
+        "y": 0.3594,
+        "w": 0.2422,
+        "h": 0.0684
+      },
+      "px": {
+        "x": 61,
+        "y": 368,
+        "w": 372,
+        "h": 70
+      },
+      "aspect": 5.3143,
+      "palette": [
+        {
+          "hex": "#081626",
+          "coverage": 0.691
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.2632
+        },
+        {
+          "hex": "#2d3647",
+          "coverage": 0.0201
+        },
+        {
+          "hex": "#a2a2b1",
+          "coverage": 0.0137
+        },
+        {
+          "hex": "#626978",
+          "coverage": 0.0119
+        }
+      ],
+      "detail": {
+        "energy": 62.4487
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 5,
+      "cropPath": "region-5.png"
+    },
+    {
+      "id": "project-subtitle",
+      "kind": "text",
+      "note": "Point of sale and inventory subtitle.",
+      "grid": null,
+      "box": {
+        "x": 0.0417,
+        "y": 0.4395,
+        "w": 0.2279,
+        "h": 0.0293
+      },
+      "px": {
+        "x": 64,
+        "y": 450,
+        "w": 350,
+        "h": 30
+      },
+      "aspect": 11.6667,
+      "palette": [
+        {
+          "hex": "#081425",
+          "coverage": 0.8267
+        },
+        {
+          "hex": "#e7eef6",
+          "coverage": 0.0793
+        },
+        {
+          "hex": "#a6adc0",
+          "coverage": 0.0379
+        },
+        {
+          "hex": "#40485e",
+          "coverage": 0.0302
+        },
+        {
+          "hex": "#73778c",
+          "coverage": 0.0259
+        }
+      ],
+      "detail": {
+        "energy": 75.3631
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 6,
+      "cropPath": "region-6.png"
+    },
+    {
+      "id": "project-status",
+      "kind": "text",
+      "note": "Ongoing team project and 2025–2026 period.",
+      "grid": null,
+      "box": {
+        "x": 0.0417,
+        "y": 0.4795,
+        "w": 0.2181,
+        "h": 0.0176
+      },
+      "px": {
+        "x": 64,
+        "y": 491,
+        "w": 335,
+        "h": 18
+      },
+      "aspect": 18.6111,
+      "palette": [
+        {
+          "hex": "#091426",
+          "coverage": 0.8708
+        },
+        {
+          "hex": "#aab7cf",
+          "coverage": 0.0517
+        },
+        {
+          "hex": "#3a455b",
+          "coverage": 0.0441
+        },
+        {
+          "hex": "#2c2f4d",
+          "coverage": 0.0182
+        },
+        {
+          "hex": "#081010",
+          "coverage": 0.0152
+        }
+      ],
+      "detail": {
+        "energy": 52.8151
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 7,
+      "cropPath": "region-7.png"
+    },
+    {
+      "id": "project-description",
+      "kind": "text",
+      "note": "Confirmed project full title and scope.",
+      "grid": null,
+      "box": {
+        "x": 0.0417,
+        "y": 0.5244,
+        "w": 0.2292,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 64,
+        "y": 537,
+        "w": 352,
+        "h": 72
+      },
+      "aspect": 4.8889,
+      "palette": [
+        {
+          "hex": "#091425",
+          "coverage": 0.8541
+        },
+        {
+          "hex": "#eaedf1",
+          "coverage": 0.0591
+        },
+        {
+          "hex": "#b3b8c4",
+          "coverage": 0.035
+        },
+        {
+          "hex": "#888b9c",
+          "coverage": 0.027
+        },
+        {
+          "hex": "#384150",
+          "coverage": 0.0248
+        }
+      ],
+      "detail": {
+        "energy": 68.6926
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 8,
+      "cropPath": "region-8.png"
+    },
+    {
+      "id": "project-role",
+      "kind": "text",
+      "note": "Sean's front-end and back-end contribution.",
+      "grid": null,
+      "box": {
+        "x": 0.0417,
+        "y": 0.6455,
+        "w": 0.2311,
+        "h": 0.0469
+      },
+      "px": {
+        "x": 64,
+        "y": 661,
+        "w": 355,
+        "h": 48
+      },
+      "aspect": 7.3958,
+      "palette": [
+        {
+          "hex": "#091625",
+          "coverage": 0.9039
+        },
+        {
+          "hex": "#494d5e",
+          "coverage": 0.0345
+        },
+        {
+          "hex": "#eef0f4",
+          "coverage": 0.0287
+        },
+        {
+          "hex": "#9ca4b1",
+          "coverage": 0.0218
+        },
+        {
+          "hex": "#6d7688",
+          "coverage": 0.0111
+        }
+      ],
+      "detail": {
+        "energy": 49.2888
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 9,
+      "cropPath": "region-9.png"
+    },
+    {
+      "id": "project-actions",
+      "kind": "control",
+      "note": "Live project and downloadable project brief links; cashier login remains visible underneath as explicitly requested.",
+      "grid": null,
+      "box": {
+        "x": 0.0423,
+        "y": 0.7256,
+        "w": 0.2122,
+        "h": 0.0303
+      },
+      "px": {
+        "x": 65,
+        "y": 743,
+        "w": 326,
+        "h": 31
+      },
+      "aspect": 10.5161,
+      "palette": [
+        {
+          "hex": "#081525",
+          "coverage": 0.7983
+        },
+        {
+          "hex": "#cdd9f6",
+          "coverage": 0.0795
+        },
+        {
+          "hex": "#848fb7",
+          "coverage": 0.0547
+        },
+        {
+          "hex": "#b0b7e8",
+          "coverage": 0.0513
+        },
+        {
+          "hex": "#484d7a",
+          "coverage": 0.0162
+        }
+      ],
+      "detail": {
+        "energy": 63.9262
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 10,
+      "cropPath": "region-10.png"
+    },
+    {
+      "id": "technology",
+      "kind": "text",
+      "note": "PHP, CodeIgniter 4 and MySQL technology line.",
+      "grid": null,
+      "box": {
+        "x": 0.0423,
+        "y": 0.7988,
+        "w": 0.2083,
+        "h": 0.0381
+      },
+      "px": {
+        "x": 65,
+        "y": 818,
+        "w": 320,
+        "h": 39
+      },
+      "aspect": 8.2051,
+      "palette": [
+        {
+          "hex": "#081627",
+          "coverage": 0.9001
+        },
+        {
+          "hex": "#444c5f",
+          "coverage": 0.0372
+        },
+        {
+          "hex": "#9ea8bb",
+          "coverage": 0.0233
+        },
+        {
+          "hex": "#767b90",
+          "coverage": 0.0226
+        },
+        {
+          "hex": "#d7dde9",
+          "coverage": 0.0168
+        }
+      ],
+      "detail": {
+        "energy": 37.1077
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 11,
+      "cropPath": "region-11.png"
+    },
+    {
+      "id": "preview-caption",
+      "kind": "text",
+      "note": "Clear illustrative preview and sample data label.",
+      "grid": null,
+      "box": {
+        "x": 0.3079,
+        "y": 0.877,
+        "w": 0.235,
+        "h": 0.0166
+      },
+      "px": {
+        "x": 473,
+        "y": 898,
+        "w": 361,
+        "h": 17
+      },
+      "aspect": 21.2353,
+      "palette": [
+        {
+          "hex": "#081627",
+          "coverage": 0.8981
+        },
+        {
+          "hex": "#253344",
+          "coverage": 0.0372
+        },
+        {
+          "hex": "#535e77",
+          "coverage": 0.0331
+        },
+        {
+          "hex": "#75839d",
+          "coverage": 0.0289
+        },
+        {
+          "hex": "#98a8c8",
+          "coverage": 0.0028
+        }
+      ],
+      "detail": {
+        "energy": 23.2187
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 13,
+      "cropPath": "region-13.png"
+    },
+    {
+      "id": "following-chapter",
+      "kind": "control",
+      "note": "Next chapter entry and progress rule.",
+      "grid": null,
+      "box": {
+        "x": 0.0384,
+        "y": 0.9502,
+        "w": 0.916,
+        "h": 0.0459
+      },
+      "px": {
+        "x": 59,
+        "y": 973,
+        "w": 1407,
+        "h": 47
+      },
+      "aspect": 29.9362,
+      "palette": [
+        {
+          "hex": "#081727",
+          "coverage": 0.9802
+        },
+        {
+          "hex": "#495270",
+          "coverage": 0.0113
+        },
+        {
+          "hex": "#66768a",
+          "coverage": 0.0034
+        },
+        {
+          "hex": "#f3f5f8",
+          "coverage": 0.0032
+        },
+        {
+          "hex": "#283848",
+          "coverage": 0.0019
+        }
+      ],
+      "detail": {
+        "energy": 9.1687
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 14,
+      "cropPath": "region-14.png"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "error",
+      "code": "measurement",
+      "regionId": "application-preview",
+      "message": "region application-preview is kind \"chrome\" but its note describes painted material (\"Illustrative pharmacy interface with countable semantic rows, sidebar, product list and order summary. Render as accessible HTML, not a screenshot or painting.\"). Anything drawn, photographed, or textured ships as a raster plate: set kind to plate (illustration, diagram, figure), image (photograph), or texture (ground). If the note is wrong and code really draws it (a table, a rule, a chrome bar), reword the note or set \"codeDrawn\": true on the region."
+    },
+    {
+      "severity": "warning",
+      "code": "uncovered-ink",
+      "regionId": null,
+      "message": "27 grid cells have detail outside named regions. This is a coverage heuristic, not proof of missing components."
+    }
+  ],
+  "overlaps": [],
+  "reviewGroups": {},
+  "uncoveredInkCells": [
+    "I1",
+    "A2",
+    "B2",
+    "C2",
+    "D2",
+    "I2",
+    "A3",
+    "B3",
+    "C3",
+    "D3",
+    "D4",
+    "E4",
+    "H4",
+    "E5",
+    "F5",
+    "G5",
+    "H5",
+    "E6",
+    "F6",
+    "G6",
+    "H6",
+    "E7",
+    "F7",
+    "H7",
+    "I7",
+    "J7",
+    "A9"
+  ],
+  "comparisonSheets": []
+}

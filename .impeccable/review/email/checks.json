@@ -1,0 +1,49 @@
+{
+  "expected": "mailto:villanuevasean0918@gmail.com",
+  "results": [
+    {
+      "label": "desktop Email me click",
+      "href": "mailto:villanuevasean0918@gmail.com",
+      "trusted": true,
+      "blockedByApp": false,
+      "protocolLaunchInterceptedForTest": true
+    },
+    {
+      "label": "desktop Email me keyboard",
+      "href": "mailto:villanuevasean0918@gmail.com",
+      "trusted": true,
+      "blockedByApp": false,
+      "protocolLaunchInterceptedForTest": true
+    },
+    {
+      "label": "desktop contact action",
+      "href": "mailto:villanuevasean0918@gmail.com",
+      "trusted": true,
+      "blockedByApp": false,
+      "protocolLaunchInterceptedForTest": true
+    },
+    {
+      "label": "desktop email address",
+      "href": "mailto:villanuevasean0918@gmail.com",
+      "trusted": true,
+      "blockedByApp": false,
+      "protocolLaunchInterceptedForTest": true
+    },
+    {
+      "label": "mobile contact action",
+      "href": "mailto:villanuevasean0918@gmail.com",
+      "trusted": true,
+      "blockedByApp": false,
+      "protocolLaunchInterceptedForTest": true
+    },
+    {
+      "label": "mobile email address",
+      "href": "mailto:villanuevasean0918@gmail.com",
+      "trusted": true,
+      "blockedByApp": false,
+      "protocolLaunchInterceptedForTest": true
+    }
+  ],
+  "errors": [],
+  "scope": "Verified rendered links and trusted pointer/keyboard activation. Native protocol launch was intercepted; no external email app was opened and no message was sent."
+}

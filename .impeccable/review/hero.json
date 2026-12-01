@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "stage": "hero",
+  "id": "hero",
+  "title": "About section · assembled layout",
+  "comp": {
+    "path": ".impeccable/mocks/about-journey.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "components": [
+    {
+      "id": "first-viewport",
+      "name": "First viewport",
+      "medium": "Rendered React component / HTML / CSS",
+      "note": "An isolated HTML export of the actual About component and source CSS, paused for review. The production portfolio retains its animated starfield. The résumé link and motion controls are tested on the actual page.",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "preview": {
+        "kind": "page",
+        "path": ".impeccable/review/about-showcase/index.html"
+      },
+      "dependencies": [
+        ".impeccable/review/about-showcase/fonts/dm-sans-400.ttf",
+        ".impeccable/review/about-showcase/fonts/dm-sans-500.ttf",
+        ".impeccable/review/about-showcase/fonts/dm-sans-600.ttf",
+        ".impeccable/review/about-showcase/fonts/dm-sans-700.ttf",
+        ".impeccable/review/about-showcase/fonts/manrope-400.ttf",
+        ".impeccable/review/about-showcase/fonts/manrope-500.ttf",
+        ".impeccable/review/about-showcase/fonts/manrope-600.ttf",
+        ".impeccable/review/about-showcase/fonts/manrope-700.ttf",
+        ".impeccable/review/about-showcase/fonts/manrope-800.ttf"
+      ]
+    }
+  ]
+}

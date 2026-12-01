@@ -115,7 +115,7 @@ export function PharmacyProject({ paused = false }: { paused?: boolean }) {
           <div className="work-project-summary">
             <h3 id="pharmacy-title">{pharmacyProject.name}</h3>
             <p className="work-project-subtitle">Point of sale & inventory</p>
-            <p className="work-project-status">Team project <span aria-hidden="true">·</span> {pharmacyProject.period} <span aria-hidden="true">·</span> Ongoing</p>
+            <p className="work-project-status">Team project <span aria-hidden="true">·</span> {pharmacyProject.period}</p>
             <p className="work-project-title">{pharmacyProject.title}</p>
             <dl className="work-role"><dt>My contribution</dt><dd>Front-end & back-end development</dd></dl>
             <div className="work-project-actions">
@@ -144,7 +144,7 @@ export function PharmacyProject({ paused = false }: { paused?: boolean }) {
       </div>
     </div>
     <div className="work-project-notes">
-      <div><h4>Behind the interface</h4><p>I contributed to POS and sales transactions, inventory and automatic stock updates, authentication and role-based access, and transaction history with return and refund processing. My work also includes database integration, debugging, and interface improvements.</p><p className="work-scope-note">Sales forecasting is part of the wider project scope.</p></div>
+      <div><h4>Behind the interface</h4><p>I built the system’s POS and sales transactions (cashier shifts, held sales, discounts and receipts), inventory with automatic batch-based stock updates, expiry tracking, quarantine and damaged items, branch inventory and stock transfers, and authentication with admin and cashier roles, login throttling and activity logs. I also built transaction history with refunds, exchanges and stock restoration, a sales forecasting module using Holt’s linear trend, reports with PDF and Excel export, and database backup and restore.</p><p className="work-scope-note">Includes database integration, debugging, and interface improvements.</p></div>
       <div><h4>Technologies used</h4><p className="work-full-stack">{pharmacyProject.technologies.join(" / ")}</p></div>
     </div>
   </article>;

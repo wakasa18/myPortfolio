@@ -1,0 +1,22 @@
+{
+  "height": 844,
+  "login": "The live system opens to the staff sign-in page.\n\nCashier login\nUsername\ncashier\nPassword\ncashier123",
+  "overflow": false,
+  "pinned": "false",
+  "previews": [
+    "visible",
+    "visible",
+    "visible"
+  ],
+  "tables": [
+    {
+      "parent": 309,
+      "table": 309
+    },
+    {
+      "parent": 309,
+      "table": 309
+    }
+  ],
+  "width": 390
+}

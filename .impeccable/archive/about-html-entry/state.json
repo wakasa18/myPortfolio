@@ -1,0 +1,107 @@
+{
+  "tool": "build-phase",
+  "version": 2,
+  "startedAt": "2026-10-27T06:35:28.054Z",
+  "comp": ".impeccable/mocks/about-journey.png",
+  "direction": null,
+  "breakpoint": "1536x1024",
+  "artifact": ".impeccable/review/about-showcase/index.html",
+  "phase": "plates",
+  "phases": {
+    "comps": {
+      "status": "skipped",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [
+        {
+          "at": "2026-10-27T06:35:28.054Z",
+          "text": "started with an approved comp; the comp round happened before this state (surface round or manual)"
+        }
+      ],
+      "gate": null,
+      "forced": null
+    },
+    "spec": {
+      "status": "closed",
+      "openedAt": "2026-10-27T06:35:28.054Z",
+      "closedAt": "2026-10-27T06:35:28.243Z",
+      "attempts": 1,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "22 regions, 0 plates, 16 text regions measured",
+        "at": "2026-10-27T06:35:28.243Z"
+      },
+      "forced": null
+    },
+    "plates": {
+      "status": "open",
+      "openedAt": "2026-10-27T06:35:28.243Z",
+      "closedAt": null,
+      "attempts": 1,
+      "notes": [
+        {
+          "at": "2026-10-27T06:35:28.592Z",
+          "text": "The React entry reached three hero attempts and requires human first-viewport review. Its state and measured spec are preserved at .impeccable/archive/about-react-entry. The checker requires an HTML entry, so this build now gates an isolated HTML export of the actual About component DOM and source CSS, with local copies of the existing fonts. The production implementation remains components/ui/about-section.tsx. Do not use the new entry to restart numeric iteration: present the required human first-viewport review next. The five-item semantic plan is unchanged and already approved."
+        }
+      ],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "no plates owed",
+        "at": "2026-10-27T06:35:28.432Z"
+      },
+      "forced": null
+    },
+    "hero": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "sections": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "motion": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "responsive": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "review": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    }
+  },
+  "finish": null,
+  "sessionId": "01a17656-5b5d-7160-a42d-ecf4af17d808",
+  "plates": {}
+}

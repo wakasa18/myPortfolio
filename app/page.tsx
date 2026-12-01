@@ -65,6 +65,7 @@ export default function Home() {
         <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
         <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         <a href={profile.resumeHref} download onClick={() => setMenuOpen(false)}>Résumé</a>
+        <a href={profile.githubHref} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>GitHub<span className="sr-only"> (opens in a new tab)</span></a>
       </nav>
       <a href={getGmailComposeHref(profile.email)} target="_blank" rel="noopener noreferrer" title="Compose an email in Gmail" className="header-contact"><i className="header-contact-dot" aria-hidden="true" /><span className="header-contact-label">Email me</span><span className="sr-only"> via Gmail (opens in a new tab)</span><span className="header-contact-mark" aria-hidden="true"><Asterisk /></span></a>
       <button type="button" className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close −" : "Menu +"}</button>
@@ -89,7 +90,7 @@ export default function Home() {
 
       <AboutSection paused={stopMotion} />
 
-      <CinematicFooter email={profile.email} phone={profile.phone} phoneHref={profile.phoneHref} location={profile.location} resumeHref={profile.resumeHref} description={`Based in ${profile.location}. Open to junior web development opportunities.`} paused={paused} onPausedChange={setPaused} />
+      <CinematicFooter email={profile.email} phone={profile.phone} phoneHref={profile.phoneHref} location={profile.location} resumeHref={profile.resumeHref} githubHref={profile.githubHref} description={`Based in ${profile.location}. Open to OJT and junior web development opportunities.`} paused={paused} onPausedChange={setPaused} />
     </div>
   </main>;
 }

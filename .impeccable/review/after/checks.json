@@ -1,0 +1,238 @@
+{
+  "results": [
+    {
+      "label": "desktop",
+      "dimensions": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1425,
+        "controls": 27,
+        "small": [
+          {
+            "text": "Animation disabled by your reduced motion preference",
+            "width": 106,
+            "height": 40
+          }
+        ],
+        "text": [
+          {
+            "selector": "A",
+            "text": "Work",
+            "size": "15px",
+            "color": "rgb(238, 242, 255)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "A",
+            "text": "About",
+            "size": "15px",
+            "color": "rgb(238, 242, 255)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "A",
+            "text": "Contact",
+            "size": "15px",
+            "color": "rgb(238, 242, 255)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "A",
+            "text": "Résumé",
+            "size": "15px",
+            "color": "rgb(238, 242, 255)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "pharmacy-live-note",
+            "text": "The live system opens to the staff sign-in page.Cashier login — Username: cashie",
+            "size": "13px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "system-map-caption",
+            "text": "Project overview · 2025–2026 · previews use sample data",
+            "size": "12px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "P",
+            "text": "I contributed to POS and sales transactions, inventory and automatic stock updat",
+            "size": "15px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "pharmacy-scope",
+            "text": "Sales forecasting is part of the wider project scope.",
+            "size": "13px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "availability-note",
+            "text": "Open to junior web developer roles",
+            "size": "14px",
+            "color": "rgb(197, 222, 206)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "P",
+            "text": "I’m Sean Warren M. Villanueva, a fourth-year Information Systems student based i",
+            "size": "16px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "P",
+            "text": "For our Pharxmaco Drugstore project, I work on both the front end and back end u",
+            "size": "16px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "profile-skills",
+            "text": "Debugging helps me work through technical problems. Working with stock updates, ",
+            "size": "16px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "footer-description",
+            "text": "Based in Santa Maria, Bulacan, Philippines. Open to junior web development oppor",
+            "size": "17px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      }
+    },
+    {
+      "label": "mobile",
+      "dimensions": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "controls": 23,
+        "small": [
+          {
+            "text": "Animation disabled by your reduced motion preference",
+            "width": 97,
+            "height": 40
+          }
+        ],
+        "text": [
+          {
+            "selector": "A",
+            "text": "Work",
+            "size": "15px",
+            "color": "rgb(238, 242, 255)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "A",
+            "text": "About",
+            "size": "15px",
+            "color": "rgb(238, 242, 255)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "A",
+            "text": "Contact",
+            "size": "15px",
+            "color": "rgb(238, 242, 255)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "A",
+            "text": "Résumé",
+            "size": "15px",
+            "color": "rgb(238, 242, 255)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "pharmacy-live-note",
+            "text": "The live system opens to the staff sign-in page.Cashier login — Username: cashie",
+            "size": "13px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "system-map-caption",
+            "text": "Project overview · 2025–2026 · previews use sample data",
+            "size": "12px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "P",
+            "text": "I contributed to POS and sales transactions, inventory and automatic stock updat",
+            "size": "15px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "pharmacy-scope",
+            "text": "Sales forecasting is part of the wider project scope.",
+            "size": "13px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "availability-note",
+            "text": "Open to junior web developer roles",
+            "size": "14px",
+            "color": "rgb(197, 222, 206)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "P",
+            "text": "I’m Sean Warren M. Villanueva, a fourth-year Information Systems student based i",
+            "size": "16px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "P",
+            "text": "For our Pharxmaco Drugstore project, I work on both the front end and back end u",
+            "size": "16px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "profile-skills",
+            "text": "Debugging helps me work through technical problems. Working with stock updates, ",
+            "size": "16px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "selector": "footer-description",
+            "text": "Based in Santa Maria, Bulacan, Philippines. Open to junior web development oppor",
+            "size": "16px",
+            "color": "rgb(178, 190, 214)",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      }
+    },
+    {
+      "label": "responsive 320",
+      "scrollWidth": 320
+    },
+    {
+      "label": "responsive 768",
+      "scrollWidth": 753
+    },
+    {
+      "label": "copy success and recovery (clipboard API stub)"
+    },
+    {
+      "label": "keyboard focus",
+      "active": "Explore my project"
+    }
+  ],
+  "errors": []
+}

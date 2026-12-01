@@ -1,0 +1,165 @@
+{
+  "regions": [
+    { "id": "page-ground", "kind": "chrome", "pixelBox": { "x": 0, "y": 0, "w": 1536, "h": 1024 }, "container": true, "codeDrawn": true, "note": "Existing flat midnight navy page surface with sparse canvas stars behind the semantic section content." },
+    {
+      "id": "navigation",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 56,
+        "y": 30,
+        "w": 1420,
+        "h": 79
+      },
+      "note": "Existing wordmark, main navigation and Email me; unchanged site chrome."
+    },
+    {
+      "id": "work-heading",
+      "kind": "text",
+      "pixelBox": {
+        "x": 58,
+        "y": 151,
+        "w": 565,
+        "h": 85
+      },
+      "note": "Selected work heading, with lavender italic serif work."
+    },
+    {
+      "id": "work-intro",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1222,
+        "y": 167,
+        "w": 260,
+        "h": 69
+      },
+      "note": "Short factual account of Sean's ongoing team project."
+    },
+    {
+      "id": "chapter-controls",
+      "kind": "control",
+      "pixelBox": {
+        "x": 59,
+        "y": 270,
+        "w": 1416,
+        "h": 52
+      },
+      "note": "Three numbered chapter buttons for point of sale, inventory and transaction history."
+    },
+    {
+      "id": "project-title",
+      "kind": "text",
+      "pixelBox": {
+        "x": 61,
+        "y": 368,
+        "w": 372,
+        "h": 70
+      },
+      "note": "Pharxmaco project name."
+    },
+    {
+      "id": "project-subtitle",
+      "kind": "text",
+      "pixelBox": {
+        "x": 64,
+        "y": 450,
+        "w": 350,
+        "h": 30
+      },
+      "note": "Point of sale and inventory subtitle."
+    },
+    {
+      "id": "project-status",
+      "kind": "text",
+      "pixelBox": {
+        "x": 64,
+        "y": 491,
+        "w": 335,
+        "h": 18
+      },
+      "note": "Ongoing team project and 2025–2026 period."
+    },
+    {
+      "id": "project-description",
+      "kind": "text",
+      "pixelBox": {
+        "x": 64,
+        "y": 537,
+        "w": 352,
+        "h": 72
+      },
+      "note": "Confirmed project full title and scope."
+    },
+    {
+      "id": "project-role",
+      "kind": "text",
+      "pixelBox": {
+        "x": 64,
+        "y": 661,
+        "w": 355,
+        "h": 48
+      },
+      "note": "Sean's front-end and back-end contribution."
+    },
+    {
+      "id": "project-actions",
+      "kind": "control",
+      "pixelBox": {
+        "x": 65,
+        "y": 743,
+        "w": 326,
+        "h": 31
+      },
+      "note": "Live project and downloadable project brief links; cashier login remains visible underneath as explicitly requested."
+    },
+    {
+      "id": "technology",
+      "kind": "text",
+      "pixelBox": {
+        "x": 65,
+        "y": 818,
+        "w": 320,
+        "h": 39
+      },
+      "note": "PHP, CodeIgniter 4 and MySQL technology line."
+    },
+    {
+      "id": "application-preview",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 473,
+        "y": 334,
+        "w": 1003,
+        "h": 553
+      },
+      "note": "Semantic web interface: navigation labels, tabular inventory entries, medicine rows, cart amounts and search field. Tables and UI chrome rendered as HTML and CSS.",
+      "codeDrawn": true,
+      "container": true
+    },
+    {
+      "id": "preview-caption",
+      "kind": "text",
+      "pixelBox": {
+        "x": 473,
+        "y": 898,
+        "w": 361,
+        "h": 17
+      },
+      "note": "Clear illustrative preview and sample data label."
+    },
+    {
+      "id": "following-chapter",
+      "kind": "control",
+      "pixelBox": {
+        "x": 59,
+        "y": 973,
+        "w": 1407,
+        "h": 47
+      },
+      "note": "Next chapter entry and progress rule."
+    },
+    { "id": "app-sidebar", "kind": "chrome", "pixelBox": { "x": 487, "y": 350, "w": 163, "h": 380 }, "parentId": "application-preview", "note": "Navigation list, pharmacy mark and app name in a semantic sidebar." },
+    { "id": "app-search", "kind": "control", "pixelBox": { "x": 694, "y": 364, "w": 455, "h": 38 }, "parentId": "application-preview", "note": "Sample interface search field and icon." },
+    { "id": "app-products", "kind": "chrome", "pixelBox": { "x": 694, "y": 427, "w": 422, "h": 426 }, "parentId": "application-preview", "note": "Semantic medicine product table with names, stock counts, prices and Add labels.", "codeDrawn": true },
+    { "id": "app-order", "kind": "chrome", "pixelBox": { "x": 1138, "y": 424, "w": 310, "h": 430 }, "parentId": "application-preview", "note": "Sample order table with line items, quantities, subtotal and completion control.", "codeDrawn": true }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "details": true,
+    "height": 740,
+    "overflow": false,
+    "resumeOutside": false,
+    "resumeWidth": 269,
+    "sectionWidth": 269,
+    "toolkitCount": 7,
+    "width": 320
+  },
+  {
+    "details": true,
+    "height": 844,
+    "overflow": false,
+    "resumeOutside": false,
+    "resumeWidth": 303.609375,
+    "sectionWidth": 339,
+    "toolkitCount": 7,
+    "width": 390
+  },
+  {
+    "details": true,
+    "height": 1024,
+    "overflow": false,
+    "resumeOutside": false,
+    "resumeWidth": 250.75,
+    "sectionWidth": 709,
+    "toolkitCount": 7,
+    "width": 768
+  },
+  {
+    "details": true,
+    "height": 960,
+    "overflow": false,
+    "resumeOutside": false,
+    "resumeWidth": 347,
+    "sectionWidth": 1313,
+    "toolkitCount": 7,
+    "width": 1440
+  }
+]

@@ -43,6 +43,7 @@ export interface CinematicFooterProps {
   phoneHref?: string;
   location?: string;
   resumeHref?: string;
+  githubHref?: string;
   description?: string;
   workHref?: string;
   aboutHref?: string;
@@ -51,7 +52,7 @@ export interface CinematicFooterProps {
   onPausedChange?: (paused: boolean) => void;
 }
 
-export function CinematicFooter({ className, id = "contact", name = "Sean Villanueva", email = "villanuevasean0918@gmail.com", phone, phoneHref, location, resumeHref, description = "Let’s turn that “what if” into something real.", workHref = "#work", aboutHref = "#about", topHref = "#top", paused, onPausedChange }: CinematicFooterProps = {}) {
+export function CinematicFooter({ className, id = "contact", name = "Sean Villanueva", email = "villanuevasean0918@gmail.com", phone, phoneHref, location, resumeHref, githubHref, description = "Let’s turn that “what if” into something real.", workHref = "#work", aboutHref = "#about", topHref = "#top", paused, onPausedChange }: CinematicFooterProps = {}) {
   const wrapperRef = React.useRef<HTMLDivElement>(null);
   const headingId = React.useId();
   const [localPaused, setLocalPaused] = React.useState(false);
@@ -206,6 +207,7 @@ export function CinematicFooter({ className, id = "contact", name = "Sean Villan
           <MagneticButton as="a" href={`mailto:${email}`}>Use email app</MagneticButton>
           <MagneticButton as="a" href={aboutHref}>About me</MagneticButton>
           {resumeHref && <MagneticButton as="a" href={resumeHref} download>Download résumé</MagneticButton>}
+          {githubHref && <MagneticButton as="a" href={githubHref} target="_blank" rel="noopener noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></MagneticButton>}
           <MagneticButton onClick={toggleMotion} disabled={reducedMotion} aria-pressed={stopMotion} aria-label={reducedMotion ? "Animation disabled by your reduced motion preference" : stopMotion ? "Resume site motion" : "Pause site motion"}>{stopMotion ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}{stopMotion ? "Motion paused" : "Pause motion"}</MagneticButton>
         </nav>
       </div>

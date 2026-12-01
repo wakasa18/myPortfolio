@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 3,
+  "stage": "components",
+  "id": "components",
+  "title": "Plan and asset review · components/ui/about-section.tsx",
+  "comp": {
+    "path": ".impeccable/mocks/about-journey.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "specSha256": "fe18ecd3af396153df5f75231c75f84b59eb5e85babb9577963dc82af846a1ac",
+  "components": [
+    {
+      "id": "about-ground",
+      "name": "About ground",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "note": "Existing midnight navy surface and sparse canvas starfield, with countable flat circular linework.",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": true,
+      "dependencies": []
+    },
+    {
+      "id": "education-line",
+      "name": "Education line",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.0651,
+        "y": 0.3965,
+        "w": 0.8659,
+        "h": 0.0186
+      },
+      "note": "Four semantic timeline markers joined by a one-pixel line; finite draw animation.",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    },
+    {
+      "id": "backend-tools",
+      "name": "Backend tools",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.0677,
+        "y": 0.8252,
+        "w": 0.2337,
+        "h": 0.0938
+      },
+      "note": "Flat existing PHP and CodeIgniter 4 logos with accessible text names; Backend category.",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    },
+    {
+      "id": "database-tools",
+      "name": "Database tools",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.3555,
+        "y": 0.8252,
+        "w": 0.1237,
+        "h": 0.0938
+      },
+      "note": "Flat existing MySQL mark and accessible text name; Database category.",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    },
+    {
+      "id": "frontend-tools",
+      "name": "Frontend tools",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.5189,
+        "y": 0.8252,
+        "w": 0.4134,
+        "h": 0.0938
+      },
+      "note": "Flat existing HTML, CSS, JavaScript and jQuery marks with accessible text names; Frontend category.",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    }
+  ],
+  "codeRegions": [
+    {
+      "id": "about-label",
+      "name": "About label",
+      "kind": "text",
+      "box": {
+        "x": 0.0664,
+        "y": 0.1074,
+        "w": 0.1172,
+        "h": 0.0176
+      },
+      "note": "About me label from the user-selected comp."
+    },
+    {
+      "id": "intro-heading",
+      "name": "Intro heading",
+      "kind": "text",
+      "box": {
+        "x": 0.0645,
+        "y": 0.1406,
+        "w": 0.4004,
+        "h": 0.0859
+      },
+      "note": "Hi, I’m Sean. in inherited Manrope."
+    },
+    {
+      "id": "intro-role",
+      "name": "Intro role",
+      "kind": "text",
+      "box": {
+        "x": 0.0645,
+        "y": 0.2393,
+        "w": 0.4492,
+        "h": 0.0918
+      },
+      "note": "Web developer. in lavender italic Georgia."
+    },
+    {
+      "id": "education-heading",
+      "name": "Education heading",
+      "kind": "text",
+      "box": {
+        "x": 0.0677,
+        "y": 0.3682,
+        "w": 0.1432,
+        "h": 0.0195
+      },
+      "note": "Education heading."
+    },
+    {
+      "id": "degree-title",
+      "name": "Degree title",
+      "kind": "text",
+      "box": {
+        "x": 0.0671,
+        "y": 0.4287,
+        "w": 0.3451,
+        "h": 0.0645
+      },
+      "note": "Bachelor of Science in Information Systems, two lines."
+    },
+    {
+      "id": "education-school",
+      "name": "Education school",
+      "kind": "text",
+      "box": {
+        "x": 0.0671,
+        "y": 0.5029,
+        "w": 0.3711,
+        "h": 0.0244
+      },
+      "note": "Immaculate Conception I-College of Arts and Technology."
+    },
+    {
+      "id": "education-period",
+      "name": "Education period",
+      "kind": "text",
+      "box": {
+        "x": 0.4688,
+        "y": 0.4287,
+        "w": 0.1172,
+        "h": 0.0273
+      },
+      "note": "2023–Present, the confirmed academic period."
+    },
+    {
+      "id": "period-label",
+      "name": "Period label",
+      "kind": "text",
+      "box": {
+        "x": 0.4688,
+        "y": 0.459,
+        "w": 0.1237,
+        "h": 0.0176
+      },
+      "note": "Academic period label."
+    },
+    {
+      "id": "education-year",
+      "name": "Education year",
+      "kind": "text",
+      "box": {
+        "x": 0.6615,
+        "y": 0.4287,
+        "w": 0.1237,
+        "h": 0.0273
+      },
+      "note": "Year 4 of 4, current study year, not graduation."
+    },
+    {
+      "id": "year-label",
+      "name": "Year label",
+      "kind": "text",
+      "box": {
+        "x": 0.6615,
+        "y": 0.459,
+        "w": 0.1237,
+        "h": 0.0176
+      },
+      "note": "Current year label."
+    },
+    {
+      "id": "education-section",
+      "name": "Education section",
+      "kind": "text",
+      "box": {
+        "x": 0.8646,
+        "y": 0.4287,
+        "w": 0.0781,
+        "h": 0.0273
+      },
+      "note": "BSIS 4-1 section."
+    },
+    {
+      "id": "section-label",
+      "name": "Section label",
+      "kind": "text",
+      "box": {
+        "x": 0.8646,
+        "y": 0.459,
+        "w": 0.0781,
+        "h": 0.0176
+      },
+      "note": "Section label."
+    },
+    {
+      "id": "intro-bio",
+      "name": "Intro bio",
+      "kind": "text",
+      "box": {
+        "x": 0.0677,
+        "y": 0.5674,
+        "w": 0.4883,
+        "h": 0.0635
+      },
+      "note": "First-person identity, fourth-year Information Systems studies, and confirmed location."
+    },
+    {
+      "id": "project-bio",
+      "name": "Project bio",
+      "kind": "text",
+      "box": {
+        "x": 0.0677,
+        "y": 0.6523,
+        "w": 0.4655,
+        "h": 0.0889
+      },
+      "note": "Confirmed front-end and back-end work on the ongoing Pharxmaco team project using PHP, CodeIgniter 4 and MySQL."
+    },
+    {
+      "id": "resume-action",
+      "name": "Resume action",
+      "kind": "control",
+      "box": {
+        "x": 0.5977,
+        "y": 0.5752,
+        "w": 0.2259,
+        "h": 0.0586
+      },
+      "note": "Download résumé action, DOCX label and inherited download icon."
+    },
+    {
+      "id": "availability",
+      "name": "Availability",
+      "kind": "text",
+      "box": {
+        "x": 0.5977,
+        "y": 0.6611,
+        "w": 0.2259,
+        "h": 0.0518
+      },
+      "note": "Open to junior web developer roles, a status rather than a button."
+    },
+    {
+      "id": "toolkit-heading",
+      "name": "Toolkit heading",
+      "kind": "text",
+      "box": {
+        "x": 0.0677,
+        "y": 0.792,
+        "w": 0.2116,
+        "h": 0.0215
+      },
+      "note": "My development toolkit section heading."
+    }
+  ]
+}

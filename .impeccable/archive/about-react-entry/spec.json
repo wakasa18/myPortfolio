@@ -1,0 +1,1588 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-10-27T06:00:21.264Z",
+  "comp": ".impeccable/mocks/about-journey.png",
+  "warnings": [
+    "region about-ground: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)",
+    "region about-ground: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)"
+  ],
+  "uncoveredInkCells": [],
+  "compSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "aspect": 1.5,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#081620",
+      "coverage": 0.9192
+    },
+    {
+      "hex": "#0c1535",
+      "coverage": 0.0473
+    },
+    {
+      "hex": "#f4f5f8",
+      "coverage": 0.0122
+    },
+    {
+      "hex": "#c4c9f7",
+      "coverage": 0.0112
+    },
+    {
+      "hex": "#99a6f8",
+      "coverage": 0.0101
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.1647,
+      "strength": 0.2118
+    },
+    {
+      "y": 0.2235,
+      "strength": 0.2922
+    },
+    {
+      "y": 0.2588,
+      "strength": 0.2335
+    },
+    {
+      "y": 0.3176,
+      "strength": 0.2406
+    },
+    {
+      "y": 0.4353,
+      "strength": 0.4017
+    },
+    {
+      "y": 0.5176,
+      "strength": 0.2436
+    },
+    {
+      "y": 0.5765,
+      "strength": 0.8684
+    },
+    {
+      "y": 0.6235,
+      "strength": 0.4262
+    },
+    {
+      "y": 0.6706,
+      "strength": 0.3576
+    },
+    {
+      "y": 0.7059,
+      "strength": 0.2366
+    },
+    {
+      "y": 0.8706,
+      "strength": 0.2213
+    },
+    {
+      "y": 0.8941,
+      "strength": 0.3852
+    }
+  ],
+  "regions": [
+    {
+      "id": "about-ground",
+      "kind": "chrome",
+      "note": "Existing midnight navy surface and sparse canvas starfield, with countable flat circular linework.",
+      "grid": null,
+      "codeDrawn": true,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 1536,
+        "h": 1024
+      },
+      "aspect": 1.5,
+      "palette": [
+        {
+          "hex": "#081620",
+          "coverage": 0.9192
+        },
+        {
+          "hex": "#0c1535",
+          "coverage": 0.0473
+        },
+        {
+          "hex": "#f4f5f8",
+          "coverage": 0.0122
+        },
+        {
+          "hex": "#c4c9f7",
+          "coverage": 0.0112
+        },
+        {
+          "hex": "#99a6f8",
+          "coverage": 0.0101
+        }
+      ],
+      "detail": {
+        "energy": 19.2557
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "about-label",
+      "kind": "text",
+      "note": "About me label from the user-selected comp.",
+      "grid": null,
+      "box": {
+        "x": 0.0664,
+        "y": 0.1074,
+        "w": 0.1172,
+        "h": 0.0176
+      },
+      "px": {
+        "x": 102,
+        "y": 110,
+        "w": 180,
+        "h": 18
+      },
+      "aspect": 10,
+      "palette": [
+        {
+          "hex": "#081525",
+          "coverage": 0.8511
+        },
+        {
+          "hex": "#a7b0e0",
+          "coverage": 0.0702
+        },
+        {
+          "hex": "#4f5682",
+          "coverage": 0.0478
+        },
+        {
+          "hex": "#101040",
+          "coverage": 0.0169
+        },
+        {
+          "hex": "#7582ab",
+          "coverage": 0.014
+        }
+      ],
+      "detail": {
+        "energy": 26.8102
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 7,
+          "capHeightPx": 10.1,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.7935,
+          "advTall": 0.7935,
+          "advX": null,
+          "gap": 0.529,
+          "xRatio": null,
+          "stemW": 0.22,
+          "contrast": 1.0907,
+          "serif": 0.334,
+          "densTall": 0.6367,
+          "densX": null,
+          "weight": 0.6367
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "intro-heading",
+      "kind": "text",
+      "note": "Hi, I’m Sean. in inherited Manrope.",
+      "grid": null,
+      "box": {
+        "x": 0.0645,
+        "y": 0.1406,
+        "w": 0.4004,
+        "h": 0.0859
+      },
+      "px": {
+        "x": 99,
+        "y": 144,
+        "w": 615,
+        "h": 88
+      },
+      "aspect": 6.9886,
+      "palette": [
+        {
+          "hex": "#08141f",
+          "coverage": 0.7525
+        },
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.2064
+        },
+        {
+          "hex": "#0c0c2c",
+          "coverage": 0.0158
+        },
+        {
+          "hex": "#373b4e",
+          "coverage": 0.0151
+        },
+        {
+          "hex": "#aaacbc",
+          "coverage": 0.0102
+        }
+      ],
+      "detail": {
+        "energy": 63.0002
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 8,
+          "capHeightPx": 69,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6961,
+          "advTall": 0.4641,
+          "advX": 0.6961,
+          "gap": 0.1305,
+          "xRatio": 0.7468,
+          "stemW": 0.1637,
+          "contrast": 1.1025,
+          "serif": 0.991,
+          "densTall": 0.662,
+          "densX": 0.5591,
+          "weight": 0.662
+        },
+        "widthClass": "normal",
+        "weightClass": "black",
+        "chosen": {
+          "family": "Alan Sans",
+          "weight": 400,
+          "fontSizePx": 99,
+          "source": "catalog",
+          "estimatedSize": true,
+          "stamp": "608653ebbd28"
+        }
+      }
+    },
+    {
+      "id": "intro-role",
+      "kind": "text",
+      "note": "Web developer. in lavender italic Georgia.",
+      "grid": null,
+      "box": {
+        "x": 0.0645,
+        "y": 0.2393,
+        "w": 0.4492,
+        "h": 0.0918
+      },
+      "px": {
+        "x": 99,
+        "y": 245,
+        "w": 690,
+        "h": 94
+      },
+      "aspect": 7.3404,
+      "palette": [
+        {
+          "hex": "#08131e",
+          "coverage": 0.7691
+        },
+        {
+          "hex": "#c4c7f7",
+          "coverage": 0.1822
+        },
+        {
+          "hex": "#0e0f2f",
+          "coverage": 0.0237
+        },
+        {
+          "hex": "#848ab9",
+          "coverage": 0.0139
+        },
+        {
+          "hex": "#31385b",
+          "coverage": 0.0111
+        }
+      ],
+      "detail": {
+        "energy": 66.7117
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 13,
+          "capHeightPx": 71.5,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6014,
+          "advTall": 0.6014,
+          "advX": 0.6014,
+          "gap": 0.0559,
+          "xRatio": 0.6713,
+          "stemW": 0.1381,
+          "contrast": 1.6752,
+          "serif": 0.9577,
+          "densTall": 0.3763,
+          "densX": 0.3978,
+          "weight": 0.3763
+        },
+        "widthClass": "normal",
+        "weightClass": "regular",
+        "chosen": {
+          "family": "Libre Caslon Text",
+          "weight": 400,
+          "fontSizePx": 102,
+          "source": "catalog",
+          "estimatedSize": true,
+          "stamp": "2654f5a6fde6"
+        }
+      }
+    },
+    {
+      "id": "education-heading",
+      "kind": "text",
+      "note": "Education heading.",
+      "grid": null,
+      "box": {
+        "x": 0.0677,
+        "y": 0.3682,
+        "w": 0.1432,
+        "h": 0.0195
+      },
+      "px": {
+        "x": 104,
+        "y": 377,
+        "w": 220,
+        "h": 20
+      },
+      "aspect": 11,
+      "palette": [
+        {
+          "hex": "#08141d",
+          "coverage": 0.8804
+        },
+        {
+          "hex": "#8391c7",
+          "coverage": 0.0373
+        },
+        {
+          "hex": "#4c557d",
+          "coverage": 0.0294
+        },
+        {
+          "hex": "#b5c3f3",
+          "coverage": 0.0275
+        },
+        {
+          "hex": "#0d0f31",
+          "coverage": 0.0255
+        }
+      ],
+      "detail": {
+        "energy": 27.129
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 9.8,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.8884,
+          "advTall": 0.8884,
+          "advX": null,
+          "gap": 0.4442,
+          "xRatio": null,
+          "stemW": 0.23,
+          "contrast": 1.16,
+          "serif": 0.5347,
+          "densTall": 0.636,
+          "densX": null,
+          "weight": 0.636
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "education-line",
+      "kind": "chrome",
+      "note": "Four semantic timeline markers joined by a one-pixel line; finite draw animation.",
+      "grid": null,
+      "box": {
+        "x": 0.0651,
+        "y": 0.3965,
+        "w": 0.8659,
+        "h": 0.0186
+      },
+      "px": {
+        "x": 100,
+        "y": 406,
+        "w": 1330,
+        "h": 19
+      },
+      "aspect": 70,
+      "palette": [
+        {
+          "hex": "#081620",
+          "coverage": 0.8823
+        },
+        {
+          "hex": "#373868",
+          "coverage": 0.0739
+        },
+        {
+          "hex": "#0c0f2f",
+          "coverage": 0.0324
+        },
+        {
+          "hex": "#a7aef6",
+          "coverage": 0.01
+        },
+        {
+          "hex": "#8888d8",
+          "coverage": 0.0013
+        }
+      ],
+      "detail": {
+        "energy": 9.3022
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "degree-title",
+      "kind": "text",
+      "note": "Bachelor of Science in Information Systems, two lines.",
+      "grid": null,
+      "box": {
+        "x": 0.0671,
+        "y": 0.4287,
+        "w": 0.3451,
+        "h": 0.0645
+      },
+      "px": {
+        "x": 103,
+        "y": 439,
+        "w": 530,
+        "h": 66
+      },
+      "aspect": 8.0303,
+      "palette": [
+        {
+          "hex": "#091520",
+          "coverage": 0.8083
+        },
+        {
+          "hex": "#f3f3f5",
+          "coverage": 0.1269
+        },
+        {
+          "hex": "#414758",
+          "coverage": 0.0291
+        },
+        {
+          "hex": "#7d8090",
+          "coverage": 0.0181
+        },
+        {
+          "hex": "#0e0e2e",
+          "coverage": 0.0176
+        }
+      ],
+      "detail": {
+        "energy": 86.2984
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 37,
+          "capHeightPx": 23.6,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.657,
+          "advTall": 0.445,
+          "advX": 0.6734,
+          "gap": 0.0854,
+          "xRatio": 0.7217,
+          "stemW": 0.1691,
+          "contrast": 1.1514,
+          "serif": 0.9764,
+          "densTall": 0.5699,
+          "densX": 0.5489,
+          "weight": 0.5699
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "education-school",
+      "kind": "text",
+      "note": "Immaculate Conception I-College of Arts and Technology.",
+      "grid": null,
+      "box": {
+        "x": 0.0671,
+        "y": 0.5029,
+        "w": 0.3711,
+        "h": 0.0244
+      },
+      "px": {
+        "x": 103,
+        "y": 515,
+        "w": 570,
+        "h": 25
+      },
+      "aspect": 22.8,
+      "palette": [
+        {
+          "hex": "#08131e",
+          "coverage": 0.8076
+        },
+        {
+          "hex": "#b5c1e2",
+          "coverage": 0.0639
+        },
+        {
+          "hex": "#101132",
+          "coverage": 0.0568
+        },
+        {
+          "hex": "#838aaf",
+          "coverage": 0.0442
+        },
+        {
+          "hex": "#50567a",
+          "coverage": 0.0275
+        }
+      ],
+      "detail": {
+        "energy": 55.552
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 47,
+          "capHeightPx": 15,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6007,
+          "advTall": 0.1502,
+          "advX": 0.634,
+          "gap": 0.1001,
+          "xRatio": 0.6583,
+          "stemW": 0.1402,
+          "contrast": 1.042,
+          "serif": 0.7158,
+          "densTall": 0.7499,
+          "densX": 0.5075,
+          "weight": 0.7499
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "education-period",
+      "kind": "text",
+      "note": "2023–Present, the confirmed academic period.",
+      "grid": null,
+      "box": {
+        "x": 0.4688,
+        "y": 0.4287,
+        "w": 0.1172,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 720,
+        "y": 439,
+        "w": 180,
+        "h": 28
+      },
+      "aspect": 6.4286,
+      "palette": [
+        {
+          "hex": "#08131d",
+          "coverage": 0.8472
+        },
+        {
+          "hex": "#f5f6f7",
+          "coverage": 0.0713
+        },
+        {
+          "hex": "#818391",
+          "coverage": 0.0289
+        },
+        {
+          "hex": "#3a4252",
+          "coverage": 0.0272
+        },
+        {
+          "hex": "#bfc3cc",
+          "coverage": 0.0255
+        }
+      ],
+      "detail": {
+        "energy": 42.6563
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 10,
+          "capHeightPx": 14.1,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.7078,
+          "advTall": 0.7078,
+          "advX": 0.6724,
+          "gap": 0.0708,
+          "xRatio": 0.7254,
+          "stemW": 0.1823,
+          "contrast": 1.0987,
+          "serif": null,
+          "densTall": 0.488,
+          "densX": 0.6393,
+          "weight": 0.488
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "period-label",
+      "kind": "text",
+      "note": "Academic period label.",
+      "grid": null,
+      "box": {
+        "x": 0.4688,
+        "y": 0.459,
+        "w": 0.1237,
+        "h": 0.0176
+      },
+      "px": {
+        "x": 720,
+        "y": 470,
+        "w": 190,
+        "h": 18
+      },
+      "aspect": 10.5556,
+      "palette": [
+        {
+          "hex": "#08131d",
+          "coverage": 0.7984
+        },
+        {
+          "hex": "#8290c0",
+          "coverage": 0.0942
+        },
+        {
+          "hex": "#2c3553",
+          "coverage": 0.0471
+        },
+        {
+          "hex": "#545f87",
+          "coverage": 0.0314
+        },
+        {
+          "hex": "#0c0c2e",
+          "coverage": 0.0288
+        }
+      ],
+      "detail": {
+        "energy": 29.6995
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 14,
+          "capHeightPx": 8.5,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.8384,
+          "advTall": 0.8384,
+          "advX": null,
+          "gap": 0.3236,
+          "xRatio": null,
+          "stemW": 0.2269,
+          "contrast": 1.1333,
+          "serif": 0.3316,
+          "densTall": 0.6058,
+          "densX": null,
+          "weight": 0.6058
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "education-year",
+      "kind": "text",
+      "note": "Year 4 of 4, current study year, not graduation.",
+      "grid": null,
+      "box": {
+        "x": 0.6615,
+        "y": 0.4287,
+        "w": 0.1237,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 1016,
+        "y": 439,
+        "w": 190,
+        "h": 28
+      },
+      "aspect": 6.7857,
+      "palette": [
+        {
+          "hex": "#08141d",
+          "coverage": 0.9052
+        },
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.0442
+        },
+        {
+          "hex": "#a0a5af",
+          "coverage": 0.03
+        },
+        {
+          "hex": "#384351",
+          "coverage": 0.0111
+        },
+        {
+          "hex": "#7b7d8d",
+          "coverage": 0.0095
+        }
+      ],
+      "detail": {
+        "energy": 27.2951
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 8,
+          "capHeightPx": 14.1,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6933,
+          "advTall": 0.711,
+          "advX": 0.6755,
+          "gap": 0.1067,
+          "xRatio": 0.724,
+          "stemW": 0.1823,
+          "contrast": 1.1213,
+          "serif": null,
+          "densTall": 0.472,
+          "densX": 0.5214,
+          "weight": 0.472
+        },
+        "widthClass": "normal",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "year-label",
+      "kind": "text",
+      "note": "Current year label.",
+      "grid": null,
+      "box": {
+        "x": 0.6615,
+        "y": 0.459,
+        "w": 0.1237,
+        "h": 0.0176
+      },
+      "px": {
+        "x": 1016,
+        "y": 470,
+        "w": 190,
+        "h": 18
+      },
+      "aspect": 10.5556,
+      "palette": [
+        {
+          "hex": "#08141f",
+          "coverage": 0.8342
+        },
+        {
+          "hex": "#91a0cc",
+          "coverage": 0.0561
+        },
+        {
+          "hex": "#0c0d2d",
+          "coverage": 0.0428
+        },
+        {
+          "hex": "#2a3557",
+          "coverage": 0.0374
+        },
+        {
+          "hex": "#4e5884",
+          "coverage": 0.0294
+        }
+      ],
+      "detail": {
+        "energy": 23.9063
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 8.5,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.7347,
+          "advTall": 0.7347,
+          "advX": null,
+          "gap": 0.3821,
+          "xRatio": null,
+          "stemW": 0.2255,
+          "contrast": 1.2269,
+          "serif": null,
+          "densTall": 0.6132,
+          "densX": null,
+          "weight": 0.6132
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "education-section",
+      "kind": "text",
+      "note": "BSIS 4-1 section.",
+      "grid": null,
+      "box": {
+        "x": 0.8646,
+        "y": 0.4287,
+        "w": 0.0781,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 1328,
+        "y": 439,
+        "w": 120,
+        "h": 28
+      },
+      "aspect": 4.2857,
+      "palette": [
+        {
+          "hex": "#091422",
+          "coverage": 0.8571
+        },
+        {
+          "hex": "#f1f2f5",
+          "coverage": 0.0927
+        },
+        {
+          "hex": "#7d7d8d",
+          "coverage": 0.0251
+        },
+        {
+          "hex": "#3b4555",
+          "coverage": 0.015
+        },
+        {
+          "hex": "#343858",
+          "coverage": 0.01
+        }
+      ],
+      "detail": {
+        "energy": 26.2047
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 7,
+          "capHeightPx": 14.1,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6914,
+          "advTall": 0.6914,
+          "advX": null,
+          "gap": 0.0886,
+          "xRatio": 0.478,
+          "stemW": 0.1771,
+          "contrast": 1.0341,
+          "serif": null,
+          "densTall": 0.5933,
+          "densX": null,
+          "weight": 0.5933
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "section-label",
+      "kind": "text",
+      "note": "Section label.",
+      "grid": null,
+      "box": {
+        "x": 0.8646,
+        "y": 0.459,
+        "w": 0.0781,
+        "h": 0.0176
+      },
+      "px": {
+        "x": 1328,
+        "y": 470,
+        "w": 120,
+        "h": 18
+      },
+      "aspect": 6.6667,
+      "palette": [
+        {
+          "hex": "#081320",
+          "coverage": 0.8494
+        },
+        {
+          "hex": "#7e8ebe",
+          "coverage": 0.0711
+        },
+        {
+          "hex": "#313a5a",
+          "coverage": 0.0293
+        },
+        {
+          "hex": "#1d1d43",
+          "coverage": 0.0251
+        },
+        {
+          "hex": "#586388",
+          "coverage": 0.0251
+        }
+      ],
+      "detail": {
+        "energy": 15.8234
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 7,
+          "capHeightPx": 8.5,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.7326,
+          "advTall": 0.7326,
+          "advX": null,
+          "gap": 0.3517,
+          "xRatio": null,
+          "stemW": 0.2295,
+          "contrast": 1.1207,
+          "serif": 0.4101,
+          "densTall": 0.6224,
+          "densX": null,
+          "weight": 0.6224
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "intro-bio",
+      "kind": "text",
+      "note": "First-person identity, fourth-year Information Systems studies, and confirmed location.",
+      "grid": null,
+      "box": {
+        "x": 0.0677,
+        "y": 0.5674,
+        "w": 0.4883,
+        "h": 0.0635
+      },
+      "px": {
+        "x": 104,
+        "y": 581,
+        "w": 750,
+        "h": 65
+      },
+      "aspect": 11.5385,
+      "palette": [
+        {
+          "hex": "#08131d",
+          "coverage": 0.8329
+        },
+        {
+          "hex": "#0f1030",
+          "coverage": 0.0508
+        },
+        {
+          "hex": "#ebf0f8",
+          "coverage": 0.0435
+        },
+        {
+          "hex": "#c5cce5",
+          "coverage": 0.0408
+        },
+        {
+          "hex": "#3a4057",
+          "coverage": 0.0321
+        }
+      ],
+      "detail": {
+        "energy": 57.6258
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 90,
+          "capHeightPx": 17.8,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6091,
+          "advTall": 0.526,
+          "advX": 0.6091,
+          "gap": 0.1384,
+          "xRatio": 0.6916,
+          "stemW": 0.1304,
+          "contrast": 1.0602,
+          "serif": 0.6265,
+          "densTall": 0.4169,
+          "densX": 0.4843,
+          "weight": 0.4169
+        },
+        "widthClass": "normal",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "project-bio",
+      "kind": "text",
+      "note": "Confirmed front-end and back-end work on the ongoing Pharxmaco team project using PHP, CodeIgniter 4 and MySQL.",
+      "grid": null,
+      "box": {
+        "x": 0.0677,
+        "y": 0.6523,
+        "w": 0.4655,
+        "h": 0.0889
+      },
+      "px": {
+        "x": 104,
+        "y": 668,
+        "w": 715,
+        "h": 91
+      },
+      "aspect": 7.8571,
+      "palette": [
+        {
+          "hex": "#08141e",
+          "coverage": 0.8626
+        },
+        {
+          "hex": "#0b0c2d",
+          "coverage": 0.0446
+        },
+        {
+          "hex": "#d3dbf3",
+          "coverage": 0.0389
+        },
+        {
+          "hex": "#333957",
+          "coverage": 0.0275
+        },
+        {
+          "hex": "#6c7292",
+          "coverage": 0.0265
+        }
+      ],
+      "detail": {
+        "energy": 43.8368
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 94,
+          "capHeightPx": 17.3,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6339,
+          "advTall": 0.6394,
+          "advX": 0.6339,
+          "gap": 0.1163,
+          "xRatio": 0.7263,
+          "stemW": 0.1309,
+          "contrast": 1.0635,
+          "serif": 0.7184,
+          "densTall": 0.4068,
+          "densX": 0.4643,
+          "weight": 0.4068
+        },
+        "widthClass": "normal",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "resume-action",
+      "kind": "control",
+      "note": "Download résumé action, DOCX label and inherited download icon.",
+      "grid": null,
+      "box": {
+        "x": 0.5977,
+        "y": 0.5752,
+        "w": 0.2259,
+        "h": 0.0586
+      },
+      "px": {
+        "x": 918,
+        "y": 589,
+        "w": 347,
+        "h": 60
+      },
+      "aspect": 5.7833,
+      "palette": [
+        {
+          "hex": "#98a5f8",
+          "coverage": 0.7655
+        },
+        {
+          "hex": "#747cc3",
+          "coverage": 0.0983
+        },
+        {
+          "hex": "#0b122b",
+          "coverage": 0.0811
+        },
+        {
+          "hex": "#8288f6",
+          "coverage": 0.0405
+        },
+        {
+          "hex": "#13164a",
+          "coverage": 0.0145
+        }
+      ],
+      "detail": {
+        "energy": 32.086
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "availability",
+      "kind": "text",
+      "note": "Open to junior web developer roles, a status rather than a button.",
+      "grid": null,
+      "box": {
+        "x": 0.5977,
+        "y": 0.6611,
+        "w": 0.2259,
+        "h": 0.0518
+      },
+      "px": {
+        "x": 918,
+        "y": 677,
+        "w": 347,
+        "h": 53
+      },
+      "aspect": 6.5472,
+      "palette": [
+        {
+          "hex": "#09181c",
+          "coverage": 0.8598
+        },
+        {
+          "hex": "#3f5951",
+          "coverage": 0.0587
+        },
+        {
+          "hex": "#d4eade",
+          "coverage": 0.0349
+        },
+        {
+          "hex": "#243c3d",
+          "coverage": 0.0257
+        },
+        {
+          "hex": "#6f8b81",
+          "coverage": 0.0209
+        }
+      ],
+      "detail": {
+        "energy": 39.9435
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 24,
+          "capHeightPx": 31.5,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.2857,
+          "advTall": null,
+          "advX": 0.2857,
+          "gap": 0.0317,
+          "xRatio": 0.3077,
+          "stemW": 0.0635,
+          "contrast": 1.0306,
+          "serif": null,
+          "densTall": null,
+          "densX": 0.5415,
+          "weight": 0.5415
+        },
+        "widthClass": "compressed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "toolkit-heading",
+      "kind": "text",
+      "note": "My development toolkit section heading.",
+      "grid": null,
+      "box": {
+        "x": 0.0677,
+        "y": 0.792,
+        "w": 0.2116,
+        "h": 0.0215
+      },
+      "px": {
+        "x": 104,
+        "y": 811,
+        "w": 325,
+        "h": 22
+      },
+      "aspect": 14.7727,
+      "palette": [
+        {
+          "hex": "#08131f",
+          "coverage": 0.827
+        },
+        {
+          "hex": "#111536",
+          "coverage": 0.084
+        },
+        {
+          "hex": "#bccaf4",
+          "coverage": 0.0414
+        },
+        {
+          "hex": "#293663",
+          "coverage": 0.0268
+        },
+        {
+          "hex": "#4b537c",
+          "coverage": 0.0207
+        }
+      ],
+      "detail": {
+        "energy": 52.5803
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 20,
+          "capHeightPx": 10.3,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.6958,
+          "advTall": 0.6958,
+          "advX": null,
+          "gap": 0.4207,
+          "xRatio": null,
+          "stemW": 0.2166,
+          "contrast": 1.1526,
+          "serif": null,
+          "densTall": 0.5993,
+          "densX": null,
+          "weight": 0.5993
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "backend-tools",
+      "kind": "chrome",
+      "note": "Flat existing PHP and CodeIgniter 4 logos with accessible text names; Backend category.",
+      "grid": null,
+      "box": {
+        "x": 0.0677,
+        "y": 0.8252,
+        "w": 0.2337,
+        "h": 0.0938
+      },
+      "px": {
+        "x": 104,
+        "y": 845,
+        "w": 359,
+        "h": 96
+      },
+      "aspect": 3.7396,
+      "palette": [
+        {
+          "hex": "#08171c",
+          "coverage": 0.5361
+        },
+        {
+          "hex": "#0b1838",
+          "coverage": 0.4036
+        },
+        {
+          "hex": "#304565",
+          "coverage": 0.0236
+        },
+        {
+          "hex": "#2b3868",
+          "coverage": 0.0187
+        },
+        {
+          "hex": "#b8c0f7",
+          "coverage": 0.0179
+        }
+      ],
+      "detail": {
+        "energy": 21.44
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "database-tools",
+      "kind": "chrome",
+      "note": "Flat existing MySQL mark and accessible text name; Database category.",
+      "grid": null,
+      "box": {
+        "x": 0.3555,
+        "y": 0.8252,
+        "w": 0.1237,
+        "h": 0.0938
+      },
+      "px": {
+        "x": 546,
+        "y": 845,
+        "w": 190,
+        "h": 96
+      },
+      "aspect": 1.9792,
+      "palette": [
+        {
+          "hex": "#08141a",
+          "coverage": 0.5129
+        },
+        {
+          "hex": "#0c1838",
+          "coverage": 0.416
+        },
+        {
+          "hex": "#314169",
+          "coverage": 0.0432
+        },
+        {
+          "hex": "#7781a5",
+          "coverage": 0.0149
+        },
+        {
+          "hex": "#b4c1e5",
+          "coverage": 0.0129
+        }
+      ],
+      "detail": {
+        "energy": 16.1252
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "frontend-tools",
+      "kind": "chrome",
+      "note": "Flat existing HTML, CSS, JavaScript and jQuery marks with accessible text names; Frontend category.",
+      "grid": null,
+      "box": {
+        "x": 0.5189,
+        "y": 0.8252,
+        "w": 0.4134,
+        "h": 0.0938
+      },
+      "px": {
+        "x": 797,
+        "y": 845,
+        "w": 635,
+        "h": 96
+      },
+      "aspect": 6.6146,
+      "palette": [
+        {
+          "hex": "#08151c",
+          "coverage": 0.542
+        },
+        {
+          "hex": "#0c1939",
+          "coverage": 0.3996
+        },
+        {
+          "hex": "#b6bef5",
+          "coverage": 0.0286
+        },
+        {
+          "hex": "#38436b",
+          "coverage": 0.021
+        },
+        {
+          "hex": "#7180a2",
+          "coverage": 0.0088
+        }
+      ],
+      "detail": {
+        "energy": 23.9764
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "32647ac420b47ccdbc7bc1382538b5c7723467ca8e5a74dae232ac7e89a8a40a",
+  "regionsSource": {
+    "path": ".impeccable/build/about-regions.json",
+    "sha256": "b60e425a2bf7a09917d4a132a2de4fe4a07cd1eb5df518bc211896dace3d9ebc"
+  }
+}

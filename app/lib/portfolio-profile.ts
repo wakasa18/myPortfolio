@@ -14,18 +14,19 @@ export const profile = {
   programYears: 4,
   // Short topics shown as chips on the education card. Replace with your actual coursework if you prefer.
   studyFocus: ["Web development", "Database integration", "Debugging"],
-  availability: "Open to junior web developer roles",
+  availability: "Open to OJT and junior web developer roles",
   // Set to e.g. "/images/sean.jpg" to show your photo on the education card (with an animated ring).
   // While it is null, the card leads with the degree title instead.
   photoSrc: null as string | null,
-  resumeHref: "/downloads/Sean_Villanueva_Resume.docx",
+  githubHref: "https://github.com/wakasa18",
+  resumeHref: "/downloads/Villanueva_Sean_Web-Developer.pdf",
   portfolioHref: "/downloads/Sean_Villanueva_Portfolio.docx",
 } as const;
 
 export const pharmacyProject = {
   name: "Pharxmaco",
   title: "Development of an Online Point of Sale and Inventory System for Pharxmaco Drugstore with Sales Forecasting",
-  period: "2025–2026",
+  period: "2025–Present",
   status: "Ongoing development",
   role: "Web developer · Team project",
   liveHref: "https://silver-fly-191014.hostingersite.com/",

@@ -95,7 +95,7 @@ export function AboutSection({ paused = false }: { paused?: boolean }) {
     <div className="about-details" data-scroll-reveal data-reveal-stagger>
       <div data-reveal-detail>
         <h3>On our team project</h3>
-        <p>For our Pharxmaco Drugstore project, I work on both the front end and back end using PHP, CodeIgniter 4, MySQL, and browser technologies. I contribute to sales and inventory features, user access, database integration, debugging, and interface improvements. My technical work includes SQL queries and CRUD operations.</p>
+        <p>For our Pharxmaco Drugstore project, I work on both the front end and back end using PHP, CodeIgniter 4, MySQL, and browser technologies. I built the sales, inventory, user access, refund and sales forecasting features, along with database integration, debugging, and interface improvements. My technical work includes SQL queries and CRUD operations.</p>
       </div>
       <div data-reveal-detail>
         <h3>How I work</h3>

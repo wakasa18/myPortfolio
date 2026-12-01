@@ -1,0 +1,1273 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-10-26T10:33:33.305Z",
+  "comp": "output/design/work-section-concept-v1.png",
+  "warnings": [
+    "region page-ground: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)",
+    "region page-ground: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region application-preview: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)",
+    "region application-preview: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region app-products: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)",
+    "region app-order: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)"
+  ],
+  "uncoveredInkCells": [],
+  "compSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "aspect": 1.5,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#0b192b",
+      "coverage": 0.9527
+    },
+    {
+      "hex": "#f1f2f5",
+      "coverage": 0.0162
+    },
+    {
+      "hex": "#293551",
+      "coverage": 0.0107
+    },
+    {
+      "hex": "#b9bdf8",
+      "coverage": 0.0105
+    },
+    {
+      "hex": "#4a5772",
+      "coverage": 0.01
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0471,
+      "strength": 0.3124
+    },
+    {
+      "y": 0.1765,
+      "strength": 0.3138
+    },
+    {
+      "y": 0.2235,
+      "strength": 0.5089
+    },
+    {
+      "y": 0.4235,
+      "strength": 0.2804
+    },
+    {
+      "y": 0.4824,
+      "strength": 0.2002
+    },
+    {
+      "y": 0.5529,
+      "strength": 0.2901
+    },
+    {
+      "y": 0.7294,
+      "strength": 0.3116
+    },
+    {
+      "y": 0.7765,
+      "strength": 0.291
+    },
+    {
+      "y": 0.8118,
+      "strength": 0.399
+    }
+  ],
+  "regions": [
+    {
+      "id": "page-ground",
+      "kind": "chrome",
+      "note": "Existing flat midnight navy page surface with sparse canvas stars behind the semantic section content.",
+      "grid": null,
+      "codeDrawn": true,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 1536,
+        "h": 1024
+      },
+      "aspect": 1.5,
+      "palette": [
+        {
+          "hex": "#0b192b",
+          "coverage": 0.9527
+        },
+        {
+          "hex": "#f1f2f5",
+          "coverage": 0.0162
+        },
+        {
+          "hex": "#293551",
+          "coverage": 0.0107
+        },
+        {
+          "hex": "#b9bdf8",
+          "coverage": 0.0105
+        },
+        {
+          "hex": "#4a5772",
+          "coverage": 0.01
+        }
+      ],
+      "detail": {
+        "energy": 20.1396
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "navigation",
+      "kind": "chrome",
+      "note": "Existing wordmark, main navigation and Email me; unchanged site chrome.",
+      "grid": null,
+      "box": {
+        "x": 0.0365,
+        "y": 0.0293,
+        "w": 0.9245,
+        "h": 0.0771
+      },
+      "px": {
+        "x": 56,
+        "y": 30,
+        "w": 1420,
+        "h": 79
+      },
+      "aspect": 17.9747,
+      "palette": [
+        {
+          "hex": "#081828",
+          "coverage": 0.957
+        },
+        {
+          "hex": "#404c6b",
+          "coverage": 0.0244
+        },
+        {
+          "hex": "#606b92",
+          "coverage": 0.0091
+        },
+        {
+          "hex": "#f1f3f8",
+          "coverage": 0.0077
+        },
+        {
+          "hex": "#717787",
+          "coverage": 0.0017
+        }
+      ],
+      "detail": {
+        "energy": 17.7333
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "work-heading",
+      "kind": "text",
+      "note": "Selected work heading, with lavender italic serif work.",
+      "grid": null,
+      "box": {
+        "x": 0.0378,
+        "y": 0.1475,
+        "w": 0.3678,
+        "h": 0.083
+      },
+      "px": {
+        "x": 58,
+        "y": 151,
+        "w": 565,
+        "h": 85
+      },
+      "aspect": 6.6471,
+      "palette": [
+        {
+          "hex": "#081728",
+          "coverage": 0.753
+        },
+        {
+          "hex": "#f3f4f8",
+          "coverage": 0.1602
+        },
+        {
+          "hex": "#b9c1f8",
+          "coverage": 0.0666
+        },
+        {
+          "hex": "#353960",
+          "coverage": 0.011
+        },
+        {
+          "hex": "#8891a6",
+          "coverage": 0.0093
+        }
+      ],
+      "detail": {
+        "energy": 76.1391
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 10,
+          "capHeightPx": 68.6,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6413,
+          "advTall": 0.6778,
+          "advX": 0.6413,
+          "gap": 0.0437,
+          "xRatio": 0.6581,
+          "stemW": 0.1301,
+          "contrast": 1.0832,
+          "serif": 1.0747,
+          "densTall": 0.454,
+          "densX": 0.5332,
+          "weight": 0.454
+        },
+        "widthClass": "normal",
+        "weightClass": "regular",
+        "chosen": {
+          "family": "Biryani",
+          "weight": 400,
+          "fontSizePx": 98,
+          "source": "catalog",
+          "estimatedSize": true,
+          "stamp": "1c7e2409fc6f"
+        }
+      }
+    },
+    {
+      "id": "work-intro",
+      "kind": "text",
+      "note": "Short factual account of Sean's ongoing team project.",
+      "grid": null,
+      "box": {
+        "x": 0.7956,
+        "y": 0.1631,
+        "w": 0.1693,
+        "h": 0.0674
+      },
+      "px": {
+        "x": 1222,
+        "y": 167,
+        "w": 260,
+        "h": 69
+      },
+      "aspect": 3.7681,
+      "palette": [
+        {
+          "hex": "#091629",
+          "coverage": 0.8515
+        },
+        {
+          "hex": "#657389",
+          "coverage": 0.0548
+        },
+        {
+          "hex": "#bcc7dc",
+          "coverage": 0.045
+        },
+        {
+          "hex": "#929db5",
+          "coverage": 0.031
+        },
+        {
+          "hex": "#4b5070",
+          "coverage": 0.0176
+        }
+      ],
+      "detail": {
+        "energy": 57.9804
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 3,
+          "glyphs": 71,
+          "capHeightPx": 12,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6643,
+          "advTall": 0.1939,
+          "advX": 0.6649,
+          "gap": 0.0831,
+          "xRatio": 0.7367,
+          "stemW": 0.1669,
+          "contrast": 1.0692,
+          "serif": 0.3219,
+          "densTall": 0.6819,
+          "densX": 0.53,
+          "weight": 0.6819
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "chapter-controls",
+      "kind": "control",
+      "note": "Three numbered chapter buttons for point of sale, inventory and transaction history.",
+      "grid": null,
+      "box": {
+        "x": 0.0384,
+        "y": 0.2637,
+        "w": 0.9219,
+        "h": 0.0508
+      },
+      "px": {
+        "x": 59,
+        "y": 270,
+        "w": 1416,
+        "h": 52
+      },
+      "aspect": 27.2308,
+      "palette": [
+        {
+          "hex": "#0b182c",
+          "coverage": 0.9336
+        },
+        {
+          "hex": "#39486b",
+          "coverage": 0.0273
+        },
+        {
+          "hex": "#181848",
+          "coverage": 0.025
+        },
+        {
+          "hex": "#c8caf6",
+          "coverage": 0.0097
+        },
+        {
+          "hex": "#657295",
+          "coverage": 0.0044
+        }
+      ],
+      "detail": {
+        "energy": 10.4912
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "project-title",
+      "kind": "text",
+      "note": "Pharxmaco project name.",
+      "grid": null,
+      "box": {
+        "x": 0.0397,
+        "y": 0.3594,
+        "w": 0.2422,
+        "h": 0.0684
+      },
+      "px": {
+        "x": 61,
+        "y": 368,
+        "w": 372,
+        "h": 70
+      },
+      "aspect": 5.3143,
+      "palette": [
+        {
+          "hex": "#081626",
+          "coverage": 0.691
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.2632
+        },
+        {
+          "hex": "#2d3647",
+          "coverage": 0.0201
+        },
+        {
+          "hex": "#a2a2b1",
+          "coverage": 0.0137
+        },
+        {
+          "hex": "#626978",
+          "coverage": 0.0119
+        }
+      ],
+      "detail": {
+        "energy": 62.4487
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 8,
+          "capHeightPx": 52.4,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.7059,
+          "advTall": 0.7059,
+          "advX": 0.7059,
+          "gap": 0.0763,
+          "xRatio": 0.7449,
+          "stemW": 0.1788,
+          "contrast": 1.1564,
+          "serif": 0.9974,
+          "densTall": 0.504,
+          "densX": 0.5521,
+          "weight": 0.504
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "project-subtitle",
+      "kind": "text",
+      "note": "Point of sale and inventory subtitle.",
+      "grid": null,
+      "box": {
+        "x": 0.0417,
+        "y": 0.4395,
+        "w": 0.2279,
+        "h": 0.0293
+      },
+      "px": {
+        "x": 64,
+        "y": 450,
+        "w": 350,
+        "h": 30
+      },
+      "aspect": 11.6667,
+      "palette": [
+        {
+          "hex": "#081425",
+          "coverage": 0.8267
+        },
+        {
+          "hex": "#e7eef6",
+          "coverage": 0.0793
+        },
+        {
+          "hex": "#a6adc0",
+          "coverage": 0.0379
+        },
+        {
+          "hex": "#40485e",
+          "coverage": 0.0302
+        },
+        {
+          "hex": "#73778c",
+          "coverage": 0.0259
+        }
+      ],
+      "detail": {
+        "energy": 75.3631
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 21,
+          "capHeightPx": 18.6,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6321,
+          "advTall": 0.4438,
+          "advX": 0.6456,
+          "gap": 0.1076,
+          "xRatio": 0.7166,
+          "stemW": 0.1462,
+          "contrast": 1.0974,
+          "serif": 0.3649,
+          "densTall": 0.4354,
+          "densX": 0.4903,
+          "weight": 0.4354
+        },
+        "widthClass": "normal",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "project-status",
+      "kind": "text",
+      "note": "Ongoing team project and 2025–2026 period.",
+      "grid": null,
+      "box": {
+        "x": 0.0417,
+        "y": 0.4795,
+        "w": 0.2181,
+        "h": 0.0176
+      },
+      "px": {
+        "x": 64,
+        "y": 491,
+        "w": 335,
+        "h": 18
+      },
+      "aspect": 18.6111,
+      "palette": [
+        {
+          "hex": "#091426",
+          "coverage": 0.8708
+        },
+        {
+          "hex": "#aab7cf",
+          "coverage": 0.0517
+        },
+        {
+          "hex": "#3a455b",
+          "coverage": 0.0441
+        },
+        {
+          "hex": "#2c2f4d",
+          "coverage": 0.0182
+        },
+        {
+          "hex": "#081010",
+          "coverage": 0.0152
+        }
+      ],
+      "detail": {
+        "energy": 52.8151
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 29,
+          "capHeightPx": 8.3,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.7655,
+          "advTall": 0.7655,
+          "advX": null,
+          "gap": 0.2702,
+          "xRatio": null,
+          "stemW": 0.2381,
+          "contrast": 1.1514,
+          "serif": 0.4181,
+          "densTall": 0.5856,
+          "densX": null,
+          "weight": 0.5856
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "project-description",
+      "kind": "text",
+      "note": "Confirmed project full title and scope.",
+      "grid": null,
+      "box": {
+        "x": 0.0417,
+        "y": 0.5244,
+        "w": 0.2292,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 64,
+        "y": 537,
+        "w": 352,
+        "h": 72
+      },
+      "aspect": 4.8889,
+      "palette": [
+        {
+          "hex": "#091425",
+          "coverage": 0.8541
+        },
+        {
+          "hex": "#eaedf1",
+          "coverage": 0.0591
+        },
+        {
+          "hex": "#b3b8c4",
+          "coverage": 0.035
+        },
+        {
+          "hex": "#888b9c",
+          "coverage": 0.027
+        },
+        {
+          "hex": "#384150",
+          "coverage": 0.0248
+        }
+      ],
+      "detail": {
+        "energy": 68.6926
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 3,
+          "glyphs": 86,
+          "capHeightPx": 12.4,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6389,
+          "advTall": 0.48,
+          "advX": 0.6502,
+          "gap": 0.0826,
+          "xRatio": 0.7311,
+          "stemW": 0.1721,
+          "contrast": 1.0766,
+          "serif": 0.3579,
+          "densTall": 0.4971,
+          "densX": 0.5576,
+          "weight": 0.4971
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "project-role",
+      "kind": "text",
+      "note": "Sean's front-end and back-end contribution.",
+      "grid": null,
+      "box": {
+        "x": 0.0417,
+        "y": 0.6455,
+        "w": 0.2311,
+        "h": 0.0469
+      },
+      "px": {
+        "x": 64,
+        "y": 661,
+        "w": 355,
+        "h": 48
+      },
+      "aspect": 7.3958,
+      "palette": [
+        {
+          "hex": "#091625",
+          "coverage": 0.9039
+        },
+        {
+          "hex": "#494d5e",
+          "coverage": 0.0345
+        },
+        {
+          "hex": "#eef0f4",
+          "coverage": 0.0287
+        },
+        {
+          "hex": "#9ca4b1",
+          "coverage": 0.0218
+        },
+        {
+          "hex": "#6d7688",
+          "coverage": 0.0111
+        }
+      ],
+      "detail": {
+        "energy": 49.2888
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 38,
+          "capHeightPx": 11.5,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6761,
+          "advTall": 0.7081,
+          "advX": 0.6556,
+          "gap": 0.0787,
+          "xRatio": 0.7222,
+          "stemW": 0.1717,
+          "contrast": 1.1208,
+          "serif": 0.2282,
+          "densTall": 0.4831,
+          "densX": 0.552,
+          "weight": 0.4831
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "project-actions",
+      "kind": "control",
+      "note": "Live project and downloadable project brief links; cashier login remains visible underneath as explicitly requested.",
+      "grid": null,
+      "box": {
+        "x": 0.0423,
+        "y": 0.7256,
+        "w": 0.2122,
+        "h": 0.0303
+      },
+      "px": {
+        "x": 65,
+        "y": 743,
+        "w": 326,
+        "h": 31
+      },
+      "aspect": 10.5161,
+      "palette": [
+        {
+          "hex": "#081525",
+          "coverage": 0.7983
+        },
+        {
+          "hex": "#cdd9f6",
+          "coverage": 0.0795
+        },
+        {
+          "hex": "#848fb7",
+          "coverage": 0.0547
+        },
+        {
+          "hex": "#b0b7e8",
+          "coverage": 0.0513
+        },
+        {
+          "hex": "#484d7a",
+          "coverage": 0.0162
+        }
+      ],
+      "detail": {
+        "energy": 63.9262
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "technology",
+      "kind": "text",
+      "note": "PHP, CodeIgniter 4 and MySQL technology line.",
+      "grid": null,
+      "box": {
+        "x": 0.0423,
+        "y": 0.7988,
+        "w": 0.2083,
+        "h": 0.0381
+      },
+      "px": {
+        "x": 65,
+        "y": 818,
+        "w": 320,
+        "h": 39
+      },
+      "aspect": 8.2051,
+      "palette": [
+        {
+          "hex": "#081627",
+          "coverage": 0.9001
+        },
+        {
+          "hex": "#444c5f",
+          "coverage": 0.0372
+        },
+        {
+          "hex": "#9ea8bb",
+          "coverage": 0.0233
+        },
+        {
+          "hex": "#767b90",
+          "coverage": 0.0226
+        },
+        {
+          "hex": "#d7dde9",
+          "coverage": 0.0168
+        }
+      ],
+      "detail": {
+        "energy": 37.1077
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 32,
+          "capHeightPx": 9.6,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.6631,
+          "advTall": 0.7234,
+          "advX": null,
+          "gap": 0.1055,
+          "xRatio": null,
+          "stemW": 0.1874,
+          "contrast": 1.0851,
+          "serif": 0.375,
+          "densTall": 0.5123,
+          "densX": null,
+          "weight": 0.5123
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "application-preview",
+      "kind": "chrome",
+      "note": "Semantic web interface: navigation labels, tabular inventory entries, medicine rows, cart amounts and search field. Tables and UI chrome rendered as HTML and CSS.",
+      "grid": null,
+      "codeDrawn": true,
+      "container": true,
+      "box": {
+        "x": 0.3079,
+        "y": 0.3262,
+        "w": 0.653,
+        "h": 0.54
+      },
+      "px": {
+        "x": 473,
+        "y": 334,
+        "w": 1003,
+        "h": 553
+      },
+      "aspect": 1.8137,
+      "palette": [
+        {
+          "hex": "#111b31",
+          "coverage": 0.918
+        },
+        {
+          "hex": "#354564",
+          "coverage": 0.034
+        },
+        {
+          "hex": "#b7bbf8",
+          "coverage": 0.0234
+        },
+        {
+          "hex": "#e8eaed",
+          "coverage": 0.0148
+        },
+        {
+          "hex": "#6f7c94",
+          "coverage": 0.0097
+        }
+      ],
+      "detail": {
+        "energy": 19.2841
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "preview-caption",
+      "kind": "text",
+      "note": "Clear illustrative preview and sample data label.",
+      "grid": null,
+      "box": {
+        "x": 0.3079,
+        "y": 0.877,
+        "w": 0.235,
+        "h": 0.0166
+      },
+      "px": {
+        "x": 473,
+        "y": 898,
+        "w": 361,
+        "h": 17
+      },
+      "aspect": 21.2353,
+      "palette": [
+        {
+          "hex": "#081627",
+          "coverage": 0.8981
+        },
+        {
+          "hex": "#253344",
+          "coverage": 0.0372
+        },
+        {
+          "hex": "#535e77",
+          "coverage": 0.0331
+        },
+        {
+          "hex": "#75839d",
+          "coverage": 0.0289
+        },
+        {
+          "hex": "#98a8c8",
+          "coverage": 0.0028
+        }
+      ],
+      "detail": {
+        "energy": 23.2187
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 29,
+          "capHeightPx": 9.1,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6035,
+          "advTall": 0.2195,
+          "advX": 0.6767,
+          "gap": 0.0732,
+          "xRatio": 0.7566,
+          "stemW": 0.1989,
+          "contrast": 1.121,
+          "serif": 0.2997,
+          "densTall": 0.706,
+          "densX": 0.6302,
+          "weight": 0.706
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "following-chapter",
+      "kind": "control",
+      "note": "Next chapter entry and progress rule.",
+      "grid": null,
+      "box": {
+        "x": 0.0384,
+        "y": 0.9502,
+        "w": 0.916,
+        "h": 0.0459
+      },
+      "px": {
+        "x": 59,
+        "y": 973,
+        "w": 1407,
+        "h": 47
+      },
+      "aspect": 29.9362,
+      "palette": [
+        {
+          "hex": "#081727",
+          "coverage": 0.9802
+        },
+        {
+          "hex": "#495270",
+          "coverage": 0.0113
+        },
+        {
+          "hex": "#66768a",
+          "coverage": 0.0034
+        },
+        {
+          "hex": "#f3f5f8",
+          "coverage": 0.0032
+        },
+        {
+          "hex": "#283848",
+          "coverage": 0.0019
+        }
+      ],
+      "detail": {
+        "energy": 9.1687
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "app-sidebar",
+      "kind": "chrome",
+      "note": "Navigation list, pharmacy mark and app name in a semantic sidebar.",
+      "grid": null,
+      "parentId": "application-preview",
+      "box": {
+        "x": 0.3171,
+        "y": 0.3418,
+        "w": 0.1061,
+        "h": 0.3711
+      },
+      "px": {
+        "x": 487,
+        "y": 350,
+        "w": 163,
+        "h": 380
+      },
+      "aspect": 0.4289,
+      "palette": [
+        {
+          "hex": "#151834",
+          "coverage": 0.8545
+        },
+        {
+          "hex": "#263553",
+          "coverage": 0.1095
+        },
+        {
+          "hex": "#4e5a74",
+          "coverage": 0.0133
+        },
+        {
+          "hex": "#79879e",
+          "coverage": 0.0129
+        },
+        {
+          "hex": "#aab8ce",
+          "coverage": 0.0098
+        }
+      ],
+      "detail": {
+        "energy": 10.9135
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "app-search",
+      "kind": "control",
+      "note": "Sample interface search field and icon.",
+      "grid": null,
+      "parentId": "application-preview",
+      "box": {
+        "x": 0.4518,
+        "y": 0.3555,
+        "w": 0.2962,
+        "h": 0.0371
+      },
+      "px": {
+        "x": 694,
+        "y": 364,
+        "w": 455,
+        "h": 38
+      },
+      "aspect": 11.9737,
+      "palette": [
+        {
+          "hex": "#181a3a",
+          "coverage": 0.7233
+        },
+        {
+          "hex": "#182839",
+          "coverage": 0.2355
+        },
+        {
+          "hex": "#4e5a79",
+          "coverage": 0.0264
+        },
+        {
+          "hex": "#8998b7",
+          "coverage": 0.0112
+        },
+        {
+          "hex": "#6d788d",
+          "coverage": 0.0036
+        }
+      ],
+      "detail": {
+        "energy": 11.109
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "app-products",
+      "kind": "chrome",
+      "note": "Semantic medicine product table with names, stock counts, prices and Add labels.",
+      "grid": null,
+      "codeDrawn": true,
+      "parentId": "application-preview",
+      "box": {
+        "x": 0.4518,
+        "y": 0.417,
+        "w": 0.2747,
+        "h": 0.416
+      },
+      "px": {
+        "x": 694,
+        "y": 427,
+        "w": 422,
+        "h": 426
+      },
+      "aspect": 0.9906,
+      "palette": [
+        {
+          "hex": "#122232",
+          "coverage": 0.5504
+        },
+        {
+          "hex": "#171a3a",
+          "coverage": 0.3859
+        },
+        {
+          "hex": "#e5e7ea",
+          "coverage": 0.0357
+        },
+        {
+          "hex": "#33405f",
+          "coverage": 0.0166
+        },
+        {
+          "hex": "#636f80",
+          "coverage": 0.0114
+        }
+      ],
+      "detail": {
+        "energy": 22.7493
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "app-order",
+      "kind": "chrome",
+      "note": "Sample order table with line items, quantities, subtotal and completion control.",
+      "grid": null,
+      "codeDrawn": true,
+      "parentId": "application-preview",
+      "box": {
+        "x": 0.7409,
+        "y": 0.4141,
+        "w": 0.2018,
+        "h": 0.4199
+      },
+      "px": {
+        "x": 1138,
+        "y": 424,
+        "w": 310,
+        "h": 430
+      },
+      "aspect": 0.7209,
+      "palette": [
+        {
+          "hex": "#0b1a2b",
+          "coverage": 0.8753
+        },
+        {
+          "hex": "#b8bbf8",
+          "coverage": 0.0902
+        },
+        {
+          "hex": "#edeff2",
+          "coverage": 0.0125
+        },
+        {
+          "hex": "#4e5a76",
+          "coverage": 0.0122
+        },
+        {
+          "hex": "#b3bdcf",
+          "coverage": 0.0099
+        }
+      ],
+      "detail": {
+        "energy": 18.5471
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "73ebf4cc9d0b0f3869359c5240f8a94c84aef1a874d074cdc58adf79540b8e72",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "1716ce1daf35080d620506c40af9bc3a7b4eaed8f6b20ea1e6abdec610fcc01c"
+  }
+}

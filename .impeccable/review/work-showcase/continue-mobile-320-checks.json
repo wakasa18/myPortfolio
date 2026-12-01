@@ -1,0 +1,12 @@
+{
+  "width": 320,
+  "height": 740,
+  "overflow": false,
+  "pinned": "false",
+  "login": "The live system opens to the staff sign-in page.Cashier loginUsernamecashierPasswordcashier123",
+  "previews": ["visible", "visible", "visible"],
+  "tables": [
+    {"parent": 247, "table": 247},
+    {"parent": 247, "table": 247}
+  ]
+}
