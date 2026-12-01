@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-26T05:10:35.375Z",
+  "title": "Design System: Sean Villanueva Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0325 266.62)",
+          "oklch(26.43% 0.0325 266.62)",
+          "oklch(37.86% 0.0325 266.62)",
+          "oklch(49.29% 0.0325 266.62)",
+          "oklch(60.71% 0.0325 266.62)",
+          "oklch(72.14% 0.0325 266.62)",
+          "oklch(83.57% 0.0325 266.62)",
+          "oklch(95% 0.0325 266.62)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Pale Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0179 272.31)",
+          "oklch(26.43% 0.0179 272.31)",
+          "oklch(37.86% 0.0179 272.31)",
+          "oklch(49.29% 0.0179 272.31)",
+          "oklch(60.71% 0.0179 272.31)",
+          "oklch(72.14% 0.0179 272.31)",
+          "oklch(83.57% 0.0179 272.31)",
+          "oklch(95% 0.0179 272.31)"
+        ]
+      },
+      "portfolio-muted": {
+        "role": "neutral",
+        "displayName": "Reading Slate",
+        "tonalRamp": [
+          "oklch(15% 0.0365 264.34)",
+          "oklch(26.43% 0.0365 264.34)",
+          "oklch(37.86% 0.0365 264.34)",
+          "oklch(49.29% 0.0365 264.34)",
+          "oklch(60.71% 0.0365 264.34)",
+          "oklch(72.14% 0.0365 264.34)",
+          "oklch(83.57% 0.0365 264.34)",
+          "oklch(95% 0.0365 264.34)"
+        ]
+      },
+      "navy": {
+        "role": "neutral",
+        "displayName": "Deep Navy",
+        "tonalRamp": [
+          "oklch(15% 0.0360 264.33)",
+          "oklch(26.43% 0.0360 264.33)",
+          "oklch(37.86% 0.0360 264.33)",
+          "oklch(49.29% 0.0360 264.33)",
+          "oklch(60.71% 0.0360 264.33)",
+          "oklch(72.14% 0.0360 264.33)",
+          "oklch(83.57% 0.0360 264.33)",
+          "oklch(95% 0.0360 264.33)"
+        ]
+      },
+      "lavender": {
+        "role": "primary",
+        "displayName": "Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0777 276.58)",
+          "oklch(26.43% 0.0777 276.58)",
+          "oklch(37.86% 0.0777 276.58)",
+          "oklch(49.29% 0.0777 276.58)",
+          "oklch(60.71% 0.0777 276.58)",
+          "oklch(72.14% 0.0777 276.58)",
+          "oklch(83.57% 0.0777 276.58)",
+          "oklch(95% 0.0777 276.58)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule Slate",
+        "tonalRamp": [
+          "oklch(15% 0.0557 264.60)",
+          "oklch(26.43% 0.0557 264.60)",
+          "oklch(37.86% 0.0557 264.60)",
+          "oklch(49.29% 0.0557 264.60)",
+          "oklch(60.71% 0.0557 264.60)",
+          "oklch(72.14% 0.0557 264.60)",
+          "oklch(83.57% 0.0557 264.60)",
+          "oklch(95% 0.0557 264.60)"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Link Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0601 276.82)",
+          "oklch(26.43% 0.0601 276.82)",
+          "oklch(37.86% 0.0601 276.82)",
+          "oklch(49.29% 0.0601 276.82)",
+          "oklch(60.71% 0.0601 276.82)",
+          "oklch(72.14% 0.0601 276.82)",
+          "oklch(83.57% 0.0601 276.82)",
+          "oklch(95% 0.0601 276.82)"
+        ]
+      },
+      "menu-surface": {
+        "role": "neutral",
+        "displayName": "Menu Navy",
+        "tonalRamp": [
+          "oklch(15% 0.0383 261.59)",
+          "oklch(26.43% 0.0383 261.59)",
+          "oklch(37.86% 0.0383 261.59)",
+          "oklch(49.29% 0.0383 261.59)",
+          "oklch(60.71% 0.0383 261.59)",
+          "oklch(72.14% 0.0383 261.59)",
+          "oklch(83.57% 0.0383 261.59)",
+          "oklch(95% 0.0383 261.59)"
+        ]
+      },
+      "availability": {
+        "role": "secondary",
+        "displayName": "Availability Green",
+        "tonalRamp": [
+          "oklch(15% 0.0344 157.56)",
+          "oklch(26.43% 0.0344 157.56)",
+          "oklch(37.86% 0.0344 157.56)",
+          "oklch(49.29% 0.0344 157.56)",
+          "oklch(60.71% 0.0344 157.56)",
+          "oklch(72.14% 0.0344 157.56)",
+          "oklch(83.57% 0.0344 157.56)",
+          "oklch(95% 0.0344 157.56)"
+        ]
+      },
+      "sample-warning": {
+        "role": "secondary",
+        "displayName": "Sample Warning Amber",
+        "tonalRamp": [
+          "oklch(15% 0.0782 64.42)",
+          "oklch(26.43% 0.0782 64.42)",
+          "oklch(37.86% 0.0782 64.42)",
+          "oklch(49.29% 0.0782 64.42)",
+          "oklch(60.71% 0.0782 64.42)",
+          "oklch(72.14% 0.0782 64.42)",
+          "oklch(83.57% 0.0782 64.42)",
+          "oklch(95% 0.0782 64.42)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Violet",
+        "tonalRamp": [
+          "oklch(15% 0.1510 278.95)",
+          "oklch(26.43% 0.1510 278.95)",
+          "oklch(37.86% 0.1510 278.95)",
+          "oklch(49.29% 0.1510 278.95)",
+          "oklch(60.71% 0.1510 278.95)",
+          "oklch(72.14% 0.1510 278.95)",
+          "oklch(83.57% 0.1510 278.95)",
+          "oklch(95% 0.1510 278.95)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Horizon Display",
+        "purpose": "Existing horizon title; responsive scene-specific overrides remain local."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "Open supporting section headings."
+      },
+      "project-title": {
+        "displayName": "Project Title",
+        "purpose": "Featured project name, with existing phone overrides."
+      },
+      "title": {
+        "displayName": "Information Title",
+        "purpose": "Project-map heading."
+      },
+      "body": {
+        "displayName": "Reading Body",
+        "purpose": "Biography and project descriptions."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Header email and footer action labels."
+      },
+      "action-regular": {
+        "displayName": "Regular Action",
+        "purpose": "Outlined resume action."
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Sentence-case supporting information."
+      }
+    },
+    "shadows": [
+      {
+        "name": "mobile-navigation",
+        "value": "0 10px 25px #0001",
+        "purpose": "Existing open mobile menu only."
+      },
+      {
+        "name": "horizon-scene-menu",
+        "value": "0 12px 35px #0004",
+        "purpose": "Existing hero scene overlay only."
+      },
+      {
+        "name": "intro-rim",
+        "value": "0 1px 0 var(--lavender), 0 24px 70px -12px #bec8ff66",
+        "purpose": "Supplied intro curtain only; not a supporting surface shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "motion-ease",
+        "value": "cubic-bezier(.2, .7, .2, 1)",
+        "purpose": "Shared finite state feedback and reveal curve."
+      },
+      {
+        "name": "motion-fast",
+        "value": "180ms",
+        "purpose": "Colors and press feedback."
+      },
+      {
+        "name": "motion-medium",
+        "value": "320ms",
+        "purpose": "Underlines and small translations."
+      },
+      {
+        "name": "intro-curtain",
+        "value": "1000ms cubic-bezier(.77, 0, .18, 1) 220ms",
+        "purpose": "Existing intro exit exception."
+      },
+      {
+        "name": "footer-magnetic",
+        "value": "x: ?8px; y: ?6px; duration: 0.3s; ease: power2.out",
+        "purpose": "Existing fine-pointer action movement; paused and reduced motion disable it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small-phone",
+        "value": "360px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "tablet-header",
+        "value": "800px"
+      },
+      {
+        "name": "content-stack",
+        "value": "900px"
+      },
+      {
+        "name": "column-gap",
+        "value": "1000px"
+      },
+      {
+        "name": "wrapper-intermediate",
+        "value": "1100px"
+      },
+      {
+        "name": "footer-short-height",
+        "value": "870px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Contact Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The filled contact action. Its small corner radius and native anchor match the current footer.",
+      "html": "<a class=\"ds-primary\" href=\"mailto:example@example.com\">Let?s make it happen <svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:14px 20px;border:1px solid var(--lavender,#bec8ff);border-radius:4px;background:var(--lavender,#bec8ff);color:var(--navy,#101829);font:500 15px/1.4 var(--body,\"DM Sans\",Arial,sans-serif);text-decoration:none;transition:background-color 180ms,border-color 180ms,color 180ms,scale 180ms cubic-bezier(.2,.7,.2,1)}.ds-primary:hover{background:var(--ink,#eef2ff);border-color:var(--ink,#eef2ff);color:var(--navy,#101829)}.ds-primary:active{scale:.96}.ds-primary svg{flex:none}.ds-primary:focus-visible,.ds-outline:focus-visible,.ds-text-link:focus-visible,.ds-nav a:focus-visible,.ds-module:focus-visible{outline:3px solid #8288ef;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-outline,.ds-text-link,.ds-nav a,.ds-module{transition:none}.ds-primary:active,.ds-outline:active{scale:1}}"
+    },
+    {
+      "name": "Outlined Download Action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The resume link uses a quiet border before filling on hover or focus.",
+      "html": "<a class=\"ds-outline\" href=\"#resume\">Download r?sum? <span class=\"ds-format\">DOCX</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4\"/></svg></a>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:12px 18px;border:1px solid var(--line,#2d3b59);border-radius:4px;background:none;color:var(--ink,#eef2ff);font:400 15px/1.4 var(--body,\"DM Sans\",Arial,sans-serif);text-decoration:none;transition:background-color 180ms,border-color 180ms,color 180ms,scale 180ms cubic-bezier(.2,.7,.2,1)}.ds-format{font-size:12px;color:var(--portfolio-muted,#b2bed6)}.ds-outline:is(:hover,:focus-visible){background:var(--lavender,#bec8ff);color:var(--navy,#101829);border-color:var(--lavender,#bec8ff)}.ds-outline:is(:hover,:focus-visible) .ds-format{color:inherit}.ds-outline:active{scale:.96}.ds-primary:focus-visible,.ds-outline:focus-visible,.ds-text-link:focus-visible,.ds-nav a:focus-visible,.ds-module:focus-visible{outline:3px solid #8288ef;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-outline,.ds-text-link,.ds-nav a,.ds-module{transition:none}.ds-primary:active,.ds-outline:active{scale:1}}"
+    },
+    {
+      "name": "Project Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "A project link with a native anchor, arrow, and state underline instead of a surrounding card or pill.",
+      "html": "<a class=\"ds-text-link\" href=\"#project\">Open live project <svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-text-link{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:44px;background:none;color:#ccd4ff;font:400 15px/1.65 var(--body,\"DM Sans\",Arial,sans-serif);text-decoration:none}.ds-text-link::after{content:\"\";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 320ms cubic-bezier(.2,.7,.2,1)}.ds-text-link:is(:hover,:focus-visible)::after{transform:scaleX(1);transform-origin:left}.ds-text-link svg{flex:none}.ds-primary:focus-visible,.ds-outline:focus-visible,.ds-text-link:focus-visible,.ds-nav a:focus-visible,.ds-module:focus-visible{outline:3px solid #8288ef;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-outline,.ds-text-link,.ds-nav a,.ds-module{transition:none}.ds-primary:active,.ds-outline:active{scale:1}}"
+    },
+    {
+      "name": "Section Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Plain section anchors with a current-location underline; the live application places them in a vertical menu on phones.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example section navigation\"><a href=\"#work\" aria-current=\"location\">Work</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:35px;color:var(--ink,#eef2ff);font:400 15px var(--body,\"DM Sans\",Arial,sans-serif)}.ds-nav a{position:relative;display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:inherit;text-decoration:none}.ds-nav a::after{content:\"\";position:absolute;left:0;bottom:3px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 320ms cubic-bezier(.2,.7,.2,1)}.ds-nav a:is(:hover,:focus-visible)::after,.ds-nav a[aria-current=location]::after{transform:scaleX(1);transform-origin:left}.ds-nav a[aria-current=location]{color:var(--lavender,#bec8ff)}@media(max-width:600px){.ds-nav{flex-direction:column;gap:0;padding:12px;background:#111b2d;border:1px solid var(--line,#2d3b59);border-radius:8px}.ds-nav a{min-height:48px;padding:14px 10px}.ds-nav a::after{display:none}}.ds-primary:focus-visible,.ds-outline:focus-visible,.ds-text-link:focus-visible,.ds-nav a:focus-visible,.ds-module:focus-visible{outline:3px solid #8288ef;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-outline,.ds-text-link,.ds-nav a,.ds-module{transition:none}.ds-primary:active,.ds-outline:active{scale:1}}"
+    },
+    {
+      "name": "Project Module Row",
+      "kind": "button",
+      "refersTo": "module-row",
+      "description": "The current native disclosure button. JavaScript in the application sets aria-expanded and connects it to the explained sample-data region.",
+      "html": "<button class=\"ds-module\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-module-head\"><svg class=\"ds-module-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 5h2.2l1.6 9.2h9.6L18.4 8H6.1\"/><circle cx=\"9\" cy=\"18.6\" r=\"1.3\"/><circle cx=\"16\" cy=\"18.6\" r=\"1.3\"/></svg><span><span class=\"ds-module-title\">Point of sale</span><span class=\"ds-module-sub\">Sales transactions</span></span></span><svg class=\"ds-module-toggle\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button>",
+      "css": ".ds-module{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:88px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line,#2d3b59);border-radius:0;background:none;color:var(--ink,#eef2ff);text-align:left;font-family:var(--body,\"DM Sans\",Arial,sans-serif);cursor:pointer}.ds-module-head{display:flex;align-items:center;gap:12px;min-width:0}.ds-module-icon{width:22px;height:22px;flex:none;color:var(--portfolio-muted,#b2bed6)}.ds-module-title{display:block;font-size:15px;font-weight:500;line-height:1.4}.ds-module-sub{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:var(--portfolio-muted,#b2bed6)}.ds-module-toggle{flex:none;color:var(--portfolio-muted,#b2bed6)}.ds-module:is(:hover,:focus-visible) .ds-module-title,.ds-module[aria-expanded=true] .ds-module-title,.ds-module[aria-expanded=true] .ds-module-icon{color:var(--lavender,#bec8ff)}.ds-module[aria-expanded=true]{border-bottom-color:var(--lavender,#bec8ff)}.ds-module:focus-visible{outline-offset:4px}@media(max-width:600px){.ds-module-head{gap:8px}.ds-module-icon{display:none}}.ds-primary:focus-visible,.ds-outline:focus-visible,.ds-text-link:focus-visible,.ds-nav a:focus-visible,.ds-module:focus-visible{outline:3px solid #8288ef;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-primary,.ds-outline,.ds-text-link,.ds-nav a,.ds-module{transition:none}.ds-primary:active,.ds-outline:active{scale:1}}.ds-module:focus-visible{outline-offset:4px}"
+    },
+    {
+      "name": "Plain Technology Labels",
+      "kind": "chip",
+      "refersTo": "plain-tag",
+      "description": "Informational technology names wrap as plain text. They are not interactive chip controls.",
+      "html": "<div class=\"ds-tags\" aria-label=\"Technologies\"><span>PHP</span><span>CodeIgniter 4</span><span>MySQL</span></div>",
+      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0;font-family:var(--body,\"DM Sans\",Arial,sans-serif)}.ds-tags>span{padding:0;border:0;border-radius:0;background:none;color:var(--ink,#eef2ff);font-size:15px;line-height:1.75}"
+    },
+    {
+      "name": "Open Education Record",
+      "kind": "card",
+      "refersTo": "education-record",
+      "description": "A content-sized record with top and bottom rules. The typography and spacing provide hierarchy without a filled card.",
+      "html": "<section class=\"ds-record\" aria-label=\"Education\"><h3>Bachelor of Science in Information Systems</h3><p>Immaculate Conception I-College of Arts and Technology</p><div class=\"ds-record-meta\"><strong>Year 4 of 4</strong><span>2023?Present</span></div></section>",
+      "css": ".ds-record{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:28px 0;border:0;border-block:1px solid var(--line,#2d3b59);border-radius:0;background:none;box-shadow:none;text-align:left;color:var(--ink,#eef2ff);font-family:var(--body,\"DM Sans\",Arial,sans-serif)}.ds-record h3{margin:0;max-width:18em;font:500 clamp(28px,2.8vw,40px)/1.2 var(--display,\"Manrope\",Arial,sans-serif);letter-spacing:-.03em}.ds-record>p{margin:0;color:var(--portfolio-muted,#b2bed6);font-size:16px;line-height:1.7}.ds-record-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:8px;padding-top:24px;border-top:1px solid var(--line,#2d3b59);color:var(--portfolio-muted,#b2bed6);font-size:15px;line-height:1.6}.ds-record-meta strong{color:var(--ink,#eef2ff);font-weight:500}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Existing Horizon",
+    "overview": "This is a descriptive name for the visual system already in the application, not a new identity or a comp-derived direction. A night-navy canvas, pale ink, lavender accents, Manrope headings, and DM Sans reading text connect the established wordmark, multilingual intro, and horizon hero.\n\nThe expressive opening gives way to quieter supporting content. Project, education, skills, and contact information sit in open layouts divided by fine rules. Solid text and native links and buttons carry the hierarchy. The supplied intro and existing horizon scene remain authored exceptions: their stars, glow, outline lettering, and staged movement are local compositions, not a decorative recipe for every section.\n\n**Key Characteristics:",
+    "keyCharacteristics": [
+      "A continuous dark canvas with pale, solid reading text.",
+      "Large Manrope headings paired with comfortable DM Sans paragraphs.",
+      "Lavender for actions, selected states, the wordmark asterisk, and limited emphasis.",
+      "Open information groups, thin rules, and restrained control corners.",
+      "Expressive intro and hero; quieter supporting sections with finite interaction feedback."
+    ],
+    "rules": [
+      {
+        "name": "The Solid Reading Rule",
+        "body": "Supporting headings and paragraphs use solid colors. The hero's outlined title is an existing local exception; gradient lettering is not a supporting-content treatment.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heading First Rule",
+        "body": "Supporting sections begin with their useful heading. Status and context follow it as readable metadata, rather than an invented uppercase kicker above it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Open Group Rule",
+        "body": "Supporting information is grouped by alignment, spacing, and rules. Do not wrap each group or module in another decorative card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** reuse the actual paper, ink, reading, rule, and lavender tokens for supporting content.",
+      "**Do** place headings first and keep following metadata in readable sentence case.",
+      "**Do** group information with open space, alignment, and fine rules.",
+      "**Do** preserve visible focus, native link and button semantics, generous hit areas, pause controls, and reduced-motion behavior.",
+      "**Do** keep the supplied intro and horizon as existing authored compositions with their skip and fallback paths.",
+      "**Do** label project-map sample previews and use source-backed imagery when an image is available."
+    ],
+    "donts": [
+      "**Don't** add decorative kickers, nested cards, gradient lettering, background grids, or pointer-following panels to supporting sections.",
+      "**Don't** extend the intro or hero's stars and glow across the reading surface, or restore the footer's decorative orbit layer.",
+      "**Don't** turn technology labels into decorative pill controls or make static metadata appear interactive.",
+      "**Don't** copy dormant legacy styles or unrendered component variants into a new surface as though they were the current system."
+    ]
+  }
+}

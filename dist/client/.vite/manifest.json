@@ -1,0 +1,104 @@
+{
+  "_frame-loop-lCC-tTRp.js": {
+    "file": "assets/frame-loop-lCC-tTRp.js",
+    "name": "frame-loop"
+  },
+  "_framework-CXnKph_e.js": {
+    "file": "assets/framework-CXnKph_e.js",
+    "name": "framework",
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js"
+    ]
+  },
+  "_portfolio-profile-C5XMltll.js": {
+    "file": "assets/portfolio-profile-C5XMltll.js",
+    "name": "portfolio-profile"
+  },
+  "_rolldown-runtime-S-ySWqyJ.js": {
+    "file": "assets/rolldown-runtime-S-ySWqyJ.js",
+    "name": "rolldown-runtime"
+  },
+  "app/page.tsx": {
+    "file": "assets/page-HZ378AYZ.js",
+    "name": "page",
+    "src": "app/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_frame-loop-lCC-tTRp.js",
+      "_portfolio-profile-C5XMltll.js",
+      "_framework-CXnKph_e.js"
+    ],
+    "dynamicImports": [
+      "components/ui/horizon-scene.ts",
+      "node_modules/gsap/index.js",
+      "node_modules/gsap/ScrollTrigger.js"
+    ],
+    "css": [
+      "assets/page-CkSHBkw-.css"
+    ]
+  },
+  "components/ui/horizon-scene.ts": {
+    "file": "assets/horizon-scene-DGYb23tB.js",
+    "name": "horizon-scene",
+    "src": "components/ui/horizon-scene.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_frame-loop-lCC-tTRp.js"
+    ]
+  },
+  "components/ui/intro-loader.tsx": {
+    "file": "assets/intro-loader-CuI8s_jV.js",
+    "name": "intro-loader",
+    "src": "components/ui/intro-loader.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_portfolio-profile-C5XMltll.js",
+      "_framework-CXnKph_e.js"
+    ],
+    "css": [
+      "assets/intro-loader-OLjrPo0m.css"
+    ]
+  },
+  "node_modules/gsap/ScrollTrigger.js": {
+    "file": "assets/ScrollTrigger-Do532qg5.js",
+    "name": "ScrollTrigger",
+    "src": "node_modules/gsap/ScrollTrigger.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/gsap/index.js": {
+    "file": "assets/gsap-BUqgs4wE.js",
+    "name": "gsap",
+    "src": "node_modules/gsap/index.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "assets/layout-segment-context-CMthtagJ.js",
+    "name": "layout-segment-context",
+    "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-CXnKph_e.js"
+    ]
+  },
+  "virtual:vinext-app-browser-entry": {
+    "file": "assets/index-CVjCcJ-o.js",
+    "name": "index",
+    "src": "virtual:vinext-app-browser-entry",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_framework-CXnKph_e.js"
+    ],
+    "dynamicImports": [
+      "node_modules/vinext/dist/shims/layout-segment-context.js",
+      "components/ui/intro-loader.tsx",
+      "virtual:vinext-app-browser-entry",
+      "app/page.tsx"
+    ]
+  }
+}

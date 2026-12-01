@@ -233,3 +233,5 @@
   .about-editorial .toolkit-group:nth-child(4) { grid-column: span 2; border-left: 0; padding-left: 0; }
   .about-editorial .toolkit-group:nth-child(5) { grid-column: span 4; }
 }
+
+.about-editorial .education-grad, .education-study .education-grad { margin-top: 6px; font-size: 14px; color: var(--lavender); }

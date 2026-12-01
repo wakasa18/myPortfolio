@@ -9,6 +9,7 @@ export const profile = {
   school: "Immaculate Conception I-College of Arts and Technology",
   degree: "Bachelor of Science in Information Systems",
   educationPeriod: "2023–Present",
+  expectedGraduation: "May 2027",
   section: "BSIS 4-1",
   yearOfStudy: 4,
   programYears: 4,
@@ -23,6 +24,12 @@ export const profile = {
   portfolioHref: "/downloads/Sean_Villanueva_Portfolio.docx",
 } as const;
 
+export type ProjectShot = { src: string; alt: string; caption: string };
+export type ExtraProject = { name: string; summary: string; technologies: readonly string[]; href?: string; repoHref?: string };
+
+/** Add more projects here. The "More projects" section stays hidden while this list is empty. */
+export const extraProjects: readonly ExtraProject[] = [];
+
 export const pharmacyProject = {
   name: "Pharxmaco",
   title: "Development of an Online Point of Sale and Inventory System for Pharxmaco Drugstore with Sales Forecasting",
@@ -31,4 +38,6 @@ export const pharmacyProject = {
   role: "Web developer · Team project",
   liveHref: "https://silver-fly-191014.hostingersite.com/",
   technologies: ["PHP", "CodeIgniter 4", "MySQL", "HTML", "CSS", "JavaScript", "jQuery/AJAX"],
+  /** Real screenshots from the live system. Put the images in /public/screenshots and list them here. */
+  screenshots: [] as readonly ProjectShot[],
 } as const;

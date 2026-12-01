@@ -58,6 +58,10 @@ export function IntroLoader() {
     const go = (next: Phase) => { current = next; setPhase(next); };
     const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(fn, ms)); };
 
+    // Returning visitors in the same browser session skip the greeting animation.
+    let seen = false;
+    try { seen = window.sessionStorage.getItem("intro-seen") === "1"; } catch { /* storage can be blocked */ }
+
     html.classList.add("is-intro");
     main?.setAttribute("inert", "");
     if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
@@ -71,6 +75,7 @@ export function IntroLoader() {
     const leave = () => {
       if (current === "leaving" || current === "done" || cancelled) return;
       cancelAnimationFrame(raf);
+      try { window.sessionStorage.setItem("intro-seen", "1"); } catch { /* ignore */ }
       paint(1);
       go("leaving");
       later(() => {
@@ -81,6 +86,7 @@ export function IntroLoader() {
       later(() => go("done"), LIFT_DELAY_MS + LIFT_MS + 80);
     };
     skipRef.current = leave;
+    if (seen) leave();
 
     const start = () => {
       if (cancelled || current !== "init") return;

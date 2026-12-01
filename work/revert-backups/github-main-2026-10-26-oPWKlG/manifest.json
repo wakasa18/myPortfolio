@@ -1,0 +1,133 @@
+{
+  "repository": "https://github.com/wakasa18/myPortfolio",
+  "head": "bd78e85873dbeb9d2d42f0b0922505e0eb5d27f9",
+  "target": "bd78e85873dbeb9d2d42f0b0922505e0eb5d27f9",
+  "createdAt": "2026-10-26T05:18:35.258Z",
+  "files": [
+    {
+      "path": "app/globals.css",
+      "sha256": "739a3dbd3cbca7bb74adc4f220aae4cd26a446b3b804abba49c3d80403117a6b",
+      "bytes": 29594,
+      "backupPath": "files/app/globals.css.bak"
+    },
+    {
+      "path": "app/header-cta.css",
+      "sha256": "0da5f5526550c81c74af26726642c79f4cd936e3deff85b2c9197a6cc2ddfa88",
+      "bytes": 688,
+      "backupPath": "files/app/header-cta.css.bak"
+    },
+    {
+      "path": "app/lib/scroll-motion.ts",
+      "sha256": "b753e265292ed53bcd7b6c0062a99720bc9f1bed7e119d2494ada4d07fa36fd6",
+      "bytes": 6115,
+      "backupPath": "files/app/lib/scroll-motion.ts.bak"
+    },
+    {
+      "path": "app/mobile-polish.css",
+      "sha256": "05c211ab2aef7ce5596a98213efc8a6b9887af6c22680fcdb80121aea9003675",
+      "bytes": 3105,
+      "backupPath": "files/app/mobile-polish.css.bak"
+    },
+    {
+      "path": "app/page.tsx",
+      "sha256": "54a57806e0908a3518bceb63eed8f41717d0dd8b8f6287ed5ead91e4982256ab",
+      "bytes": 7838,
+      "backupPath": "files/app/page.tsx.bak"
+    },
+    {
+      "path": "app/pharmacy-map.css",
+      "sha256": "a0b6267b1e6041a86cc70992ae5fb83839dd469de776c64daa268e479af23aea",
+      "bytes": 4836,
+      "backupPath": "files/app/pharmacy-map.css.bak"
+    },
+    {
+      "path": "app/premium-polish.css",
+      "sha256": "36eb91164223a1e7b5167afd4bfb8f377f1b89874066fd6ea0f27155d151db24",
+      "bytes": 2615,
+      "backupPath": "files/app/premium-polish.css.bak"
+    },
+    {
+      "path": "app/profile-update.css",
+      "sha256": "11eec861448e3bd950b4db9bc039da03684eadb5c5aa0fdad06630ba22557fbe",
+      "bytes": 7735,
+      "backupPath": "files/app/profile-update.css.bak"
+    },
+    {
+      "path": "app/ui-motion.css",
+      "sha256": "67b78555a1b366b80f0075a9e254f207792250899053c40d8029175e1945cbac",
+      "bytes": 6333,
+      "backupPath": "files/app/ui-motion.css.bak"
+    },
+    {
+      "path": "components/ui/horizon-hero-section.css",
+      "sha256": "c22aef795fd484d3935ebfab53569b346b9ee943de558f9f9843cd75aa0ee820",
+      "bytes": 8642,
+      "backupPath": "files/components/ui/horizon-hero-section.css.bak"
+    },
+    {
+      "path": "components/ui/intro-loader.css",
+      "sha256": "f9d77d6eb2bb8c5404a5417cdcbd4f4916d193fccc2e14ae48370fb02abdeb7d",
+      "bytes": 9400,
+      "backupPath": "files/components/ui/intro-loader.css.bak"
+    },
+    {
+      "path": "components/ui/intro-loader.tsx",
+      "sha256": "4aa049e6559686faf5b3e8e3db27eee0d8a29185115d06a72110b16090af6853",
+      "bytes": 7851,
+      "backupPath": "files/components/ui/intro-loader.tsx.bak"
+    },
+    {
+      "path": "components/ui/motion-footer.css",
+      "sha256": "3a0d54faf1ec87248e89d6e311f0cce79e875ea6defd8f4b40631c433b9d56f3",
+      "bytes": 4638,
+      "backupPath": "files/components/ui/motion-footer.css.bak"
+    },
+    {
+      "path": "components/ui/motion-footer.tsx",
+      "sha256": "6faa095d5c3b0dfb13f8bd3affc203eae483caffcae91e269152bb399a2d23bf",
+      "bytes": 10625,
+      "backupPath": "files/components/ui/motion-footer.tsx.bak"
+    },
+    {
+      "path": "components/ui/pharmacy-project.tsx",
+      "sha256": "4476a2b0c5681cb7845fa45f13352111b271de2939313bcfcd2cd32f179fa058",
+      "bytes": 10226,
+      "backupPath": "files/components/ui/pharmacy-project.tsx.bak"
+    },
+    {
+      "path": "components/ui/toolkit.tsx",
+      "sha256": "bb0b06b5f523dafcaba66c8b28b4f473d6b6249b38f6c7cd1cd3bdc0bc26a93b",
+      "bytes": 12828,
+      "backupPath": "files/components/ui/toolkit.tsx.bak"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "272a96a9736e3df524fc0bb1c24c076922f24af5551f06339381e56b8b1930b3",
+      "bytes": 15318,
+      "backupPath": "files/DESIGN.md.bak"
+    },
+    {
+      "path": "PRODUCT.md",
+      "sha256": "60bbd2a0ff224cb17dab319948240f2fc7e0d08955e5adde90700911b6a0b7e0",
+      "bytes": 6489,
+      "backupPath": "files/PRODUCT.md.bak"
+    },
+    {
+      "path": ".impeccable/design.json",
+      "sha256": "cef8a534e84a8830927aca72e75b701de1c674910e423f7afe0ff1e945a1416b",
+      "bytes": 22004,
+      "backupPath": "files/.impeccable/design.json.bak"
+    }
+  ],
+  "context": [
+    "DESIGN.md",
+    "PRODUCT.md",
+    ".impeccable/design.json"
+  ],
+  "archivedDesignRecords": [
+    "DESIGN.md",
+    ".impeccable/design.json"
+  ],
+  "restoredTo": "bd78e85873dbeb9d2d42f0b0922505e0eb5d27f9",
+  "backupFileSuffix": ".bak"
+}

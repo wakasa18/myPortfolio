@@ -1,0 +1,1 @@
+Archived source files use a .bak suffix to keep project tools from compiling them. manifest.json maps original paths to backupPath and records verified SHA-256 hashes. changes.patch contains the tracked changes before the restore.

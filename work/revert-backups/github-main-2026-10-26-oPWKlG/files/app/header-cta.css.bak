@@ -1,0 +1,19 @@
+/* A direct contact link; the wordmark carries the identity. */
+.site-header a.header-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font: 500 15px/1.4 var(--body);
+  white-space: nowrap;
+}
+.site-header a.header-contact::before { content: none; }
+.site-header a.header-contact:is(:hover, :focus-visible) { color: var(--lavender); background: none; text-decoration: underline; text-underline-offset: 6px; }
+.site-header a.header-contact svg { flex: none; }
+@media (max-width: 600px) { .site-header a.header-contact { display: none; } }

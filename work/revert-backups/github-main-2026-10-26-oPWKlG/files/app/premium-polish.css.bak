@@ -1,0 +1,34 @@
+/* Shared layout and the existing horizon identity. Decoration stays in the hero. */
+:root { --header-h: 104px; }
+@media (max-width: 800px) { :root { --header-h: 84px; } }
+@media (max-width: 600px) { :root { --header-h: 79px; } }
+html, body { overflow-x: clip; }
+html { background: var(--paper); scrollbar-color: #516184 var(--paper); }
+.site-header { height: var(--header-h); margin-bottom: calc(var(--header-h) * -1); }
+.site-header, .site-header[data-scrolled=true] { background: transparent; box-shadow: none; border-bottom-color: transparent; }
+.site-header::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none; background: var(--paper); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .2s; }
+.site-header[data-scrolled=true]::before, .site-header[data-menu-open=true]::before { opacity: 1; }
+.wordmark { min-height: 44px; }
+.navigation a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.navigation a::after { bottom: 3px; }
+.navigation a[aria-current=location] { color: var(--lavender); }
+[data-ui-motion] .navigation a[aria-current=location]::after { width: 100%; transform: scaleX(1); transform-origin: left; }
+[data-ui-motion=paused] .site-header::before { transition: none; }
+.horizon-meta { top: calc(var(--header-h) + 8px); }
+.horizon-menu-button { min-width: 44px; }
+.horizon-motion-button { min-height: 44px; }
+.horizon-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 24svh; z-index: 6; pointer-events: none; background: linear-gradient(180deg, transparent, var(--paper)); }
+.horizon-title-char { color: var(--ink); -webkit-text-fill-color: currentColor; }
+.horizon-title-char.is-outline { color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: clamp(1px, .14vw, 2.5px) var(--lavender); }
+.horizon-cta, .resume-cta { transition: background-color .2s, color .2s, border-color .2s; }
+:is(.horizon-cta, .resume-cta):is(:hover, :focus-visible) { background: var(--lavender); color: var(--navy); border-color: var(--lavender); }
+.section-space { padding-top: clamp(64px, 8vw, 112px); }
+.section-heading h2 { margin: 0; font-size: clamp(36px, 4.5vw, 64px); font-weight: 500; letter-spacing: -.03em; }
+.section-heading > p { font-size: 15px; color: var(--portfolio-muted); }
+h1, h2, h3, .horizon-subtitle { text-wrap: balance; }
+p { text-wrap: pretty; }
+@media (max-width: 600px) {
+  .horizon-meta { top: calc(var(--header-h) + 6px); }
+  .horizon-side-menu { top: calc(var(--header-h) + 52px); }
+  .section-heading { gap: 16px; margin-bottom: 28px; }
+}

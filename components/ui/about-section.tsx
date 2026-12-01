@@ -64,6 +64,7 @@ export function AboutSection({ paused = false }: { paused?: boolean }) {
         <div className="education-study">
           <h4>{degreeName}<br />in {degreeField}</h4>
           <p>{profile.school}</p>
+          <p className="education-grad">Expected graduation: {profile.expectedGraduation}</p>
         </div>
         <dl className="education-facts">
           <div className="education-fact">

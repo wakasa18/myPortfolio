@@ -1,0 +1,265 @@
+---
+name: "Sean Villanueva Portfolio"
+description: "The incumbent navy and lavender horizon identity with open, ruled supporting content."
+colors:
+  paper: "#0b1120"
+  ink: "#eef2ff"
+  portfolio-muted: "#b2bed6"
+  navy: "#101829"
+  lavender: "#bec8ff"
+  line: "#2d3b59"
+  link: "#ccd4ff"
+  menu-surface: "#111b2d"
+  availability: "#c5dece"
+  sample-warning: "#e3b58a"
+  focus: "#8288ef"
+typography:
+  display:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "clamp(70px, 14vw, 230px)"
+    fontWeight: 500
+    lineHeight: 1.08
+    letterSpacing: "0.035em"
+  headline:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "clamp(36px, 4.5vw, 64px)"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  project-title:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "clamp(38px, 4.5vw, 64px)"
+    fontWeight: 600
+    lineHeight: 1.12
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: "Manrope, Arial, sans-serif"
+    fontSize: "22px"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "DM Sans, Arial, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.75
+  action:
+    fontFamily: "DM Sans, Arial, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.4
+  action-regular:
+    fontFamily: "DM Sans, Arial, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.4
+  detail:
+    fontFamily: "DM Sans, Arial, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.6
+rounded:
+  none: "0px"
+  control: "4px"
+  hero-control: "3px"
+  menu: "8px"
+spacing:
+  gap-xs: "8px"
+  gap-sm: "12px"
+  gap-md: "16px"
+  gap-lg: "24px"
+  group: "32px"
+  group-wide: "48px"
+  section-inner: "64px"
+components:
+  button-primary:
+    backgroundColor: "{colors.lavender}"
+    textColor: "{colors.navy}"
+    typography: "{typography.action}"
+    rounded: "{rounded.control}"
+    padding: "14px 20px"
+  button-primary-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.navy}"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.action-regular}"
+    rounded: "{rounded.control}"
+    padding: "12px 18px"
+  button-outline-hover:
+    backgroundColor: "{colors.lavender}"
+    textColor: "{colors.navy}"
+  text-link:
+    backgroundColor: "transparent"
+    textColor: "{colors.link}"
+    rounded: "{rounded.none}"
+  navigation:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+  module-row:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "16px 0"
+  plain-tag:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0"
+  education-record:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "28px 0"
+---
+
+# Design System: Sean Villanueva Portfolio
+
+## Overview
+
+**Creative North Star: "The Existing Horizon"**
+
+This is a descriptive name for the visual system already in the application, not a new identity or a comp-derived direction. A night-navy canvas, pale ink, lavender accents, Manrope headings, and DM Sans reading text connect the established wordmark, multilingual intro, and horizon hero.
+
+The expressive opening gives way to quieter supporting content. Project, education, skills, and contact information sit in open layouts divided by fine rules. Solid text and native links and buttons carry the hierarchy. The supplied intro and existing horizon scene remain authored exceptions: their stars, glow, outline lettering, and staged movement are local compositions, not a decorative recipe for every section.
+
+**Key Characteristics:**
+
+- A continuous dark canvas with pale, solid reading text.
+- Large Manrope headings paired with comfortable DM Sans paragraphs.
+- Lavender for actions, selected states, the wordmark asterisk, and limited emphasis.
+- Open information groups, thin rules, and restrained control corners.
+- Expressive intro and hero; quieter supporting sections with finite interaction feedback.
+
+## Colors
+
+The palette reads as cool night navy with a pale lavender accent; frontmatter values are the canonical extracted colors. Sidecar tonal ramps are synthesized preview aids, not additional shipped color tokens.
+
+### Primary
+
+- **Lavender:** the primary contact action, selected module titles and rules, active navigation, and the SVG asterisk.
+- **Link Lavender:** the slightly lighter color of project text links.
+
+### Secondary
+
+- **Availability Green:** project availability and ongoing-status text.
+- **Sample Warning Amber:** low-stock and refund distinctions inside labeled sample previews; not general page decoration.
+
+### Neutral
+
+- **Night Paper:** the page canvas and opaque supporting content.
+- **Pale Ink:** headings, body emphasis, and primary information.
+- **Reading Slate:** secondary paragraphs, metadata, and supporting descriptions.
+- **Deep Navy:** dark text on filled lavender controls.
+- **Rule Slate:** dividers, quiet control borders, and preview rules.
+- **Menu Navy:** the mobile navigation surface.
+- **Focus Violet:** the shared visible keyboard outline; the horizon uses its existing lavender outline override.
+
+**The Solid Reading Rule.** Supporting headings and paragraphs use solid colors. The hero's outlined title is an existing local exception; gradient lettering is not a supporting-content treatment.
+
+The audit measured Pale Ink over Night Paper at 16.84:1 and Reading Slate at 10.07:1. These checks cover those opaque pairs, not all animated-scene combinations or every possible state.
+
+## Typography
+
+**Display Font:** Manrope, with Arial and sans-serif fallbacks.
+**Body Font:** DM Sans, with Arial and sans-serif fallbacks.
+**Existing Intro Accent:** Georgia and Times New Roman for italic multilingual greetings and the intro role accent; Japanese and Korean greetings switch to the body stack.
+
+**Character:** rounded, clear sans-serif forms do most of the work. The intro's serif accent and the wordmark's heavy cut are preserved asset treatments rather than a second reading system.
+
+### Hierarchy
+
+- **Display:** the frontmatter display role belongs to the horizon title. Its existing responsive overrides use viewport-width sizing on smaller screens and a 240px cap above 1800px.
+- **Headline:** section headings use the headline role; at 600px and below they use `clamp(30px, 9.4vw, 38px)`. The biography heading uses `clamp(36px, 4vw, 56px)`, then 38px on phones.
+- **Project Title:** the featured project uses the project-title role, then 42px on phones and 34px at 360px and below.
+- **Title:** the project-map heading uses the title role. Education uses `clamp(28px, 2.8vw, 40px)` with a 1.2 line height.
+- **Body:** paragraphs generally use the body role. Project descriptions stop at 65ch; biography copy stops at 70ch. Some phone project paragraphs use 15px.
+- **Action:** the action role is used by the header email link, resume action, and contact controls. Navigation is 15px at regular weight.
+- **Detail:** 12–14px supporting text identifies facts and preview data. It is sentence case without the tracking of a decorative eyebrow.
+- **Contact Headline:** the footer has its own `clamp(56px, 6.5vw, 96px)` size, 500 weight, 1.07 line height, and tight tracking; phones use `clamp(42px, 11vw, 64px)`.
+
+**The Heading First Rule.** Supporting sections begin with their useful heading. Status and context follow it as readable metadata, rather than an invented uppercase kicker above it.
+
+## Layout
+
+The main wrapper is centered with a 1440px maximum width. Its total horizontal inset is 112px by default, 72px at 1100px and below, 44px at 800px and below, 36px at 600px and below, and 28px at 360px and below. Section starts use `clamp(64px, 8vw, 112px)` of top spacing. Reused gaps in frontmatter describe observed spacing, not a requirement that every measurement fit one scale.
+
+Project summary and project map share a 1.05:1 grid with a 64px column gap; it reduces to 32px near 1000px and becomes one column at 900px. The detail row becomes one column on phones. Education and biography use a 0.85:1.15 grid and also stack at 900px. Skills use an introductory column beside three groups; phone layouts use two groups across with the final group spanning the row.
+
+The sticky header measures 104px, then 84px below 800px and 79px below 600px. It is transparent over the hero, with an opaque canvas and bottom rule when scrolled or open. Mobile navigation becomes a bounded vertical menu at 600px. Anchor and module scroll margins leave space for the header.
+
+The existing footer reveal is fixed and clipped only when the viewport is wider than 800px and taller than 870px. Shorter or narrower viewports, and reduced motion, use a normal-flow footer. The contact content has its own 1160px maximum width.
+
+## Elevation & Depth
+
+Supporting sections are flat at rest: no card shadows, pointer-following panel highlights, pagewide starfield, or background grid. Fine borders and text hierarchy provide separation. The navigation popup retains its small overlay shadow. The authored intro keeps its lavender rim and curved exit; the horizon retains its scene, vignette, and fade into the page canvas.
+
+**The Open Group Rule.** Supporting information is grouped by alignment, spacing, and rules. Do not wrap each group or module in another decorative card.
+
+### Shadow Vocabulary
+
+- **Mobile navigation overlay:** `0 10px 25px #0001`; confined to the open menu.
+- **Horizon scene menu:** `0 12px 35px #0004`; confined to that existing overlay.
+- **Intro rim:** `0 1px 0 var(--lavender), 0 24px 70px -12px #bec8ff66`; reserved for the supplied intro curtain.
+
+Ordinary interaction motion uses the shared 180ms and 320ms durations and `cubic-bezier(.2, .7, .2, 1)` curve. Hover underlines and small translations are state feedback. Pause and operating-system reduced motion disable transitions and entrances. The footer retains bounded magnetic movement on its native action controls for a fine mouse pointer; that behavior is not applied to content panels.
+
+## Shapes
+
+Ruled project, module, skills, and education groups have square corners and transparent backgrounds. Small rectangular actions use the control radius; the hero CTA keeps its slightly tighter existing radius. Popup navigation uses the menu radius. The circular hero menu button, SVG asterisk, and curved intro curtain are established local shapes, not a general rounded-card language.
+
+## Components
+
+### Buttons
+
+Direct native actions, with clearly different filled and outlined treatments.
+
+- **Primary:** lavender fill with deep navy text, a matching border, 48px minimum height, and the frontmatter primary padding. Hover uses pale ink. The filled treatment is used for the main contact action.
+- **Outline:** transparent background, pale ink text, a Rule Slate border, 48px minimum height, and the frontmatter outline padding. Hover and focus fill with lavender and switch to deep navy text.
+- **Quiet actions:** text or a single bottom rule, rather than a pill shell. Icon-only copy controls have a 44px square target; back-to-top has a 48px square target.
+- **Focus:** a visible outline is retained. Small press scaling and hover translation occur only while motion is playing.
+
+### Chips
+
+Technology and study-focus labels are plain text groups, with no chip background, outline, or rounded enclosure. They wrap with generous gaps. Education labels use Reading Slate; the first label and project technology names may use Pale Ink. They are informational text, not simulated buttons.
+
+### Cards / Containers
+
+The featured project and education record are open containers with top and bottom rules. The education record sizes to its contents instead of stretching to the biography height. Project details use a separating top rule. These patterns replace the old nested decorative cards; unused card selectors are not a library recommendation.
+
+### Navigation
+
+Native anchor links have at least 44px hit areas, with 48px rows in the mobile menu. Hover and keyboard focus expose an underline; the current section has lavender text and an underline. The header email action is a direct text link. The SVG asterisk remains attached to the wordmark. Menus support explicit buttons and Escape dismissal.
+
+### Project Module Disclosure
+
+A two-column set of native buttons uses a bottom rule, a title, a secondary description, and plus/minus state icons. Each row has an 88px minimum height and the frontmatter row padding. Selection changes its title, icon, and rule to lavender. The explained detail region below combines text with explicitly labeled sample previews; it stacks on phones. Icons are hidden in the narrow module rows to preserve text space. This is a disclosure pattern, not a set of miniature application cards.
+
+### Intro and Horizon
+
+Preserve the existing multilingual greeting, skip action, wordmark reveal, and curved curtain. Keep the horizon's title choreography, static fallback, scene controls, and motion pause behavior. Their small tracked scene labels and atmospheric effects are inherited authored exceptions, not styles for future supporting headings or metadata. No new scene, comp fidelity, or replacement identity is established by this document.
+
+There is no visitor text-input pattern on the current page; no field styling is invented here.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** reuse the actual paper, ink, reading, rule, and lavender tokens for supporting content.
+- **Do** place headings first and keep following metadata in readable sentence case.
+- **Do** group information with open space, alignment, and fine rules.
+- **Do** preserve visible focus, native link and button semantics, generous hit areas, pause controls, and reduced-motion behavior.
+- **Do** keep the supplied intro and horizon as existing authored compositions with their skip and fallback paths.
+- **Do** label project-map sample previews and use source-backed imagery when an image is available.
+
+### Don't:
+
+- **Don't** add decorative kickers, nested cards, gradient lettering, background grids, or pointer-following panels to supporting sections.
+- **Don't** extend the intro or hero's stars and glow across the reading surface, or restore the footer's decorative orbit layer.
+- **Don't** turn technology labels into decorative pill controls or make static metadata appear interactive.
+- **Don't** copy dormant legacy styles or unrendered component variants into a new surface as though they were the current system.
+
+The current audit checked Chromium at 320px, 390px, 768px, and 1440px, including synthesized touch and native keyboard operation. That evidence supports the current page only; it is not a universal device or accessibility certification.
+
+Not canonized or repaired: older shared CSS still carries dormant card, eyebrow, glyph, and light-surface selectors, literal colors, and superseded declarations. The preserved intro and hero also retain small tracked scene labels. These are legacy drift or authored exceptions, not new reusable type or decoration rules. Sources for this record are the current stylesheets and components, with final evidence in `.impeccable/review/final/` and the scoped audit in `.impeccable/review/portfolio-audit.md`.

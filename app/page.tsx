@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Component as HorizonHero } from "@/components/ui/horizon-hero-section";
 import { CinematicFooter } from "@/components/ui/motion-footer";
 import { PharmacyProject } from "@/components/ui/pharmacy-project";
+import { MoreProjects } from "@/components/ui/extra-work";
 import { AboutSection } from "@/components/ui/about-section";
 import { Starfield } from "@/components/ui/starfield";
 import { dismissWhenOutside } from "./lib/ui-accessibility";
@@ -86,6 +87,7 @@ export default function Home() {
           <p data-scroll-reveal data-reveal-delay="90">My front-end and back-end contributions to our ongoing pharmacy system.</p>
         </div>
         <PharmacyProject paused={stopMotion} />
+        <MoreProjects />
       </section>
 
       <AboutSection paused={stopMotion} />

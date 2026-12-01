@@ -9,7 +9,7 @@ import "./about-editorial.css";
 import { IntroLoader } from "@/components/ui/intro-loader";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sean-villanueva-portfolio.capstones2026.chatgpt.site"),
+  metadataBase: new URL("https://my-portfolio-eta-azure-52.vercel.app"),
   title: "Sean Villanueva — Web Developer",
   description: "Sean Villanueva, a junior web developer and BSIS student in Santa Maria, Bulacan, Philippines. View his Pharxmaco pharmacy system project, PHP and CodeIgniter 4 experience, education, and contact details.",
   icons: { icon: "/icon.png", apple: "/icon.png" },

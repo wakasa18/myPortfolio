@@ -1,0 +1,1687 @@
+diff --git a/app/globals.css b/app/globals.css
+index ae909321b42a6fe5bb6aa339028ae0a616565580..33b6484b6f679cf65656f9dc400d18bc179f5805 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -80,7 +80,7 @@ body { font-size: 16px; }
+   position: relative;
+   z-index: 1;
+   isolation: isolate;
+-  background: linear-gradient(180deg, #0c162b, var(--paper) 640px);
++  background: var(--paper);
+ }
+ .site-header { border-bottom: 1px solid #ffffff0a; }
+ .wordmark-star, .intro-mark { color: var(--lavender); }
+diff --git a/app/header-cta.css b/app/header-cta.css
+index acb1b77f9601a3af122f4dd604eae5e5599409a8..df0611c79a19a81e26ff3d162b86beeca5ea6f8b 100644
+--- a/app/header-cta.css
++++ b/app/header-cta.css
+@@ -1,93 +1,19 @@
+-/* ==========================================================================
+-   Header call to action: "Email me".
+-   Built from the page's own pieces so it reads as part of the same night theme:
+-   - the green availability dot (same colour and pulse as "Open to junior web developer roles"),
+-   - the lavender fill sweep used by the hero and résumé buttons,
+-   - the eight-spoke asterisk from the logo, which spins on hover like the logo does.
+-   `.site-header a.header-contact` is deliberately a little more specific than the older
+-   .header-contact rules in globals / premium-polish / ui-motion, so those no longer need editing.
+-   ========================================================================== */
+-
++/* A direct contact link; the wordmark carries the identity. */
+ .site-header a.header-contact {
+-  position: relative;
+-  isolation: isolate;
+-  overflow: hidden;
+   display: inline-flex;
+   align-items: center;
+-  gap: 11px;
++  gap: 12px;
+   min-height: 44px;
+-  padding: 5px 5px 5px 17px;
+-  border: 1px solid #4a5d86;
+-  border-radius: 999px;
+-  background: #101a2e99;
+-  -webkit-backdrop-filter: blur(8px);
+-  backdrop-filter: blur(8px);
+-  color: #e4eaff;
+-  font: 600 14px/1 var(--body);
+-  letter-spacing: .01em;
++  padding: 0;
++  border: 0;
++  border-radius: 0;
++  background: none;
++  box-shadow: none;
++  color: var(--ink);
++  font: 500 15px/1.4 var(--body);
+   white-space: nowrap;
+-  transition: color .3s, border-color .3s, translate var(--motion-medium, 320ms) var(--motion-ease, ease), scale var(--motion-fast, 180ms) var(--motion-ease, ease);
+-}
+-
+-/* Lavender fill that slides in from the left (same motion as .horizon-cta and .resume-cta). */
+-.site-header a.header-contact::before {
+-  content: "";
+-  position: absolute;
+-  inset: 0;
+-  z-index: -1;
+-  background: var(--lavender);
+-  translate: -101% 0;
+-  transition: translate .45s cubic-bezier(.2, .7, .2, 1);
+-}
+-
+-.header-contact-dot {
+-  width: 6px;
+-  height: 6px;
+-  flex: none;
+-  border-radius: 50%;
+-  background: #b9d8c4;
+-  box-shadow: 0 0 0 0 #b9d8c455;
+-  transition: background-color .3s;
+-}
+-[data-ui-motion=playing] .header-contact-dot { animation: status-pulse 2.4s ease-out infinite; }
+-
+-.header-contact-mark {
+-  display: grid;
+-  place-items: center;
+-  width: 32px;
+-  height: 32px;
+-  flex: none;
+-  border-radius: 50%;
+-  border: 1px solid #3a4c70;
+-  background: #1a2744;
+-  color: var(--lavender);
+-  transition: background-color .3s, border-color .3s;
+-}
+-.header-contact-mark svg {
+-  display: block;
+-  width: 15px;
+-  height: 15px;
+-  transition: rotate .7s var(--motion-ease, ease);
+-}
+-
+-.site-header a.header-contact:is(:hover, :focus-visible) {
+-  color: #101829;
+-  border-color: var(--lavender);
+-  background: #101a2e99;
+-}
+-.site-header a.header-contact:is(:hover, :focus-visible)::before { translate: 0 0; }
+-.site-header a.header-contact:is(:hover, :focus-visible) .header-contact-dot { background: #1f7a4d; animation: none; }
+-.site-header a.header-contact:is(:hover, :focus-visible) .header-contact-mark { background: #101829; border-color: #101829; }
+-.site-header a.header-contact:is(:hover, :focus-visible) .header-contact-mark svg { rotate: 180deg; }
+-.site-header a.header-contact:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+-.site-header a.header-contact:active { scale: .97; }
+-
+-/* The mobile header keeps its Menu button; "Contact" is in that menu. */
+-@media (max-width: 600px) {
+-  .site-header a.header-contact { display: none; }
+-}
+-
+-@media (prefers-reduced-motion: reduce) {
+-  .site-header a.header-contact, .site-header a.header-contact::before, .header-contact-mark svg { transition: none; }
+-  .header-contact-dot { animation: none; }
+ }
++.site-header a.header-contact::before { content: none; }
++.site-header a.header-contact:is(:hover, :focus-visible) { color: var(--lavender); background: none; text-decoration: underline; text-underline-offset: 6px; }
++.site-header a.header-contact svg { flex: none; }
++@media (max-width: 600px) { .site-header a.header-contact { display: none; } }
+diff --git a/app/lib/scroll-motion.ts b/app/lib/scroll-motion.ts
+index f7c7765aa9899b38a843282ef13a1ee9c82e42ae..d8317bd47ce18ab7f93955bb7ef40c6fbe9aeef4 100644
+--- a/app/lib/scroll-motion.ts
++++ b/app/lib/scroll-motion.ts
+@@ -30,7 +30,7 @@ export function startScrollReveals(root: HTMLElement) {
+   const playPop = (element: HTMLElement, delay: number) => track(element, [
+     { opacity: 0, transform: "translateY(10px) scale(.82)" },
+     { opacity: 1, transform: "translateY(0) scale(1)" },
+-  ], { duration: 520, delay, easing: "cubic-bezier(.3,1.35,.5,1)" });
++  ], { duration: 520, delay, easing: EASE });
+   const playLines = (heading: HTMLElement, delay: number) => {
+     heading.querySelectorAll<HTMLElement>(".reveal-line-inner").forEach((line, index) => track(line, [
+       { transform: "translateY(110%)" },
+diff --git a/app/mobile-polish.css b/app/mobile-polish.css
+index cc540fdc4764b863667275ec426b4d48c28dae93..c748b05ee152527c292c5f9a7cc0efcb115bfbc1 100644
+--- a/app/mobile-polish.css
++++ b/app/mobile-polish.css
+@@ -46,7 +46,7 @@ a, button, summary, [role="button"] { touch-action: manipulation; }
+ @media (max-width: 360px) {
+   .wrap { width: calc(100% - 28px); }
+   .wordmark { font-size: 25px; }
+-  .pharmacy-project { padding: 18px 14px; }
++  .pharmacy-project { padding: 28px 0; }
+   .pharmacy-summary h3 { font-size: 34px; }
+   .toolkit-groups { gap: 20px 24px; }
+ }
+diff --git a/app/page.tsx b/app/page.tsx
+index cf78e871915dd36c2fd6ebdd771990d6c0f40552..32d034b66a0ce12dbfbad3428d6653d016d424ff 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -1,17 +1,14 @@
+ "use client";
+ 
+-import { useEffect, useRef, useState, type CSSProperties } from "react";
+-import { ArrowDownToLine } from "lucide-react";
++import { useEffect, useRef, useState } from "react";
++import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
+ import { Component as HorizonHero } from "@/components/ui/horizon-hero-section";
+ import { CinematicFooter } from "@/components/ui/motion-footer";
+ import { PharmacyProject } from "@/components/ui/pharmacy-project";
+-import { ScrollFillText } from "@/components/ui/scroll-fill-text";
+-import { Starfield } from "@/components/ui/starfield";
+ import { Toolkit } from "@/components/ui/toolkit";
+ import { dismissWhenOutside } from "./lib/ui-accessibility";
+ import { profile } from "./lib/portfolio-profile";
+ import { startScrollSpy } from "./lib/scroll-spy";
+-import { startSpotlight } from "./lib/spotlight";
+ import useParallax from "./use-parallax";
+ import useScrollMotion from "./use-scroll-motion";
+ 
+@@ -49,7 +46,6 @@ export default function Home() {
+ 
+   const stopMotion = paused || reducedMotion;
+   useEffect(() => (navRef.current ? startScrollSpy(navRef.current) : undefined), []);
+-  useEffect(() => (!stopMotion && mainRef.current ? startSpotlight(mainRef.current) : undefined), [stopMotion]);
+ 
+   useParallax(mainRef, stopMotion, "profile");
+   useScrollMotion(mainRef, headerRef, stopMotion, menuOpen, "profile");
+@@ -69,14 +65,13 @@ export default function Home() {
+         <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+         <a href={profile.resumeHref} download onClick={() => setMenuOpen(false)}>Résumé</a>
+       </nav>
+-      <a href={`mailto:${profile.email}`} className="header-contact"><i className="header-contact-dot" aria-hidden="true" /><span className="header-contact-label">Email me</span><span className="header-contact-mark" aria-hidden="true"><Asterisk /></span></a>
++      <a href={`mailto:${profile.email}`} className="header-contact">Email me <ArrowUpRight size={18} aria-hidden="true" /></a>
+       <button type="button" className="menu-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close −" : "Menu +"}</button>
+       <span className="topbar-progress" aria-hidden="true" />
+     </header>
+ 
+     <HorizonHero paused={stopMotion} onPausedChange={setPaused} />
+     <div className="portfolio-content">
+-      <Starfield paused={stopMotion} />
+       <div className="intro-strip wrap" data-scroll-reveal>
+         <p>PHP, CodeIgniter 4 & MySQL. <span>Front-end and back-end web development.</span></p>
+         <Asterisk className="intro-mark" />
+@@ -84,7 +79,7 @@ export default function Home() {
+ 
+       <section id="work" className="work-section wrap section-space">
+         <div className="section-heading">
+-          <div data-scroll-reveal><span className="eyebrow section-eyebrow">MY PROJECT</span><h2>Pharxmaco <span className="serif-word">Drugstore.</span></h2></div>
++          <h2 data-scroll-reveal>My project.</h2>
+           <p data-scroll-reveal data-reveal-delay="90">My front-end and back-end contributions{" "}<br />to our ongoing pharmacy system.</p>
+         </div>
+         <PharmacyProject />
+@@ -92,10 +87,9 @@ export default function Home() {
+ 
+       <section id="about" className="about-section wrap section-space">
+         <div className="about-panel">
+-          <div className="about-visual education-panel" data-scroll-reveal data-spotlight data-tilt>
++          <div className="about-visual education-panel" aria-label="Education" data-scroll-reveal>
+             <div className="edu-head">
+               {profile.photoSrc && <span className="edu-avatar"><img src={profile.photoSrc} alt={`Portrait of ${profile.name}`} width={72} height={72} /></span>}
+-              <span className="eyebrow">EDUCATION</span>
+             </div>
+             <h3>{profile.degree}</h3>
+             <p className="edu-school">{profile.school}</p>
+@@ -108,19 +102,15 @@ export default function Home() {
+                 <strong>Year {profile.yearOfStudy} of {profile.programYears}</strong>
+                 <span>{profile.educationPeriod}</span>
+               </div>
+-              <div className="edu-years" aria-hidden="true" style={{ "--years": profile.programYears } as CSSProperties}>
+-                {Array.from({ length: profile.programYears }, (_, index) => <span key={index} className={index < profile.yearOfStudy - 1 ? "is-done" : index === profile.yearOfStudy - 1 ? "is-current" : undefined} style={{ "--i": index } as CSSProperties} />)}
+-              </div>
+             </div>
+           </div>
+           <div className="about-copy" data-scroll-reveal data-reveal-stagger data-reveal-delay="100">
+-            <span className="eyebrow section-eyebrow" data-reveal-detail>ABOUT ME</span>
+             <h2 data-reveal-detail="lines">
+               <span className="reveal-line"><span className="reveal-line-inner">Hi, I’m Sean.{" "}</span></span>
+-              <span className="reveal-line"><span className="reveal-line-inner"><span className="serif-word serif-sweep">Web developer.</span></span></span>
++              <span className="reveal-line"><span className="reveal-line-inner">Web developer.</span></span>
+             </h2>
+-            <span className="availability-pill" data-reveal-detail><i aria-hidden="true" />{profile.availability}</span>
+-            <ScrollFillText revealDetail active={!stopMotion} text={`I’m ${profile.fullName}, a fourth-year Information Systems student based in ${profile.location}, working toward a career as a junior web developer.`} />
++            <p className="availability-note" data-reveal-detail>{profile.availability}</p>
++            <p data-reveal-detail>{`I’m ${profile.fullName}, a fourth-year Information Systems student based in ${profile.location}, working toward a career as a junior web developer.`}</p>
+             <p data-reveal-detail>For our Pharxmaco Drugstore project, I work on both the front end and back end using PHP, CodeIgniter 4, MySQL, and browser technologies. I contribute to <mark className="hl">sales</mark> and <mark className="hl">inventory</mark> features, <mark className="hl">user access</mark>, database integration, <mark className="hl">debugging</mark>, and interface improvements. My technical work includes SQL queries and CRUD operations.</p>
+             <p className="profile-skills" data-reveal-detail>Debugging helps me work through technical problems. Working with stock updates, transaction history, and refunds has also taught me to pay close attention to details. I collaborate with my project team and am willing to learn new technologies and improve my skills.</p>
+             <a className="resume-cta" href={profile.resumeHref} download data-reveal-detail><span>Download résumé</span><span className="resume-format">{resumeFormat}</span><ArrowDownToLine size={18} aria-hidden="true" /></a>
+diff --git a/app/pharmacy-map.css b/app/pharmacy-map.css
+index 6d1e8cb48e8750a76489bffb3580c82ae7639281..a64ae76095f69193cc38ecabe10e64001211bc7f 100644
+--- a/app/pharmacy-map.css
++++ b/app/pharmacy-map.css
+@@ -1,189 +1,52 @@
+-/* Pharxmaco system map: a bento of modules wired to one spine that ends at the database.
+-   Imported by components/ui/pharmacy-project.tsx. Colours reuse the existing navy / lavender palette. */
+-
+-.pharmacy-system { --pmap-line: #46598a; --pmap-lit: #9fb0ff; --pmap-gap: 14px; --pmap-spine: 36px; }
+-
+-.pmap-board {
+-  position: relative;
+-  display: grid;
+-  grid-template-columns: minmax(0, 1.4fr) var(--pmap-spine) minmax(0, 1fr);
+-  row-gap: var(--pmap-gap);
+-}
+-
+-/* ---- Cards ---------------------------------------------------------------- */
+-.pmap-card {
+-  position: relative;
+-  grid-column: 1;
+-  display: flex;
+-  flex-direction: column;
+-  gap: 16px;
+-  min-width: 0;
+-  padding: 16px;
+-  text-align: left;
+-  color: inherit;
+-  background: #14213a;
+-  border: 1px solid #2a3d5d;
+-  border-radius: 10px;
+-  cursor: pointer;
+-}
+-.pmap-card[data-side=right] { grid-column: 3; }
+-.pmap-card[data-row="1"] { grid-row: 1; }
+-.pmap-card[data-row="2"] { grid-row: 2; }
+-.pmap-card:focus-visible { outline-offset: 3px; }
+-.pmap-card[aria-expanded=true] { border-color: #7f93d6; background: #182845; box-shadow: 0 0 0 1px #7f93d62e, 0 20px 40px -26px #7f93d6aa; }
+-
+-/* Wire from the card edge to the spine, with a node where it joins. */
+-.pmap-card::before, .pmap-card::after { content: ''; position: absolute; pointer-events: none; }
+-.pmap-card::before { top: 50%; width: calc(var(--pmap-spine) / 2); height: 2px; margin-top: -1px; background: var(--pmap-line); }
+-.pmap-card::after { top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #1b2a4a; border: 1.5px solid var(--pmap-line); }
+-.pmap-card[data-side=left]::before { left: 100%; }
+-.pmap-card[data-side=left]::after { left: calc(100% + var(--pmap-spine) / 2 - 3.5px); }
+-.pmap-card[data-side=right]::before { right: 100%; }
+-.pmap-card[data-side=right]::after { right: calc(100% + var(--pmap-spine) / 2 - 3.5px); }
+-
++/* Native buttons select an explained module; previews are explicitly sample data. */
++.pmap-board { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 24px; }
++.pmap-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; min-height: 88px; padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+ .pmap-card-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+-.pmap-names { display: block; min-width: 0; }
+-.pmap-title { display: block; font: 600 14px/1.35 var(--display); letter-spacing: -.2px; color: var(--ink); }
+-.pmap-sub { display: block; margin-top: 3px; font-size: 12px; line-height: 1.45; color: #b0c0da; }
+-
+-.pmap-icon { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; background: #223357; border: 1px solid #3a4f7c; color: #c7d0ff; }
+-.pmap-icon svg { width: 22px; height: 22px; overflow: visible; }
+-.pmap-icon svg :is(.ic-cart, .ic-hist) { transform-box: fill-box; transform-origin: center; }
+-.pmap-icon svg .ic-top { transform-box: fill-box; transform-origin: center bottom; }
+-.pmap-icon svg .ic-check { stroke-dasharray: 1; stroke-dashoffset: 0; }
+-
+-/* ---- Mini previews (sample data, decorative) ------------------------------ */
+-.pmap-preview { display: block; flex: 1; min-width: 0; padding: 11px 12px; border-radius: 7px; background: #0e182d; border: 1px solid #22334f; font-size: 11px; line-height: 1.4; color: #b9c6e2; }
+-.pv { display: block; }
+-.pv ul { list-style: none; margin: 0; padding: 0; }
+-
+-.pv-pos li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; padding: 4px 0; border-bottom: 1px dashed #2a3d5d; }
++.pmap-icon { display: grid; place-items: center; flex: none; width: 22px; height: 22px; color: var(--portfolio-muted); }
++.pmap-icon svg { display: block; width: 22px; height: 22px; }
++.pmap-names { min-width: 0; }
++.pmap-title { display: block; font-size: 15px; font-weight: 500; line-height: 1.4; }
++.pmap-sub { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--portfolio-muted); }
++.pmap-toggle { display: flex; flex: none; color: var(--portfolio-muted); }
++.pmap-card:is(:hover, :focus-visible) .pmap-title, .pmap-card[aria-expanded=true] .pmap-title, .pmap-card[aria-expanded=true] .pmap-icon { color: var(--lavender); }
++.pmap-card[aria-expanded=true] { border-bottom-color: var(--lavender); }
++.pmap-card:focus-visible { outline-offset: 4px; }
++.pmap-card, .pmap-detail { scroll-margin-block: calc(var(--header-h) + 20px); }
++.pmap-foundation { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 18px 0; color: var(--ink); font-size: 13px; }
++.pmap-foundation-label { color: var(--portfolio-muted); }
++.pmap-stack, .pmap-stack b { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
++.pmap-join { display: block; width: 16px; height: 1px; background: var(--line); }
++.pmap-detail { padding: 20px 0; border-block: 1px solid var(--line); }
++.pmap-detail[hidden] { display: none; }
++.pmap-detail-body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; align-items: start; }
++.pmap-detail-summary { margin: 0 0 14px; color: var(--ink); font-size: 14px; line-height: 1.7; }
++.pmap-detail ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
++.pmap-detail li { display: flex; align-items: flex-start; gap: 8px; color: var(--portfolio-muted); font-size: 13px; line-height: 1.6; }
++.pmap-detail li svg { flex: none; margin-top: 3px; color: var(--lavender); }
++.pmap-preview { min-width: 0; color: var(--portfolio-muted); font-size: 12px; line-height: 1.5; }
++.pmap-preview-label { display: block; margin-bottom: 12px; color: var(--portfolio-muted); font-size: 12px; }
++.pv ul { margin: 0; padding: 0; list-style: none; }
++.pv-pos li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+ .pv-pos li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+-.pv-pos em { font-style: normal; color: #8ea0c6; }
+-.pv-pos b, .pv-total b { font-weight: 550; color: #e4eaff; font-variant-numeric: tabular-nums; }
+-.pv-pos li b { min-width: 42px; text-align: right; }
+-.pv-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; font-size: 12px; }
+-.pv-total b { font-size: 14px; color: var(--lavender); }
+-
+-.pv-access { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+-.pv-access span { padding: 4px 9px; border: 1px solid #34486d; border-radius: 999px; color: #b9c6e2; }
+-.pv-access span.is-on { background: #2b3d70; border-color: #7f93d6; color: #eef2ff; }
+-
+-.pv-stock div { display: grid; grid-template-columns: 76px minmax(0, 1fr) 28px; gap: 10px; align-items: center; padding: 4px 0; }
+-.pv-stock span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+-.pv-stock i { display: block; height: 6px; border-radius: 3px; background: #1d2c49; overflow: hidden; }
+-.pv-stock u { display: block; height: 100%; border-radius: 3px; background: #8d9fe8; transform-origin: left; }
++.pv em { font-style: normal; }
++.pv b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
++.pv-total { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; }
++.pv-total b { color: var(--lavender); font-size: 14px; }
++.pv-access { display: grid; gap: 10px; }
++.pv-access span { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
++.pv-access .is-on { color: var(--lavender); }
++.pv-stock div { display: grid; grid-template-columns: minmax(0,1fr) 1fr 24px; gap: 8px; align-items: center; padding: 6px 0; }
++.pv-stock i { display: block; height: 4px; background: var(--line); overflow: hidden; }
++.pv-stock u { display: block; height: 100%; background: var(--lavender); }
+ .pv-stock u.is-low { background: #e3b58a; }
+-.pv-stock small { font-size: 10px; color: #e3b58a; }
+-
+-.pv-history div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; padding: 4px 0; border-bottom: 1px dashed #2a3d5d; }
+-.pv-history div:last-child { border-bottom: 0; }
+-.pv-history span { color: #8ea0c6; font-variant-numeric: tabular-nums; }
+-.pv-history em { font-style: normal; }
+-.pv-history b { font-weight: 550; color: #e4eaff; font-variant-numeric: tabular-nums; }
+-.pv-history .is-refund em, .pv-history .is-refund b { color: #e3b58a; }
+-
+-/* ---- Spine and foundation ------------------------------------------------- */
+-.pmap-spine { grid-column: 2; grid-row: 1 / 3; position: relative; justify-self: center; width: 2px; margin-bottom: calc(var(--pmap-gap) * -1); background: var(--pmap-line); transform-origin: top; }
+-.pmap-spine::after { content: ''; position: absolute; left: 50%; bottom: -1px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #1b2a4a; border: 2px solid var(--pmap-lit); }
+-.pmap-dot { position: absolute; left: 50%; top: 0; width: 6px; height: 14px; margin-left: -3px; border-radius: 3px; background: linear-gradient(transparent, var(--pmap-lit)); opacity: 0; filter: drop-shadow(0 0 5px var(--pmap-lit)); }
+-
+-.pmap-foundation { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; padding: 14px 12px; border: 1px solid #3b4d70; border-radius: 8px; background: #101c34; color: #d4dcff; font-size: 12px; }
+-.pmap-foundation-label { color: #a8b9d5; }
+-.pmap-stack { display: inline-flex; align-items: center; gap: 10px; }
+-.pmap-stack b { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; }
+-.pmap-join { display: block; width: 22px; height: 2px; border-radius: 1px; background: var(--pmap-line); }
+-
+-/* ---- Detail panel ---------------------------------------------------------- */
+-.pmap-detail { margin-top: 14px; padding: 16px; border-radius: 10px; background: #101c34; border: 1px solid #34486d; }
+-.pmap-detail[hidden] { display: none; }
+-.pmap-detail-body { display: flex; gap: 14px; align-items: flex-start; }
+-.pmap-detail-body > div:last-child { flex: 1; min-width: 0; }
+-.pmap-detail-summary { margin: 0 0 10px; font-size: 13px; line-height: 1.7; color: #d4dcff; }
+-.pmap-detail ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+-.pmap-detail li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.6; color: #b9c6e2; }
+-.pmap-detail li svg { flex-shrink: 0; margin-top: 4px; color: var(--pmap-lit); }
+-.system-map-caption { margin-top: 14px; }
+-
+-/* ---- Screenshot in a browser frame ----------------------------------------- */
+-.pmap-shot { grid-column: 1 / -1; margin: 6px auto 0; width: min(100%, 860px); perspective: 1500px; }
+-.pmap-shot-frame { overflow: hidden; border-radius: 10px; border: 1px solid #455778; background: #0b1425; box-shadow: 0 40px 80px -40px #000c; transform: rotateX(5deg) rotateY(-7deg) rotateZ(.6deg); transform-origin: 60% 50%; transition: transform .6s var(--motion-ease, ease); }
+-.pmap-shot-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #14213a; border-bottom: 1px solid #2a3d5d; }
+-.pmap-shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: #34486d; }
+-.pmap-shot-bar span { margin-left: 12px; padding: 3px 12px; border-radius: 999px; background: #0e182d; color: #a8b9d5; font-size: 11px; }
++.pv-stock small { color: #e3b58a; font-size: 11px; }
++.pv-history div { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
++.pv-history .is-refund b, .pv-history .is-refund em { color: #e3b58a; }
++.pmap-shot { grid-column: 1 / -1; margin: 0; }
++.pmap-shot-frame { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
++.pmap-shot-bar { display: flex; gap: 6px; align-items: center; padding: 12px 16px; color: var(--portfolio-muted); font-size: 13px; border-bottom: 1px solid var(--line); }
++.pmap-shot-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--portfolio-muted); }
++.pmap-shot-bar span { margin-left: 8px; }
+ .pmap-shot img { display: block; width: 100%; height: auto; }
+-.pmap-shot figcaption { margin-top: 16px; text-align: center; font-size: 12px; color: #a4b4d0; }
+-@media (hover: hover) and (pointer: fine) { .pmap-shot:hover .pmap-shot-frame { transform: none; } }
+-
+-/* ---- Motion ---------------------------------------------------------------- */
+-/* Hover and focus: each icon does one small thing that matches what the module does. */
+-[data-ui-motion=playing] .pmap-card { transition: translate var(--motion-medium) var(--motion-ease), border-color var(--motion-medium), background-color var(--motion-medium), box-shadow var(--motion-medium); }
+-@media (hover: hover) and (pointer: fine) {
+-  [data-ui-motion=playing] .pmap-card:hover { translate: 0 -3px; border-color: #6b7fb8; background: #182845; }
+-  [data-ui-motion=playing] .pmap-card:hover .ic-cart { animation: pmap-cart .7s var(--motion-ease); }
+-  [data-ui-motion=playing] .pmap-card:hover .ic-top { animation: pmap-stack .65s var(--motion-ease); }
+-  [data-ui-motion=playing] .pmap-card:hover .ic-check { animation: pmap-draw .6s var(--motion-ease); }
+-  [data-ui-motion=playing] .pmap-card:hover .ic-hist { animation: pmap-rewind .8s var(--motion-ease); }
+-}
+-[data-ui-motion=playing] .pmap-card:focus-visible .ic-cart { animation: pmap-cart .7s var(--motion-ease); }
+-[data-ui-motion=playing] .pmap-card:focus-visible .ic-top { animation: pmap-stack .65s var(--motion-ease); }
+-[data-ui-motion=playing] .pmap-card:focus-visible .ic-check { animation: pmap-draw .6s var(--motion-ease); }
+-[data-ui-motion=playing] .pmap-card:focus-visible .ic-hist { animation: pmap-rewind .8s var(--motion-ease); }
+-@keyframes pmap-cart { 0% { transform: translateX(-5px) rotate(-5deg); } 55% { transform: translateX(3px) rotate(3deg); } 100% { transform: none; } }
+-@keyframes pmap-stack { 0% { transform: translateY(0); } 40% { transform: translateY(-3.5px); } 70% { transform: translateY(0); } 85% { transform: translateY(-1px); } 100% { transform: translateY(0); } }
+-@keyframes pmap-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+-@keyframes pmap-rewind { to { transform: rotate(-360deg); } }
+-
+-/* Opening a module: the detail rises in, like the other panels on the page. */
+-[data-ui-motion=playing] .pmap-detail-body { animation: ui-panel-in 360ms var(--motion-ease) both; }
+-
+-/* Boot-up, once, when the map first scrolls into view: wires draw, nodes light in order. */
+-[data-ui-motion=playing] .pharmacy-system .pmap-spine { transition: transform 900ms var(--motion-ease) 450ms; }
+-[data-ui-motion=playing] .pharmacy-system .pmap-card::before { transition: transform 420ms var(--motion-ease); }
+-[data-ui-motion=playing] .pharmacy-system[data-boot=pending] .pmap-spine { transform: scaleY(0); }
+-[data-ui-motion=playing] .pharmacy-system[data-boot=pending] .pmap-card::before { transform: scaleX(0); }
+-[data-ui-motion=playing] .pharmacy-system[data-boot=pending] .pmap-card[data-side=left]::before { transform-origin: left; }
+-[data-ui-motion=playing] .pharmacy-system[data-boot=pending] .pmap-card[data-side=right]::before { transform-origin: right; }
+-[data-ui-motion=playing] .pharmacy-system[data-boot=on] .pmap-card::before { transition-delay: calc(var(--step) * 140ms + 300ms); }
+-[data-ui-motion=playing] .pharmacy-system[data-boot=pending] .pmap-foundation { opacity: .35; }
+-[data-ui-motion=playing] .pharmacy-system .pmap-foundation { transition: opacity 600ms ease 1.2s; }
+-[data-ui-motion=playing] .pharmacy-system[data-boot=on] .pmap-card { animation: pmap-boot 900ms var(--motion-ease) backwards; animation-delay: calc(var(--step) * 140ms + 200ms); }
+-@keyframes pmap-boot { 35% { border-color: var(--pmap-lit); box-shadow: 0 0 0 1px #9fb0ff44, 0 0 28px -6px #9fb0ff88; } }
+-
+-/* Steady state: a light travels the spine, and the modules glow in the order a sale really runs
+-   (sign in, sell, stock update, history). It only runs while the map is on screen. */
+-[data-ui-motion=playing] .pharmacy-system[data-live=true][data-boot=on] .pmap-dot { animation: pmap-flow 3.2s linear 1.6s infinite; }
+-[data-ui-motion=playing] .pharmacy-system[data-live=true][data-boot=on] .pmap-card { animation: pmap-boot 900ms var(--motion-ease) backwards, pmap-turn 8s linear infinite; animation-delay: calc(var(--step) * 140ms + 200ms), calc(var(--step) * 2s + 2s); }
+-[data-ui-motion=playing] .pharmacy-system[data-live=true][data-boot=on] .pmap-card[aria-expanded=true] { animation: pmap-boot 900ms var(--motion-ease) backwards; animation-delay: calc(var(--step) * 140ms + 200ms); }
+-[data-ui-motion=playing] .pharmacy-system[data-live=true][data-boot=on] .pmap-card::before { animation: pmap-wire 8s linear infinite; animation-delay: calc(var(--step) * 2s + 2s); }
+-@keyframes pmap-flow { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 14px); opacity: 0; } }
+-@keyframes pmap-turn { 4%, 18% { border-color: #7f93d6; } }
+-@keyframes pmap-wire { 4%, 18% { background: var(--pmap-lit); } }
+-
+-/* ---- Responsive ------------------------------------------------------------ */
+-@media (max-width: 900px) {
+-  .pmap-title { font-size: 15px; }
+-  .pmap-sub, .pmap-preview { font-size: 12px; }
+-  .pmap-shot-frame { transform: none; }
+-}
+-@media (max-width: 520px) {
+-  .pharmacy-system { --pmap-spine: 22px; }
+-  /* One column: the spine moves to the left edge and every card hangs off it. */
+-  .pmap-board { grid-template-columns: var(--pmap-spine) minmax(0, 1fr); }
+-  .pmap-card, .pmap-card[data-side=right] { grid-column: 2; }
+-  .pmap-card:nth-of-type(1) { grid-row: 1; }
+-  .pmap-card:nth-of-type(2) { grid-row: 2; }
+-  .pmap-card:nth-of-type(3) { grid-row: 3; }
+-  .pmap-card:nth-of-type(4) { grid-row: 4; }
+-  .pmap-spine { grid-column: 1; grid-row: 1 / 5; }
+-  .pmap-card[data-side]::before { left: auto; right: 100%; transform-origin: right; width: calc(var(--pmap-spine) / 2); }
+-  .pmap-card[data-side]::after { left: auto; right: calc(100% + var(--pmap-spine) / 2 - 3.5px); }
+-  .pmap-foundation { grid-row: 5; }
+-  .pmap-board { row-gap: 12px; }
+-  .pmap-detail-body { flex-direction: column; gap: 12px; }
+-  .pv-stock div { grid-template-columns: 82px minmax(0, 1fr) 30px; }
+-}
+-@media (max-width: 360px) {
+-  .pmap-card { padding: 13px; }
+-  .pmap-icon { width: 36px; height: 36px; }
+-}
++.pmap-shot figcaption { color: var(--portfolio-muted); font-size: 13px; line-height: 1.6; margin-top: 12px; }
++@media (max-width: 600px) { .pmap-board { gap: 0 18px; } .pmap-card-head { gap: 8px; } .pmap-icon { display: none; } .pmap-detail-body { grid-template-columns: minmax(0,1fr); } .pmap-preview { max-width: 360px; } }
+diff --git a/app/premium-polish.css b/app/premium-polish.css
+index bd37a247c800130ba93e0fd8222fe76a775bde11..6cc573a6b86e13536b8f44467ea262b22c6bf8e7 100644
+--- a/app/premium-polish.css
++++ b/app/premium-polish.css
+@@ -1,327 +1,34 @@
+-/* Night-sky polish layer. Uses the existing navy/lavender palette; loaded after profile-update.css. */
+-
+-/* 1. Moonlight that follows the cursor across the project card and the education card.
+-   --mx/--my come from spotlight.ts. A soft inner glow sits under a brighter ring that traces the border. */
+-[data-spotlight] { position: relative; }
+-[data-spotlight]::after {
+-  content: "";
+-  position: absolute;
+-  inset: 0;
+-  border-radius: inherit;
+-  pointer-events: none;
+-  opacity: 0;
+-  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), #bec8ff14, #bec8ff08 42%, transparent 72%);
+-  transition: opacity .45s ease;
+-}
+-[data-spotlight]::before {
+-  content: "";
+-  position: absolute;
+-  inset: -1px; /* sits on top of the card's 1px border */
+-  padding: 1px;
+-  border-radius: inherit;
+-  pointer-events: none;
+-  opacity: 0;
+-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), #e6eaffd9, #bec8ff80 36%, transparent 70%);
+-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+-  -webkit-mask-composite: xor;
+-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+-  mask-composite: exclude;
+-  transition: opacity .45s ease;
+-}
+-@media (hover: hover) and (pointer: fine) {
+-  [data-ui-motion=playing] [data-spotlight]:hover::after,
+-  [data-ui-motion=playing] [data-spotlight]:hover::before { opacity: 1; }
+-  /* Education card leans up to 3.5deg toward the pointer (--rx/--ry are set in spotlight.ts). */
+-  [data-ui-motion=playing] .education-panel[data-tilt] { transition: transform .6s var(--motion-ease); }
+-  [data-ui-motion=playing] .education-panel[data-tilt]:hover { transition: transform .2s ease-out; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+-}
+-
+-/* 2. Scroll-spy: the link for the section being read stays lit. */
+-.navigation a[aria-current=location] { color: var(--lavender); }
+-[data-ui-motion] .navigation a[aria-current=location]::after { width: 100%; transform: scaleX(1); transform-origin: left; }
+-
+-/* 3. Lead paragraph lights up word by word, like stars appearing as you scroll. Fully lit without JS or with motion off. */
+-.about-copy > .scroll-fill { color: #e4eaff; }
+-.scroll-fill { --fill: 1; }
+-.scroll-fill[data-fill=live] .scroll-fill-word {
+-  opacity: calc(.4 + .6 * clamp(0, var(--fill) * (var(--words) + 3) - var(--i), 1));
+-}
+-[data-ui-motion=playing] .scroll-fill-word { transition: opacity .2s linear; }
+-
+-/* ==========================================================================
+-   Round 2: layout bug fixes, then design and animation polish.
+-   ========================================================================== */
+-
+-/* --- Bug fixes ------------------------------------------------------------ */
+-
+-/* The sticky header used to sit above the hero in normal flow. That pushed the hero down by the
+-   header height, so its bottom controls started off-screen and its content sat off-centre.
+-   The header now overlays the hero instead. */
++/* Shared layout and the existing horizon identity. Decoration stays in the hero. */
+ :root { --header-h: 104px; }
+ @media (max-width: 800px) { :root { --header-h: 84px; } }
+ @media (max-width: 600px) { :root { --header-h: 79px; } }
+-.site-header { height: var(--header-h); margin-bottom: calc(var(--header-h) * -1); }
+-.horizon-meta { top: calc(var(--header-h) + 8px); }
+-@media (max-width: 600px) {
+-  .horizon-meta { top: calc(var(--header-h) + 6px); }
+-  .horizon-side-menu { top: calc(var(--header-h) + 52px); }
+-}
+-
+-/* The header bar was only as wide as the content column, with 28px shadow tabs faking the sides.
+-   It is now a full-width glass bar. */
+ html, body { overflow-x: clip; }
+-html { background: var(--paper); scrollbar-color: #3a4c70 var(--paper); }
++html { background: var(--paper); scrollbar-color: #516184 var(--paper); }
++.site-header { height: var(--header-h); margin-bottom: calc(var(--header-h) * -1); }
+ .site-header, .site-header[data-scrolled=true] { background: transparent; box-shadow: none; border-bottom-color: transparent; }
+-.site-header::before {
+-  content: "";
+-  position: absolute;
+-  inset: 0 calc(50% - 50vw);
+-  z-index: -1;
+-  pointer-events: none;
+-  background: #0b1120cc;
+-  border-bottom: 1px solid #ffffff14;
+-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+-  backdrop-filter: blur(14px) saturate(140%);
+-  opacity: 0;
+-  transition: opacity .3s;
+-}
++.site-header::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none; background: var(--paper); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .2s; }
+ .site-header[data-scrolled=true]::before, .site-header[data-menu-open=true]::before { opacity: 1; }
++.wordmark { min-height: 44px; }
++.navigation a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
++.navigation a::after { bottom: 3px; }
++.navigation a[aria-current=location] { color: var(--lavender); }
++[data-ui-motion] .navigation a[aria-current=location]::after { width: 100%; transform: scaleX(1); transform-origin: left; }
+ [data-ui-motion=paused] .site-header::before { transition: none; }
+-
+-/* The hero ended on a hard edge against the lighter navy page. Fade it into the page colour. */
+-.horizon-hero::after {
+-  content: "";
+-  position: absolute;
+-  inset: auto 0 0;
+-  height: 24svh;
+-  z-index: 6;
+-  pointer-events: none;
+-  background: linear-gradient(180deg, transparent, #0c162b);
+-}
+-
+-/* Text that was too small to read (7 to 10px) in the project map. */
+-.system-map-heading div > span, .system-map-label { font-size: 11px; letter-spacing: .08em; }
+-.system-map-intro { font-size: 13px; }
+-.system-area h4 { font-size: 14px; }
+-.system-area p { font-size: 12px; }
+-.system-foundation { font-size: 13px; }
+-.system-map-caption { font-size: 12px; }
+-@media (max-width: 600px) {
+-  .system-map-heading div > span { font-size: 10px; letter-spacing: .04em; }
+-  .system-area h4 { font-size: 13px; }
+-  .system-area p { font-size: 12px; }
+-  .system-foundation { font-size: 12px; }
+-}
+-
+-/* One spacing scale for every section, instead of a different value per breakpoint. */
+-.section-space { padding-top: clamp(72px, 9vw, 120px); }
+-
+-/* --- Typography ------------------------------------------------------------ */
++.horizon-meta { top: calc(var(--header-h) + 8px); }
++.horizon-menu-button { min-width: 44px; }
++.horizon-motion-button { min-height: 44px; }
++.horizon-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 24svh; z-index: 6; pointer-events: none; background: linear-gradient(180deg, transparent, var(--paper)); }
++.horizon-title-char { color: var(--ink); -webkit-text-fill-color: currentColor; }
++.horizon-title-char.is-outline { color: transparent; -webkit-text-fill-color: transparent; -webkit-text-stroke: clamp(1px, .14vw, 2.5px) var(--lavender); }
++.horizon-cta, .resume-cta { transition: background-color .2s, color .2s, border-color .2s; }
++:is(.horizon-cta, .resume-cta):is(:hover, :focus-visible) { background: var(--lavender); color: var(--navy); border-color: var(--lavender); }
++.section-space { padding-top: clamp(64px, 8vw, 112px); }
++.section-heading h2 { margin: 0; font-size: clamp(36px, 4.5vw, 64px); font-weight: 500; letter-spacing: -.03em; }
++.section-heading > p { font-size: 15px; color: var(--portfolio-muted); }
+ h1, h2, h3, .horizon-subtitle { text-wrap: balance; }
+ p { text-wrap: pretty; }
+-
+-/* --- Header ------------------------------------------------------------------ */
+-.header-contact {
+-  flex-shrink: 0;
+-  min-height: 44px;
+-  gap: 14px;
+-  padding: 7px 7px 7px 16px;
+-  border: 1px solid var(--lavender);
+-  border-radius: 12px;
+-  background: var(--lavender);
+-  color: var(--navy);
+-  font-family: var(--display);
+-  font-size: 13px;
+-  font-weight: 700;
+-  letter-spacing: -.01em;
+-  white-space: nowrap;
+-  box-shadow: inset 0 1px 0 #ffffff66, 0 3px 12px #05061140;
+-  transition: background-color var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast), translate var(--motion-medium) var(--motion-ease);
+-}
+-.header-contact-icon {
+-  display: grid;
+-  place-items: center;
+-  flex-shrink: 0;
+-  width: 28px;
+-  height: 28px;
+-  border-radius: 7px;
+-  background: var(--navy);
+-  color: var(--lavender);
+-}
+-.header-contact-icon svg { transition: translate var(--motion-medium) var(--motion-ease); }
+-.header-contact:focus-visible {
+-  outline: 2px solid var(--lavender);
+-  outline-offset: 5px;
+-  background: #e3e8ff;
+-  border-color: #e3e8ff;
+-}
+-@media (hover: hover) and (pointer: fine) {
+-  .header-contact:hover {
+-    background: #e3e8ff;
+-    border-color: #e3e8ff;
+-    box-shadow: inset 0 1px 0 #ffffff99, 0 4px 20px #bec8ff1f;
+-  }
+-  [data-ui-motion=playing] .header-contact:hover .header-contact-icon svg { translate: 2px -2px; }
+-}
+-
+-/* --- Hero ---------------------------------------------------------------------- */
+-.horizon-title-char {
+-  background: linear-gradient(180deg, #ffffff 25%, #b4c0ff);
+-  -webkit-background-clip: text;
+-  background-clip: text;
+-  -webkit-text-fill-color: transparent;
+-  color: transparent;
+-}
+-:is(.horizon-cta, .resume-cta) { position: relative; overflow: hidden; isolation: isolate; }
+-:is(.horizon-cta, .resume-cta)::before {
+-  content: "";
+-  position: absolute;
+-  inset: 0;
+-  z-index: -1;
+-  background: var(--lavender);
+-  translate: -101% 0;
+-  transition: translate .45s cubic-bezier(.2, .7, .2, 1);
+-}
+-:is(.horizon-cta, .resume-cta):is(:hover, :focus-visible) { color: #101829; border-color: var(--lavender); }
+-:is(.horizon-cta, .resume-cta):is(:hover, :focus-visible)::before { translate: 0 0; }
+-
+-/* Each scene fades and lifts as it scrolls away (scroll-driven, runs on the compositor). */
+-@supports (animation-timeline: view()) {
+-  @media (prefers-reduced-motion: no-preference) {
+-    .horizon-panel { view-timeline: --scene block; }
+-    .horizon-panel-content { animation: horizon-scene-exit linear both; animation-timeline: --scene; animation-range: exit 0% exit 65%; }
+-  }
+-}
+-@keyframes horizon-scene-exit { to { opacity: 0; transform: translateY(-56px) scale(.97); } }
+-
+-/* --- Project card ------------------------------------------------------------ */
+-.pharmacy-project {
+-  background: radial-gradient(900px 420px at 100% 0, #34428a33, transparent 62%), linear-gradient(120deg, #192741, #101a2c 64%);
+-  box-shadow: inset 0 1px 0 #ffffff0d, 0 40px 90px -45px #000b;
+-}
+-:is(.project-status, .availability-pill) i { box-shadow: 0 0 0 0 #b9d8c455; }
+-[data-ui-motion=playing] :is(.project-status, .availability-pill) i { animation: status-pulse 2.4s ease-out infinite; }
+-@keyframes status-pulse { 0% { box-shadow: 0 0 0 0 #b9d8c466; } 70%, 100% { box-shadow: 0 0 0 9px #b9d8c400; } }
+-.system-area svg { box-sizing: border-box; width: 40px; height: 40px; padding: 9px; border-radius: 10px; background: #223357; border: 1px solid #3a4f7c; margin-bottom: 16px; }
+-.project-tags > span { border-radius: 999px; }
+-[data-ui-motion=playing] .system-area { transition: translate var(--motion-medium) var(--motion-ease), border-color var(--motion-medium), background-color var(--motion-medium); }
+-@media (hover: hover) and (pointer: fine) {
+-  [data-ui-motion=playing] .system-area:hover { translate: 0 -4px; border-color: #6b7fb8; background: #182845; }
+-}
+-
+-/* --- Page load: the header settles in once. `translate` is separate from the hide/show `transform`. --- */
+-[data-ui-motion=playing] .site-header { animation: header-in .8s var(--motion-ease) .15s backwards; }
+-@keyframes header-in { from { opacity: 0; translate: 0 -14px; } }
+-
+-/* ==========================================================================
+-   Round 3: outlined titles, page-wide starfield, footer portal.
+-   ========================================================================== */
+-
+-/* 1. Hero titles: the first half of each word is solid, the second half is outlined. */
+-.horizon-title-char.is-outline {
+-  background: none;
+-  -webkit-text-fill-color: transparent;
+-  -webkit-text-stroke: clamp(1px, .14vw, 2.5px) #c5cfff;
+-  color: transparent;
+-}
+-
+-/* 2. Starfield behind the page content. The fixed canvas is clipped to the content area, so it never draws over the hero. */
+-.starfield-layer { position: absolute; inset: 0; z-index: -1; pointer-events: none; clip-path: inset(0); }
+-.starfield-layer canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+-
+-/* 3. Footer portal: a ring of light behind the headline, with contact icons in orbit.
+-   Hover or focus the main button and the portal brightens. */
+-.footer-headline { position: relative; display: flex; flex-direction: column; align-items: center; }
+-.footer-portal { --s: min(980px, 150vw); position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); translate: -50% -50%; z-index: -1; pointer-events: none; }
+-.footer-portal > span { position: absolute; border-radius: 50%; }
+-.portal-halo { inset: 12%; opacity: .75; background: radial-gradient(circle closest-side, transparent 58%, #7f8fff2e 72%, #bec8ff12 84%, transparent 100%); }
+-.portal-ring {
+-  inset: 17%;
+-  background: conic-gradient(from 20deg, #bec8ff00 0deg, #bec8ff99 70deg, #dfe4ffcc 110deg, #9fb0ff66 170deg, #bec8ff00 230deg, #bec8ff33 300deg, #bec8ff00 360deg);
+-  -webkit-mask: radial-gradient(circle closest-side, transparent 90%, #000 94%, #000 97%, transparent 100%);
+-  mask: radial-gradient(circle closest-side, transparent 90%, #000 94%, #000 97%, transparent 100%);
+-  animation: portal-spin 48s linear infinite;
+-}
+-.portal-core { inset: 27%; background: radial-gradient(circle closest-side, #02040bd9 60%, #02040b00 100%); }
+-.portal-orbit { inset: 6%; border: 1px solid #bec8ff1f; animation: portal-spin 90s linear infinite; }
+-.portal-chip {
+-  position: absolute;
+-  left: 50%;
+-  top: 50%;
+-  width: 46px;
+-  height: 46px;
+-  margin: -23px 0 0 -23px;
+-  transform: rotate(var(--a)) translateY(calc(var(--s) * -.44)) rotate(calc(var(--a) * -1));
+-}
+-.portal-chip > span {
+-  display: grid;
+-  place-items: center;
+-  width: 100%;
+-  height: 100%;
+-  border-radius: 50%;
+-  color: var(--lavender);
+-  background: #111b2dd9;
+-  border: 1px solid #bec8ff33;
+-  box-shadow: 0 0 24px #8da0ff22;
+-  animation: portal-spin 90s linear infinite reverse; /* cancels the orbit's spin so icons stay upright */
+-}
+-@keyframes portal-spin { to { rotate: 360deg; } }
+-
+-/* Spin only while the footer is on screen and motion is on (same rule the footer's other animations follow). */
+-.footer-portal :is(.portal-ring, .portal-orbit, .portal-chip > span) { animation-play-state: paused; }
+-.cinematic-footer-wrapper[data-active=true][data-motion=playing] .footer-portal :is(.portal-ring, .portal-orbit, .portal-chip > span) { animation-play-state: running; }
+-
+-.cinematic-footer-wrapper[data-motion=playing] .portal-halo { transition: opacity .6s; }
+-.cinematic-footer-wrapper[data-motion=playing] .portal-ring { transition: scale .7s var(--motion-ease); }
+-.cinematic-footer-wrapper[data-motion=playing] .footer-center:has(.footer-primary:is(:hover, :focus-visible)) .portal-halo { opacity: 1; }
+-.cinematic-footer-wrapper[data-motion=playing] .footer-center:has(.footer-primary:is(:hover, :focus-visible)) .portal-ring { scale: 1.05; }
+-
+ @media (max-width: 600px) {
+-  .footer-portal { --s: min(760px, 190vw); }
+-  .portal-orbit { display: none; }
+-}
+-
+-/* Fix: the portal's lower arc ran behind the email and buttons and made them hard to read.
+-   Only the upper half of the portal is drawn now, fading out just below the headline. */
+-.footer-portal {
+-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 54%, transparent 66%);
+-  mask-image: linear-gradient(180deg, #000 0, #000 54%, transparent 66%);
+-}
+-/* Brighter contact text so it stays readable over the grid and glow. */
+-.footer-email-row, .footer-email-row a { color: #e4eaff; }
+-.footer-email-row a { font-size: 15px; font-weight: 500; }
+-.footer-contact-details, .footer-contact-details > a, .footer-contact-details > span { color: #cfd9f2; }
+-.footer-description { color: #c6d1ea; }
+-
+-/* ==========================================================================
+-   Round 4: About section. Scroll-reveal staggering lives in scroll-motion.ts; these are the one-shot
+-   states it triggers through [data-revealed]. Everything is gated on playing motion, so paused or
+-   reduced-motion visitors see the finished state immediately.
+-   ========================================================================== */
+-
+-/* Body copy: a touch brighter than the shared muted tone; the lead paragraph keeps its own colour. */
+-.about-copy > p:not(.scroll-fill) { color: #c3cde3; }
+-
+-/* Degree progress: finished years fill in order, then the current year fades in. */
+-[data-ui-motion=playing] .education-panel .edu-years > .is-done::before { transition: transform .9s var(--motion-ease) calc(.45s + var(--i, 0) * .2s); }
+-[data-ui-motion=playing] .education-panel .edu-years > .is-current { transition: opacity .6s var(--motion-ease) 1.15s; animation: edu-current 2.6s ease-out 1.8s infinite; }
+-/* Start hidden only when scripts run, so the card is complete without JS (and in browsers lacking this query). */
+-@media (scripting: enabled) {
+-  [data-ui-motion=playing] .education-panel:not([data-revealed=true]) .edu-years > .is-done::before { transform: scaleX(0); }
+-  [data-ui-motion=playing] .education-panel:not([data-revealed=true]) .edu-years > .is-current { opacity: 0; }
+-}
+-@keyframes edu-current { 0% { box-shadow: inset 0 0 0 1px #bec8ffb3, 0 0 0 0 #bec8ff55; } 70%, 100% { box-shadow: inset 0 0 0 1px #bec8ffb3, 0 0 0 7px #bec8ff00; } }
+-
+-/* Avatar ring: a slow conic shimmer (only exists when a photo is set). */
+-[data-ui-motion=playing] .edu-avatar::before { animation: edu-ring 10s linear infinite; }
+-@keyframes edu-ring { to { rotate: 360deg; } }
+-
+-/* "Web developer." gets a single soft light sweep once the copy has revealed. */
+-[data-ui-motion=playing] .about-copy .serif-sweep {
+-  background: linear-gradient(100deg, #c6ceff 38%, #ffffff 50%, #c6ceff 62%) 100% 0 / 300% 100% no-repeat;
+-  -webkit-background-clip: text;
+-  background-clip: text;
+-  -webkit-text-fill-color: transparent;
++  .horizon-meta { top: calc(var(--header-h) + 6px); }
++  .horizon-side-menu { top: calc(var(--header-h) + 52px); }
++  .section-heading { gap: 16px; margin-bottom: 28px; }
+ }
+-[data-ui-motion=playing] .about-copy[data-revealed=true] .serif-sweep { animation: serif-sweep 1.8s var(--motion-ease) .9s both; }
+-@keyframes serif-sweep { to { background-position: 0 0; } }
+diff --git a/app/profile-update.css b/app/profile-update.css
+index 1b49b92f76d0802a83074abed704de81abcd8edf..bd86659acf7196ebe736680668f9684ed0f2337b 100644
+--- a/app/profile-update.css
++++ b/app/profile-update.css
+@@ -1,159 +1,78 @@
+-/* Verified profile and project content, using the existing navy/lavender palette. */
+-.pharmacy-project {
+-  display: grid;
+-  grid-template-columns: 1.05fr 1fr;
+-  gap: 46px;
+-  padding: clamp(25px, 3.5vw, 50px);
+-  border: 1px solid #455778;
+-  border-radius: 16px;
+-  background: linear-gradient(120deg, #192741, #101a2c 64%);
+-  margin-bottom: 0;
+-}
++/* Project evidence and personal information use open, ruled layouts. */
++.pharmacy-project { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px 64px; padding: 36px 0; border-block: 1px solid var(--line); background: none; }
+ .pharmacy-summary, .pharmacy-system, .pharmacy-details > div { min-width: 0; }
+-.pharmacy-kicker { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; }
+-.pharmacy-kicker > .eyebrow, .pharmacy-details .eyebrow { font-size: 10px; letter-spacing: 1.3px; color: var(--lavender); }
+-.project-status { display: inline-flex; gap: 7px; align-items: center; font-size: 11px; color: #c5dece; line-height: 1.6; }
+-.project-status i { width: 5px; height: 5px; flex-shrink: 0; border-radius: 50%; background: #b9d8c4; }
+-.pharmacy-summary h3 { font: 600 clamp(36px, 4vw, 58px)/1.12 var(--display); letter-spacing: -2px; margin: 25px 0 20px; }
+-.pharmacy-summary h3 > span { display: block; font: 400 16px/1.6 var(--body); letter-spacing: 0; color: #ccd4e8; margin-top: 12px; }
+-.pharmacy-project-title { color: var(--ink); font-size: 15px; line-height: 1.8; margin: 0 0 24px; }
+-.pharmacy-facts { display: flex; flex-wrap: wrap; gap: 20px 28px; margin: 0 0 22px; }
+-.pharmacy-facts dt { color: #9daeca; font-size: 11px; margin-bottom: 7px; }
+-.pharmacy-facts dd { margin: 0; color: #e4eaff; font-size: 13px; line-height: 1.6; }
+-.pharmacy-description { color: var(--portfolio-muted); font-size: 14px; line-height: 1.85; margin: 0 0 12px; }
+-.pharmacy-summary .text-link { display: inline-flex; gap: 14px; align-items: center; }
+-.pharmacy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px 25px; }
+-.pharmacy-live-note { font-size: 11px; line-height: 1.7; color: #a4b4d0; margin: 13px 0 0; }
+-.pharmacy-system { align-self: center; background: #0b1425; border: 1px solid #354867; border-radius: 12px; padding: 25px; box-shadow: 0 22px 65px #0002; }
+-.system-map-heading { display: flex; align-items: center; gap: 11px; border-bottom: 1px solid #2d3b59; padding-bottom: 20px; }
+-.pharmacy-cross { position: relative; display: block; width: 28px; height: 28px; flex-shrink: 0; }
+-.pharmacy-cross::before, .pharmacy-cross::after { content: ''; position: absolute; border-radius: 3px; background: var(--lavender); }
+-.pharmacy-cross::before { width: 10px; height: 28px; left: 9px; }
+-.pharmacy-cross::after { width: 28px; height: 10px; top: 9px; }
+-.system-map-heading strong { display: block; font: 650 18px/1.4 var(--display); letter-spacing: -.5px; }
+-.system-map-heading div > span { display: block; color: #a8b9d5; font-size: 8px; letter-spacing: 1px; margin-top: 4px; }
+-.system-map-label { margin-left: auto; color: #a8b9d5; font-size: 8px; letter-spacing: 1px; }
+-.system-map-intro { color: #aebed7; font-size: 12px; margin: 19px 0 14px; }
+-.system-areas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+-.system-area { background: #14213a; border: 1px solid #2a3d5d; border-radius: 7px; padding: 17px 14px; }
+-.system-area svg { color: #b9c5ff; margin-bottom: 15px; }
+-.system-area h4 { font-size: 12px; font-weight: 550; margin: 0 0 7px; }
+-.system-area p { font-size: 10px; line-height: 1.6; color: #b0c0da; margin: 0; }
+-.system-foundation { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; padding: 16px 8px; border: 1px solid #3b4d70; border-radius: 6px; margin-top: 14px; color: #d4dcff; font-size: 11px; }
+-.system-map-caption { color: #91a4c4; text-align: center; font-size: 10px; margin: 13px 0 0; }
+-.pharmacy-details { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 46px; padding-top: 27px; border-top: 1px solid #344564; }
+-.pharmacy-details p { color: #c0cbe2; font-size: 13px; line-height: 1.8; margin-bottom: 0; }
+-.pharmacy-details .pharmacy-scope { font-size: 12px; color: #a4b4d0; margin-top: 7px; }
+-.pharmacy-details .project-tags { margin-top: 13px; }
+-/* ==========================================================================
+-   About section. The education card and the copy column share one top and bottom edge
+-   (.about-panel stretches), and the card is left-aligned throughout.
+-   ========================================================================== */
+-.about-visual.education-panel {
+-  aspect-ratio: auto;
+-  min-height: 0;
+-  align-self: stretch;
+-  display: flex;
+-  flex-direction: column;
+-  gap: 20px;
+-  padding: clamp(26px, 3vw, 44px);
+-  text-align: left;
+-  overflow: visible; /* the glowing border sits on the edge and must not be clipped */
+-  border: 1px solid #455778;
+-  border-radius: 16px; /* same radius as the Pharxmaco card */
+-  background: radial-gradient(520px 300px at 100% 0, #34428a33, transparent 65%), linear-gradient(160deg, #192741, #101a2c 70%);
+-  box-shadow: inset 0 1px 0 #ffffff0d, 0 40px 90px -45px #000b;
+-}
+-.edu-head { display: flex; align-items: center; gap: 16px; }
+-.education-panel .eyebrow { color: var(--lavender); font-size: 11px; letter-spacing: 1.4px; }
+-.education-panel h3 { font: 500 clamp(26px, 2.6vw, 38px)/1.2 var(--display); letter-spacing: -1px; margin: 0; max-width: 18em; }
+-.education-panel > p { font-size: 15px; color: #c6d1ea; line-height: 1.6; margin: 0; }
+-.education-panel .project-tags { margin: 0; }
+-.edu-progress { margin-top: auto; padding-top: 24px; border-top: 1px solid #344564; }
+-.edu-progress-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; font-size: 14px; color: #c6d1ea; }
+-.edu-progress-meta strong { color: #e4eaff; font-weight: 600; }
+-/* One segment per year of the degree: finished years filled, the current year outlined. */
+-.edu-years { display: grid; grid-template-columns: repeat(var(--years, 4), 1fr); gap: 6px; }
+-.edu-years > span { position: relative; height: 8px; border-radius: 999px; background: #22314f; }
+-.edu-years > .is-done::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #9fb0ff, var(--lavender)); transform-origin: left; }
+-.edu-years > .is-current { box-shadow: inset 0 0 0 1px #bec8ffb3; }
+-.availability-pill { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 10px; margin: 0 0 24px; padding: 7px 15px 7px 13px; border: 1px solid #3f6150; border-radius: 999px; background: #13241f80; color: #d3ebdb; font-size: 13px; line-height: 1.4; }
+-.availability-pill i { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #b9d8c4; }
+-.about-copy mark.hl { color: #e4eaff; background: linear-gradient(transparent 60%, #8e9eff47 60%); padding: 0 .12em; margin: 0 -.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+-.resume-cta { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; margin-top: 12px; padding: 12px 16px 12px 24px; border: 1px solid #8295c2; border-radius: 999px; background: #14203bba; color: #e4eaff; font-size: 14px; font-weight: 550; line-height: 1.2; }
+-.resume-format { padding: 4px 9px; border-radius: 999px; background: #ffffff14; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+-.resume-cta:is(:hover, :focus-visible) .resume-format { background: #10182926; }
+-/* Heading lines slide up out of a mask. Padding and negative margin keep descenders and italic overhang from being clipped. */
+-.reveal-line { display: block; overflow: hidden; padding: 0 .1em .14em; margin: 0 -.1em -.14em; }
++.pharmacy-kicker { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 24px; font-size: 14px; line-height: 1.5; color: var(--portfolio-muted); }
++.project-status { color: #c5dece; }
++.pharmacy-summary h3 { margin: 0 0 20px; font: 600 clamp(38px, 4.5vw, 64px)/1.12 var(--display); letter-spacing: -.03em; }
++.pharmacy-summary h3 > span { display: block; margin-top: 14px; font: 400 17px/1.5 var(--body); letter-spacing: 0; color: var(--portfolio-muted); }
++.pharmacy-project-title { margin: 0 0 24px; color: var(--ink); font-size: 16px; line-height: 1.65; }
++.pharmacy-facts { display: flex; flex-wrap: wrap; gap: 20px 32px; margin: 0 0 24px; }
++.pharmacy-facts dt { color: var(--portfolio-muted); font-size: 13px; margin-bottom: 6px; }
++.pharmacy-facts dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.6; }
++.pharmacy-description { color: var(--portfolio-muted); font-size: 16px; line-height: 1.75; margin: 0 0 20px; max-width: 65ch; }
++.pharmacy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
++.pharmacy-summary .text-link { display: inline-flex; min-height: 44px; align-items: center; gap: 12px; margin-top: 0; font-size: 15px; }
++.pharmacy-live-note { font-size: 13px; line-height: 1.7; color: var(--portfolio-muted); margin: 12px 0 0; }
++.pharmacy-live-note code { color: var(--ink); font-size: .95em; }
++.pharmacy-system { align-self: start; padding: 0; }
++.system-map-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
++.system-map-heading strong { font: 500 22px/1.4 var(--display); letter-spacing: -.02em; }
++.system-map-label { margin-left: auto; font-size: 13px; color: var(--portfolio-muted); }
++.system-map-intro { margin: 16px 0; font-size: 14px; line-height: 1.65; color: var(--portfolio-muted); }
++.system-map-caption { margin: 14px 0 0; color: var(--portfolio-muted); font-size: 12px; line-height: 1.6; }
++.pharmacy-details { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 32px 64px; padding-top: 28px; border-top: 1px solid var(--line); }
++.pharmacy-details h4 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
++.pharmacy-details p { margin: 0; color: var(--portfolio-muted); font-size: 15px; line-height: 1.75; }
++.pharmacy-details .pharmacy-scope { font-size: 13px; margin-top: 10px; }
++.pharmacy-details .project-tags { margin: 0; gap: 12px 20px; }
++.pharmacy-details .project-tags > span { padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font-size: 15px; line-height: 1.75; }
++.about-panel { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: start; gap: clamp(40px,6vw,88px); }
++.about-visual.education-panel { aspect-ratio: auto; min-height: 0; align-self: start; display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 28px 0; text-align: left; overflow: visible; border: 0; border-block: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
++.edu-head { display: flex; align-items: center; }
++.edu-head:empty { display: none; }
++.education-panel h3 { margin: 0; max-width: 18em; font: 500 clamp(28px,2.8vw,40px)/1.2 var(--display); letter-spacing: -.03em; }
++.education-panel > p { margin: 0; color: var(--portfolio-muted); font-size: 16px; line-height: 1.7; }
++.education-panel .project-tags { margin: 0; gap: 10px 18px; }
++.education-panel .project-tags > span { border: 0; border-radius: 0; padding: 0; background: none; color: var(--portfolio-muted); font-size: 14px; line-height: 1.6; }
++.education-panel .project-tags > span:first-child { color: var(--ink); }
++.edu-progress { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--line); }
++.edu-progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--portfolio-muted); font-size: 15px; line-height: 1.6; }
++.edu-progress-meta strong { color: var(--ink); font-weight: 500; }
++.about-copy h2 { margin-top: 0; font-size: clamp(36px,4vw,56px); line-height: 1.12; letter-spacing: -.03em; }
++.about-copy > p { color: var(--portfolio-muted); font-size: 16px; line-height: 1.75; max-width: 70ch; }
++.about-copy > .availability-note { margin: 24px 0; color: #c5dece; font-size: 14px; }
++.about-copy mark.hl { color: var(--ink); background: none; padding: 0; margin: 0; font-weight: 500; }
++.resume-cta { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; margin-top: 12px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--ink); font-size: 15px; line-height: 1.4; }
++.resume-format { font-size: 12px; color: var(--portfolio-muted); }
++.resume-cta:is(:hover, :focus-visible) .resume-format { color: inherit; }
++.reveal-line { display: block; overflow: hidden; padding: 0 .05em .14em; margin: 0 -.05em -.14em; }
+ .reveal-line-inner { display: block; }
+-/* Avatar: only rendered when profile.photoSrc is set. */
+-.edu-avatar { position: relative; width: 72px; height: 72px; flex: none; border-radius: 50%; box-shadow: 0 0 0 8px #bec8ff0d; }
+-.edu-avatar::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(from 0deg, #bec8ff22, #dfe4ff, #bec8ff22 35%, #bec8ff55 70%, #bec8ff22); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); }
+-.edu-avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+-/* Toolkit: static, grouped by role. */
+-.toolkit { display: grid; grid-template-columns: minmax(180px, 1fr) 4fr; gap: 24px 48px; align-items: start; border-bottom: 1px solid var(--line); padding: 44px 0; }
+-.toolkit > .eyebrow { color: var(--portfolio-muted); font-size: 11px; padding-top: 6px; }
+-.toolkit-groups { display: flex; flex-wrap: wrap; gap: 28px 56px; }
+-.toolkit-group-title { margin: 0 0 12px; font-size: 13px; color: #9fb0d0; }
+-.toolkit-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+-.toolkit-list li { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 8px 12px; border: 1px solid #354564; border-radius: 999px; background: #13203a; color: #d3dcf2; font-size: 14px; line-height: 1.3; white-space: nowrap; }
+-.toolkit-list li > svg { flex: none; width: 20px; height: 20px; color: var(--lavender); }
+-.footer-contact-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 23px; color: var(--muted-foreground); font-size: 13px; line-height: 1.6; margin-top: -4px; margin-bottom: 16px; }
+-.footer-contact-details > a, .footer-contact-details > span { display: inline-flex; gap: 8px; align-items: center; }
+-.footer-contact-details a:hover { text-decoration: underline; text-underline-offset: 4px; }
+-.cinematic-footer-wrapper.has-profile-details { height: max(870px, 100svh); }
+-.has-profile-details .cinematic-footer { min-height: 870px; }
+-@media (max-width: 1100px) {
+-  .pharmacy-project { gap: 30px; }
+-  .pharmacy-details { gap: 30px; }
+-  .pharmacy-system { padding: 20px; }
+-  .system-map-label { display: none; }
+-  .system-area { padding: 15px 11px; }
+-  .system-area h4 { font-size: 11px; }
+-  .pharmacy-summary h3 { font-size: 43px; }
+-}
+-@media (max-width: 900px) {
+-  .about-panel { grid-template-columns: 1fr; }
+-  .about-visual.education-panel { max-width: none; }
+-  .pharmacy-project { grid-template-columns: 1fr; padding: 28px; }
+-  .pharmacy-system { width: 100%; }
+-  .pharmacy-details { grid-template-columns: 1fr 1fr; }
+-  .system-area h4 { font-size: 14px; }
+-  .system-area p { font-size: 12px; }
+-  .system-map-label { display: block; }
+-  .system-map-heading div > span { font-size: 9px; }
+-}
+-@media (max-width: 800px), (max-height: 870px) {
+-  .cinematic-footer-wrapper.has-profile-details { height: auto; clip-path: none; }
+-  .has-profile-details .cinematic-footer { position: relative; inset: auto; min-height: 0; height: auto; }
+-}
++.edu-avatar { width: 72px; height: 72px; }
++.edu-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
++.toolkit { display: grid; grid-template-columns: minmax(180px,1fr) 3fr; gap: 24px 48px; align-items: start; border-block: 1px solid var(--line); padding: 32px 0; margin-top: 48px; }
++.toolkit-heading { margin: 0; max-width: 15ch; color: var(--ink); font: 500 20px/1.4 var(--display); letter-spacing: -.02em; }
++.toolkit-groups { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 24px 36px; }
++.toolkit-group-title { margin: 0 0 14px; color: var(--portfolio-muted); font-size: 14px; }
++.toolkit-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
++.toolkit-list li { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 0; color: var(--ink); font-size: 16px; line-height: 1.5; }
++.toolkit-list li > svg { width: 18px; height: 18px; flex: none; color: var(--portfolio-muted); }
++.footer-contact-details { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 24px; color: var(--portfolio-muted); font-size: 14px; line-height: 1.6; margin: 0 0 24px; }
++.footer-contact-details > a, .footer-contact-details > span { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
++.footer-contact-details a:hover { text-decoration: underline; text-underline-offset: 5px; }
++@media (max-width: 1000px) { .pharmacy-project, .pharmacy-details { gap: 32px; } .about-panel { gap: 40px; } }
++@media (max-width: 900px) { .pharmacy-project { grid-template-columns: minmax(0,1fr); } .pharmacy-system { width: 100%; } .about-panel { grid-template-columns: minmax(0,1fr); } .about-visual.education-panel { max-width: none; } }
+ @media (max-width: 600px) {
+-  .education-panel h3 { font-size: 26px; }
+-  .edu-progress-meta { font-size: 13px; }
+-  .toolkit-groups { gap: 22px 32px; }
+-  .toolkit-list li { font-size: 13px; }
+-  .resume-cta { font-size: 14px; }
+-  .pharmacy-project { padding: 22px 18px; gap: 25px; }
+-  .pharmacy-summary h3 { font-size: 39px; letter-spacing: -1.5px; }
+-  .pharmacy-summary h3 > span { font-size: 14px; }
+-  .pharmacy-project-title { font-size: 14px; line-height: 1.75; }
+-  .pharmacy-facts { gap: 18px; }
+-  .pharmacy-description { font-size: 13px; }
+-  .pharmacy-system { padding: 17px 13px; }
+-  .system-map-heading { gap: 9px; }
+-  .system-map-heading strong { font-size: 17px; }
+-  .system-map-heading div > span { font-size: 7px; letter-spacing: .6px; }
+-  .system-map-label { display: none; }
+-  .system-area { padding: 15px 11px; }
+-  .system-area h4 { font-size: 11px; }
+-  .system-area p { font-size: 10px; }
+-  .system-foundation { font-size: 10px; gap: 8px; }
+-  .pharmacy-details { grid-template-columns: 1fr; gap: 24px; padding-top: 22px; }
+-  .toolkit { grid-template-columns: 1fr; padding: 36px 0; }
+-  .toolkit > .eyebrow { padding-top: 0; }
+-  .footer-contact-details { font-size: 12px; }
+-}
+-@media (prefers-reduced-motion: reduce) {
+-  .cinematic-footer-wrapper.has-profile-details { height: auto; clip-path: none; }
+-  .has-profile-details .cinematic-footer { position: relative; height: auto; min-height: 0; }
++  .pharmacy-project { padding: 28px 0; gap: 32px; }
++  .pharmacy-summary h3 { font-size: 42px; }
++  .pharmacy-summary h3 > span { font-size: 16px; }
++  .pharmacy-project-title, .pharmacy-description { font-size: 15px; }
++  .pharmacy-facts { gap: 18px 28px; }
++  .pharmacy-details { grid-template-columns: minmax(0,1fr); gap: 28px; }
++  .pharmacy-live-note { font-size: 13px; }
++  .about-copy h2 { font-size: 38px; }
++  .toolkit { grid-template-columns: minmax(0,1fr); padding: 28px 0; margin-top: 36px; }
++  .toolkit-heading { max-width: none; }
++  .toolkit-groups { grid-template-columns: 1fr 1fr; gap: 28px; }
++  .toolkit-group:last-child { grid-column: 1 / -1; }
++  .toolkit-group:last-child .toolkit-list { grid-template-columns: 1fr 1fr; }
+ }
+diff --git a/app/ui-motion.css b/app/ui-motion.css
+index 241322c5bec628067bd178c9ece68775792ba3a1..e14a84383250cd8d9e9e572c6e0ebad5c77b605b 100644
+--- a/app/ui-motion.css
++++ b/app/ui-motion.css
+@@ -41,16 +41,12 @@
+   [data-ui-motion=playing] .dialog-close:hover { rotate: 90deg; background: #253658; }
+   [data-ui-motion=playing] .header-contact:hover { translate: 0 -2px; }
+   [data-ui-motion=playing] .horizon-cta:hover > svg { translate: 3px -3px; }
+-  [data-ui-motion=playing] .toolkit-list li:hover { translate: 0 -3px; border-color: #6b7fb8; background-color: #182845; }
+-  [data-ui-motion=playing] .toolkit-list li:hover > svg { rotate: -8deg; scale: 1.1; }
+   [data-ui-motion=playing] .resume-cta:hover > svg { translate: 0 2px; }
+ }
+ [data-ui-motion=playing] :is(.filters button, .menu-toggle, .horizon-menu-button, .horizon-cta, .resume-cta, .dialog-close):active { scale: .96; translate: 0 0; }
+ [data-ui-motion=playing] .project-card:active { scale: .99; translate: 0 0; }
+ [data-ui-motion=playing] .dialog-close { transition: rotate var(--motion-medium) var(--motion-ease), background-color var(--motion-fast), scale var(--motion-fast); }
+ [data-ui-motion=playing] .horizon-cta > svg { transition: translate var(--motion-medium) var(--motion-ease); }
+-[data-ui-motion=playing] .toolkit-list li { transition: translate var(--motion-medium) var(--motion-ease), border-color var(--motion-medium), background-color var(--motion-medium); }
+-[data-ui-motion=playing] .toolkit-list li > svg, [data-ui-motion=playing] .resume-cta > svg { transition: translate var(--motion-medium) var(--motion-ease), rotate var(--motion-medium) var(--motion-ease), scale var(--motion-medium) var(--motion-ease); }
+ 
+ /* Menus and dialogs enter with the same small upward movement as the cards. */
+ [data-ui-motion=playing] .horizon-scene-menu:not([hidden]) { animation: ui-panel-in 260ms var(--motion-ease) both; }
+diff --git a/components/ui/horizon-hero-section.css b/components/ui/horizon-hero-section.css
+index 2110e21b34b5f41a04073005cd045c5f14aa013e..447ed2917b14302853f1b14ce89511df3d06b13a 100644
+--- a/components/ui/horizon-hero-section.css
++++ b/components/ui/horizon-hero-section.css
+@@ -46,7 +46,7 @@
+ .horizon-progress-fill{height:100%;width:100%;background:#bccaff;transform:scaleX(0);transform-origin:left;will-change:transform}
+ .horizon-section-counter{font-family:monospace;font-size:10px;letter-spacing:1px;color:#e5eaff}
+ .horizon-section-counter>span:last-child{color:#7886a0}
+-.horizon-motion-button{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:#b4bfd5;font-size:10px;padding:10px 0;min-height:40px}
++.horizon-motion-button{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:#b4bfd5;font-size:10px;padding:10px 0;min-height:44px}
+ .horizon-motion-button:hover{color:#fff}
+ .horizon-motion-button>svg{display:block;flex-shrink:0}
+ .horizon-hero :focus-visible{outline-color:#c6c9ff}
+diff --git a/components/ui/intro-loader.css b/components/ui/intro-loader.css
+index dabed2efaa03d39816116b891ac446d0c8273416..be8b6290b947b3423770e5300179920360d06f87 100644
+--- a/components/ui/intro-loader.css
++++ b/components/ui/intro-loader.css
+@@ -1,34 +1,49 @@
+ /* Intro sequence. Colours, fonts and easing come from the rest of the site:
+-   night navy, lavender accent, Manrope greeting, and the asterisk from the logo. */
++   night navy, lavender accent, Manrope wordmark, serif-italic accent words, and the asterisk from the logo.
++
++   Ideas borrowed from other portfolios (all re-built from scratch here):
++   - a greeting that cycles through languages, with an accent mark beside it
++   - a counter that moves in chunky steps instead of sliding
++   - a cover that exits with a curved bottom edge, here styled as a planet's horizon to match the hero */
+ 
+ html.is-intro, html.is-intro body { overflow: hidden; }
+ 
+ .intro {
+   --ease: cubic-bezier(.2, .7, .2, 1);
++  --pop: cubic-bezier(.16, 1, .3, 1);
+   --curtain: cubic-bezier(.77, 0, .18, 1);
++  --bulge: 16vh;
+   position: fixed;
+-  inset: 0;
++  top: 0;
++  right: 0;
++  left: 0;
++  bottom: calc(var(--bulge) * -1); /* extends below the screen so the curved edge only shows once the cover starts to lift */
+   z-index: 200;
+-  min-height: 100dvh;
+   overflow: hidden;
+-  padding: max(22px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
++  padding: max(22px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) calc(var(--bulge) + max(22px, env(safe-area-inset-bottom))) max(24px, env(safe-area-inset-left));
++  border-radius: 0 0 50% 50% / 0 0 var(--bulge) var(--bulge);
+   background: var(--paper, #0b1120);
+   color: var(--ink, #eef2ff);
+   font-family: var(--body, Arial, sans-serif);
+   cursor: pointer;
+-  /* a lavender hairline on the lower edge, so the curtain lifts like a horizon line */
+-  box-shadow: 0 1px 0 var(--lavender, #bec8ff), 0 24px 70px -12px #bec8ff55;
++  /* a lavender rim along that curved edge, like light on the limb of a planet */
++  box-shadow: 0 1px 0 var(--lavender, #bec8ff), 0 24px 70px -12px #bec8ff66;
+   will-change: transform;
+ }
+-.intro[data-state="leaving"] { translate: 0 calc(-100% - 140px); transition: translate 950ms var(--curtain) 220ms; }
++.intro[data-state="leaving"] {
++  translate: 0 calc(-100% - 140px);
++  border-bottom-left-radius: 50% 4vh;
++  border-bottom-right-radius: 50% 4vh;
++  transition: translate 1000ms var(--curtain) 220ms, border-radius 1000ms var(--curtain) 220ms;
++}
+ 
+ /* --- Sky ------------------------------------------------------------------- */
+ .intro-dots, .intro-glow { position: absolute; inset: 0; pointer-events: none; }
+ .intro-dots {
+   background-image: radial-gradient(#b9c3e91f .8px, transparent .8px);
+   background-size: 24px 24px;
+-  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 15%, transparent 72%);
+-  mask-image: radial-gradient(ellipse at 50% 50%, #000 15%, transparent 72%);
++  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, #000 15%, transparent 72%);
++  mask-image: radial-gradient(ellipse at 50% 42%, #000 15%, transparent 72%);
+ }
+ .intro-dots::after {
+   content: "";
+@@ -39,43 +54,57 @@ html.is-intro, html.is-intro body { overflow: hidden; }
+   opacity: .5;
+ }
+ .intro:not([data-state="init"]) .intro-dots::after { animation: intro-twinkle 3.4s ease-in-out infinite alternate; }
+-.intro-glow { background: radial-gradient(60vmax 40vmax at 50% 52%, #34428a40, transparent 65%); opacity: 0; }
++.intro-glow { background: radial-gradient(60vmax 40vmax at 50% 46%, #34428a40, transparent 65%); opacity: 0; }
+ .intro:not([data-state="init"]) .intro-glow { animation: intro-fade 1.6s ease-out .1s both; }
+ 
++/* a thin frame around the screen, like a viewfinder */
++.intro-frame { position: absolute; inset: 12px 12px calc(var(--bulge) + 12px); border: 1px solid #1d2a48; border-radius: 16px; pointer-events: none; opacity: 0; }
++.intro:not([data-state="init"]) .intro-frame { animation: intro-fade 1s ease .1s both; }
++
+ /* --- Layout -------------------------------------------------------------------- */
+-.intro-ui {
+-  position: relative;
+-  display: grid;
+-  grid-template-rows: auto 1fr auto;
+-  min-height: calc(100dvh - 44px);
+-  max-width: 1280px;
+-  margin: 0 auto;
+-}
++.intro-ui { position: relative; display: grid; grid-template-rows: auto 1fr auto; height: 100%; max-width: 1280px; margin: 0 auto; padding: 8px 14px 0; }
+ .intro[data-state="leaving"] .intro-ui { opacity: 0; translate: 0 -18px; transition: opacity 380ms ease, translate 520ms var(--ease); }
+ 
+-.intro-top { display: flex; justify-content: space-between; gap: 16px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #aebad7; }
++.intro-top { display: flex; justify-content: space-between; gap: 16px; white-space: nowrap; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #aebad7; opacity: 0; }
+ .intro:not([data-state="init"]) .intro-top { animation: intro-fade .8s ease .15s both; }
+-.intro-top { opacity: 0; }
+ 
+-.intro-center { place-self: center; display: grid; justify-items: center; text-align: center; }
++@media (max-width: 520px) { .intro-top { font-size: 9px; letter-spacing: .2em; } }
++
++/* the greeting and the wordmark share one spot; the greeting leaves as the wordmark arrives */
++.intro-center { place-self: center; display: grid; justify-items: center; align-items: center; text-align: center; width: 100%; }
++.intro-center > * { grid-area: 1 / 1; }
++
++/* --- Greeting ---------------------------------------------------------------- */
++.intro-greet { margin: 0; display: inline-flex; align-items: center; gap: .32em; font-size: clamp(44px, 11vw, 104px); line-height: 1; opacity: 0; translate: 0 0; transition: opacity .3s ease, translate .6s var(--ease); }
++.intro[data-state="greet"] .intro-greet { opacity: 1; }
++.intro[data-state="name"] .intro-greet, .intro[data-state="leaving"] .intro-greet { opacity: 0; translate: 0 -16px; }
++.intro-greet-mark { width: .42em; height: .42em; flex: none; color: var(--lavender, #bec8ff); animation: intro-spin 1.8s linear infinite; }
++.intro-greet-clip { display: inline-block; overflow: hidden; padding: .12em .04em .18em; margin: -.12em -.04em -.18em; }
++.intro-greet-word { display: inline-block; font-family: var(--serif, Georgia, serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; color: #fff; animation: intro-greet-in 360ms var(--pop) both; }
++.intro-greet-word:lang(ja), .intro-greet-word:lang(ko) { font-family: var(--body, Arial, sans-serif); font-style: normal; font-weight: 500; letter-spacing: 0; font-size: .86em; }
++.intro-greet-word:lang(fil) { color: var(--lavender, #bec8ff); }
+ 
+ /* --- Wordmark ---------------------------------------------------------------- */
++.intro-name { display: grid; justify-items: center; gap: clamp(14px, 2.6vw, 28px); }
+ .intro-lockup { display: inline-flex; align-items: center; font: 800 clamp(78px, 22vw, 200px)/1 var(--display, Arial, sans-serif); letter-spacing: -.065em; color: #fff; }
+ .intro-word { display: inline-flex; }
+ /* each letter rises out of its own mask, the same motion as the hero title */
+ .intro-clip { display: inline-block; overflow: hidden; padding: .08em .02em .12em; margin: -.08em -.02em -.12em; }
+ .intro-char { display: inline-block; translate: 0 115%; }
+-.intro:not([data-state="init"]) .intro-char { animation: intro-rise 950ms var(--ease) calc(var(--i) * 75ms + 120ms) both; }
++.intro:is([data-state="name"], [data-state="leaving"]) .intro-char { animation: intro-rise 900ms var(--ease) calc(var(--i) * 75ms + 80ms) both; }
+ 
+ .intro-star { width: .7em; height: .7em; margin-left: .08em; color: var(--lavender, #bec8ff); overflow: visible; }
+ .intro-star path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+-.intro:not([data-state="init"]) .intro-star path { animation: intro-draw 750ms var(--ease) calc(520ms + var(--k) * 110ms) both; }
+-.intro:not([data-state="init"]) .intro-star { animation: intro-turn 1.9s cubic-bezier(.25, .7, .2, 1) .5s both; }
++.intro:is([data-state="name"], [data-state="leaving"]) .intro-star path { animation: intro-draw 700ms var(--ease) calc(380ms + var(--k) * 100ms) both; }
++.intro:is([data-state="name"], [data-state="leaving"]) .intro-star { animation: intro-turn 1.7s cubic-bezier(.25, .7, .2, 1) .3s both; }
++
++.intro-role { margin: 0; font-size: clamp(15px, 2.4vw, 21px); line-height: 1.4; color: #b2bed6; opacity: 0; }
++.intro:is([data-state="name"], [data-state="leaving"]) .intro-role { animation: intro-lift .9s var(--ease) .75s both; }
++.intro-role em { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 1.16em; color: var(--lavender, #bec8ff); }
+ 
+ /* --- Counter, progress, skip ------------------------------------------------------- */
+-.intro-bottom { display: grid; gap: 14px; }
++.intro-bottom { display: grid; gap: 14px; opacity: 0; }
+ .intro:not([data-state="init"]) .intro-bottom { animation: intro-fade .8s ease .25s both; }
+-.intro-bottom { opacity: 0; }
+ .intro-bar { position: relative; height: 1px; overflow: hidden; background: #2d3b59; }
+ .intro-bar i { position: absolute; inset: 0; background: var(--lavender, #bec8ff); transform: scaleX(var(--p, 0)); transform-origin: left; }
+ .intro-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@@ -98,10 +127,13 @@ html.is-intro, html.is-intro body { overflow: hidden; }
+ .intro-skip:focus-visible { outline: 2px solid var(--lavender, #bec8ff); outline-offset: 3px; }
+ 
+ /* --- Keyframes --------------------------------------------------------------------- */
++@keyframes intro-greet-in { from { translate: 0 105%; } to { translate: 0 0; } }
++@keyframes intro-spin { to { rotate: 360deg; } }
+ @keyframes intro-rise { from { translate: 0 115%; } to { translate: 0 0; } }
+ @keyframes intro-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+ @keyframes intro-turn { from { rotate: -135deg; } to { rotate: 0deg; } }
+ @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
++@keyframes intro-lift { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+ @keyframes intro-twinkle { from { opacity: .22; } to { opacity: .7; } }
+ 
+ /* Reduced motion: no intro at all (the component also skips its timers). */
+diff --git a/components/ui/intro-loader.tsx b/components/ui/intro-loader.tsx
+index 7ea61730f90d67400b5523215f18c2b573cf9066..a76dcc5c7a5a364ffd8d2398c238e6d053b7633e 100644
+--- a/components/ui/intro-loader.tsx
++++ b/components/ui/intro-loader.tsx
+@@ -5,23 +5,41 @@ import { profile } from "@/app/lib/portfolio-profile";
+ import "./intro-loader.css";
+ 
+ /* Intro sequence shown before the portfolio.
+-   init     server-rendered cover; waits for fonts so the wordmark never swaps typefaces mid-animation
+-   playing  wordmark rises in, the asterisk draws itself, the counter runs to 100
+-   leaving  content fades, the curtain lifts, and "intro:reveal" tells the hero to start its entrance
+-   done     removed from the page */
+-const COUNT_MS = 2100;   // how long the 000 to 100 counter takes (it waits at 94% until fonts and the page have loaded)
+-const HOLD_MS = 280;     // pause on 100 before the curtain moves
++   init     server-rendered cover; waits for fonts so nothing swaps typeface mid-animation
++   greet    "hello" cycles through languages and lands on Kumusta, with the logo asterisk turning beside it
++   name     the greeting lifts away; "sean" rises in, the asterisk draws itself, the role line appears
++   leaving  content fades, the cover lifts with a curved horizon edge, and "intro:reveal" starts the hero entrance
++   done     removed from the page
++   The counter runs the whole time in chunky steps, and waits at 94% until fonts and the page have loaded. */
++const GREETINGS = [
++  { word: "Hello", lang: "en", ms: 440 },
++  { word: "Hola", lang: "es", ms: 160 },
++  { word: "Bonjour", lang: "fr", ms: 160 },
++  { word: "こんにちは", lang: "ja", ms: 160 },
++  { word: "안녕하세요", lang: "ko", ms: 160 },
++  { word: "Ciao", lang: "it", ms: 160 },
++  { word: "Kumusta", lang: "fil", ms: 600 },
++] as const;
++const GREET_MS = GREETINGS.reduce((total, item) => total + item.ms, 0);
++const NAME_MS = 900;       // how long the wordmark stays after the greetings
++const COUNT_MS = GREET_MS + NAME_MS;
++const COUNT_STEPS = 20;    // the counter moves in 5% jumps instead of sliding
++const HOLD_MS = 220;       // pause on 100 before the cover lifts
+ const LIFT_DELAY_MS = 220; // must match the transition-delay on .intro[data-state="leaving"]
+-const LIFT_MS = 950;     // must match the transition-duration there
+-const MAX_WAIT_MS = 4500; // never hold visitors longer than this on a slow connection
++const LIFT_MS = 1000;      // must match the transition-duration there
++const MAX_WAIT_MS = 4500;  // never hold visitors longer than this on a slow connection
+ 
+-type Phase = "init" | "playing" | "leaving" | "done";
++type Phase = "init" | "greet" | "name" | "leaving" | "done";
+ 
++const [roleLast = "", ...roleFirst] = profile.role.split(" ").reverse();
++const roleLead = roleFirst.reverse().join(" ");
+ const place = profile.location.split(",").slice(-2).map(part => part.trim()).join(", ");
+ const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
++const ASTERISK_PATHS = ["M12 2v20", "M2 12h20", "M4.93 4.93l14.14 14.14", "M19.07 4.93L4.93 19.07"];
+ 
+ export function IntroLoader() {
+   const [phase, setPhase] = useState<Phase>("init");
++  const [greeting, setGreeting] = useState(0);
+   const rootRef = useRef<HTMLDivElement>(null);
+   const countRef = useRef<HTMLSpanElement>(null);
+   const skipRef = useRef<() => void>(() => {});
+@@ -45,8 +63,9 @@ export function IntroLoader() {
+     if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+ 
+     const paint = (progress: number) => {
+-      rootRef.current?.style.setProperty("--p", String(progress));
+-      if (countRef.current) countRef.current.textContent = String(Math.round(progress * 100)).padStart(3, "0");
++      const stepped = progress >= 1 ? 1 : Math.floor(progress * COUNT_STEPS) / COUNT_STEPS;
++      rootRef.current?.style.setProperty("--p", String(stepped));
++      if (countRef.current) countRef.current.textContent = String(Math.round(stepped * 100)).padStart(3, "0");
+     };
+ 
+     const leave = () => {
+@@ -65,10 +84,13 @@ export function IntroLoader() {
+ 
+     const start = () => {
+       if (cancelled || current !== "init") return;
+-      go("playing");
++      go("greet");
++      let at = 0;
++      GREETINGS.forEach((item, index) => { const from = at; later(() => setGreeting(index), from); at += item.ms; });
++      later(() => { if (current === "greet") go("name"); }, GREET_MS);
+       const t0 = performance.now();
+       const tick = (now: number) => {
+-        const eased = easeInOutCubic(Math.min((now - t0) / COUNT_MS, 1));
++        const eased = easeInOutCubic(Math.max(0, Math.min((now - t0) / COUNT_MS, 1)));
+         const progress = ready ? eased : Math.min(eased, 0.94);
+         paint(progress);
+         if (progress >= 1) later(leave, HOLD_MS); else raf = requestAnimationFrame(tick);
+@@ -97,17 +119,27 @@ export function IntroLoader() {
+ 
+   if (phase === "done") return null;
+ 
++  const greet = GREETINGS[greeting] ?? GREETINGS[0];
++
+   return <div ref={rootRef} className="intro" data-state={phase} role="status" aria-label="Loading portfolio" onClick={() => skipRef.current()}>
+     <div className="intro-dots" aria-hidden="true" />
+     <div className="intro-glow" aria-hidden="true" />
++    <div className="intro-frame" aria-hidden="true" />
+     <div className="intro-ui">
+       <div className="intro-top" aria-hidden="true"><span>Portfolio 2026</span><span>{place}</span></div>
+       <div className="intro-center">
+-        <div className="intro-lockup" aria-hidden="true">
+-          <span className="intro-word">{"Hello".split("").map((letter, index) => <span className="intro-clip" key={index}><span className="intro-char" style={{ "--i": index } as CSSProperties}>{letter}</span></span>)}</span>
+-          <svg className="intro-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" focusable="false">
+-            {["M12 2v20", "M2 12h20", "M4.93 4.93l14.14 14.14", "M19.07 4.93L4.93 19.07"].map((d, index) => <path key={d} d={d} pathLength={1} style={{ "--k": index } as CSSProperties} />)}
+-          </svg>
++        <p className="intro-greet" aria-hidden="true">
++          <svg className="intro-greet-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" focusable="false"><path d={ASTERISK_PATHS.join("")} /></svg>
++          <span className="intro-greet-clip"><span className="intro-greet-word" key={greeting} lang={greet.lang}>{greet.word}</span></span>
++        </p>
++        <div className="intro-name">
++          <div className="intro-lockup" aria-hidden="true">
++            <span className="intro-word">{"sean".split("").map((letter, index) => <span className="intro-clip" key={index}><span className="intro-char" style={{ "--i": index } as CSSProperties}>{letter}</span></span>)}</span>
++            <svg className="intro-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" focusable="false">
++              {ASTERISK_PATHS.map((d, index) => <path key={d} d={d} pathLength={1} style={{ "--k": index } as CSSProperties} />)}
++            </svg>
++          </div>
++          <p className="intro-role" aria-hidden="true">{roleLead} <em>{roleLast}.</em></p>
+         </div>
+       </div>
+       <div className="intro-bottom">
+diff --git a/components/ui/motion-footer.css b/components/ui/motion-footer.css
+index 834922289a2cef647fdb58f941889cb15d08e349..8e5734a426637566c9392916a524fb98745dd0bf 100644
+--- a/components/ui/motion-footer.css
++++ b/components/ui/motion-footer.css
+@@ -1,71 +1,48 @@
+-/* Scoped adaptation of the supplied cinematic footer; shares the site's tokens. */
+-.cinematic-footer-wrapper{position:relative;height:max(760px,100svh);width:100%;clip-path:inset(0);isolation:isolate;margin-top:100px;scroll-margin-top:0;color:var(--foreground);font-family:var(--body)}
+-.cinematic-footer{position:fixed;inset:auto 0 0;min-height:760px;height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--background);border-top:1px solid var(--border)}
+-.footer-aurora{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#8997ee20,transparent 62%);animation:footer-breathe 8s ease-in-out infinite alternate}
+-.footer-bg-grid{position:absolute;inset:0;pointer-events:none;background-size:64px 64px;background-image:linear-gradient(to right,#eef2ff05 1px,transparent 1px),linear-gradient(to bottom,#eef2ff05 1px,transparent 1px);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
+-.footer-giant-bg-text{position:absolute;bottom:-.14em;width:100%;text-align:center;font:800 clamp(180px,30vw,560px)/.8 var(--display);letter-spacing:-.065em;color:transparent;-webkit-text-stroke:1px #bec8ff13;background:linear-gradient(#bec8ff14,transparent 90%);background-clip:text;pointer-events:none;user-select:none;white-space:nowrap}
+-.footer-marquee{position:relative;z-index:1;flex-shrink:0;margin-top:48px;width:110%;margin-left:-5%;overflow:hidden;border-block:1px solid var(--border);background:#111b2deb;transform:rotate(-2deg);padding-block:19px}
+-.footer-marquee-track{display:flex;width:max-content;animation:footer-scroll-marquee 40s linear infinite}
+-.footer-marquee-group{display:flex;align-items:center;gap:48px;padding-inline:24px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-foreground);white-space:nowrap}
+-.footer-marquee-star{display:block;flex-shrink:0;color:var(--primary)}
+-.footer-center{position:relative;z-index:1;margin:auto;width:min(960px,100%);padding:42px 24px 28px;text-align:center;display:flex;flex-direction:column;align-items:center}
+-.footer-eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted-foreground);font-size:11px;letter-spacing:.18em;margin:0 0 22px;font-weight:500}
+-.footer-eyebrow>span{width:6px;height:6px;border-radius:50%;background:#b9d8c4}
+-.footer-text-glow{font:500 clamp(62px,6.5vw,108px)/1.04 var(--display);letter-spacing:-.055em;margin:0;color:var(--foreground)}
+-.footer-text-glow em{font-family:var(--serif);font-weight:400;color:var(--primary)}
+-.footer-description{font-size:16px;line-height:1.75;color:var(--muted-foreground);margin:23px 0 30px}
+-.footer-primary-links,.footer-secondary-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%}
+-.footer-glass-pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;border-radius:999px;padding:15px 25px;color:var(--foreground);font-size:15px;font-weight:500;line-height:1.4;background:linear-gradient(145deg,#eef2ff09,#eef2ff03);border:1px solid #bec8ff30;box-shadow:inset 0 1px 1px #eef2ff0d;transition:background .25s,border-color .25s,color .25s;text-decoration:none;cursor:pointer}
+-.footer-glass-pill:hover{background:#bec8ff12;border-color:#bec8ff75}
+-.footer-glass-pill:disabled{cursor:default;opacity:.75}
+-.footer-glass-pill svg{flex-shrink:0}
+-.footer-primary{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);font-weight:600}
+-.footer-primary:hover{background:#d1d8ff;border-color:#d1d8ff}
+-.footer-email-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;max-width:100%;color:var(--muted-foreground);font-size:14px}
+-.footer-email-row a{overflow-wrap:anywhere;text-underline-offset:5px}
+-.footer-email-row a:hover{text-decoration:underline}
+-.footer-email-row button{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--primary)}
+-.footer-email-row button:hover{background:#bec8ff12}
+-.footer-copy-status{margin:0 0 15px;min-height:18px;color:var(--primary);font-size:12px;line-height:1.5}
+-.footer-secondary-links .footer-glass-pill{font-size:12px;padding:10px 19px;min-height:44px;color:var(--muted-foreground)}
+-.footer-credits{position:relative;z-index:1;width:calc(100% - 96px);margin-inline:auto;padding:24px 0 28px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:25px;font-size:12px;color:var(--muted-foreground)}
+-.footer-credits p{margin:0;line-height:1.7}
+-.footer-credits p>span{display:block;font-size:11px}
+-.footer-crafted{display:flex;align-items:center;gap:8px}
+-.footer-crafted strong{font-weight:600;color:var(--foreground)}
+-.footer-heart{color:var(--primary);animation:footer-heartbeat 3s ease-in-out infinite}
+-.footer-back-top{width:48px;height:48px;padding:0;flex-shrink:0}
+-.cinematic-footer-wrapper .footer-aurora,.cinematic-footer-wrapper .footer-marquee-track,.cinematic-footer-wrapper .footer-heart{animation-play-state:paused}
+-.cinematic-footer-wrapper[data-active=true][data-motion=playing] .footer-aurora,.cinematic-footer-wrapper[data-active=true][data-motion=playing] .footer-marquee-track,.cinematic-footer-wrapper[data-active=true][data-motion=playing] .footer-heart{animation-play-state:running}
+-@keyframes footer-breathe{from{opacity:.5;transform:scale(1)}to{opacity:1;transform:scale(1.08)}}
+-@keyframes footer-scroll-marquee{to{transform:translateX(-50%)}}
+-@keyframes footer-heartbeat{0%,30%,100%{transform:scale(1)}15%{transform:scale(1.14)}}
+-/* Normal flow prevents clipped controls on mobile, landscape, and browser zoom. */
+-@media(max-width:800px),(max-height:760px){
+-  .cinematic-footer-wrapper{height:auto;clip-path:none;margin-top:65px}
+-  .cinematic-footer{position:relative;inset:auto;min-height:0;height:auto}
+-  .footer-center{padding:65px 24px 55px}
+-  .footer-text-glow{font-size:clamp(55px,10vw,80px)}
+-  .footer-credits{width:calc(100% - 44px)}
++/* A quiet close: the real contact details take the place of decorative effects. */
++.cinematic-footer-wrapper { position: relative; height: max(870px,100svh); width: 100%; clip-path: inset(0); isolation: isolate; margin-top: 96px; scroll-margin-top: 0; color: var(--ink); font-family: var(--body); }
++.cinematic-footer { position: fixed; inset: auto 0 0; min-height: 870px; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: var(--paper); border-top: 1px solid var(--line); }
++.footer-center { position: relative; margin: auto; width: min(1160px,calc(100% - 112px)); padding: 64px 0 48px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; }
++.footer-headline { width: 100%; }
++.footer-text-glow { margin: 0; color: var(--ink); font: 500 clamp(56px,6.5vw,96px)/1.07 var(--display); letter-spacing: -.03em; }
++.footer-text-glow em { font: inherit; color: var(--lavender); }
++.footer-description { max-width: 60ch; font-size: 17px; line-height: 1.7; color: var(--portfolio-muted); margin: 24px 0 28px; }
++.footer-primary-links, .footer-secondary-links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px 24px; width: 100%; }
++.footer-glass-pill { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; cursor: pointer; }
++.footer-glass-pill:hover { color: var(--lavender); border-color: var(--lavender); }
++.footer-glass-pill:disabled { cursor: default; color: var(--portfolio-muted); }
++.footer-glass-pill svg { flex: none; }
++.footer-primary { padding: 14px 20px; border: 1px solid var(--lavender); border-radius: 4px; background: var(--lavender); color: var(--navy); }
++.footer-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--navy); }
++.footer-email-row { display: flex; align-items: center; justify-content: flex-start; gap: 12px; max-width: 100%; margin-top: 24px; color: var(--ink); }
++.footer-email-row a { display: inline-flex; align-items: center; min-height: 44px; min-width: 0; font-size: clamp(16px,2.2vw,24px); line-height: 1.6; overflow-wrap: anywhere; text-underline-offset: 6px; }
++.footer-email-row a:hover { text-decoration: underline; }
++.footer-email-row button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--lavender); }
++.footer-email-row button:hover { border-color: var(--lavender); }
++.footer-copy-status { margin: 4px 0 8px; min-height: 20px; color: var(--lavender); font-size: 13px; line-height: 1.5; }
++.footer-secondary-links .footer-glass-pill { font-size: 14px; min-height: 44px; padding: 8px 0; border-color: transparent; color: var(--portfolio-muted); }
++.footer-secondary-links .footer-glass-pill:hover { border-color: var(--lavender); color: var(--ink); }
++.footer-credits { position: relative; width: calc(100% - 112px); margin-inline: auto; padding: 24px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 24px; color: var(--portfolio-muted); font-size: 14px; }
++.footer-credits p { margin: 0; line-height: 1.7; }
++.footer-credits p > span { display: block; font-size: 13px; }
++.footer-back-top { width: 48px; height: 48px; padding: 0; flex: none; border: 1px solid var(--line); border-radius: 4px; }
++@media (max-width: 800px), (max-height: 870px) {
++  .cinematic-footer-wrapper { height: auto; clip-path: none; margin-top: 64px; }
++  .cinematic-footer { position: relative; inset: auto; min-height: 0; height: auto; }
++  .footer-center { width: calc(100% - 44px); padding: 64px 0 48px; }
++  .footer-credits { width: calc(100% - 44px); }
+ }
+-@media(max-width:600px){
+-  .footer-marquee{margin-top:32px;padding-block:15px}
+-  .footer-marquee-group{font-size:10px;gap:30px;padding-inline:15px;letter-spacing:.16em}
+-  .footer-center{padding:50px 20px 35px}
+-  .footer-eyebrow{font-size:9px;letter-spacing:.13em}
+-  .footer-text-glow{font-size:clamp(47px,12vw,67px)}
+-  .footer-description{font-size:14px;max-width:280px;margin:20px 0 26px}
+-  .footer-primary-links{gap:12px}
+-  .footer-primary-links .footer-glass-pill{font-size:14px;padding:14px 22px;width:min(290px,100%)}
+-  .footer-email-row{font-size:12px;gap:0}
+-  .footer-copy-status{font-size:11px;max-width:260px}
+-  .footer-credits{flex-wrap:wrap;gap:20px;padding-block:22px;font-size:11px}
+-  .footer-crafted{order:3;width:100%;justify-content:center}
+-  .footer-credits p>span{font-size:10px}
++@media (max-width: 600px) {
++  .footer-center, .footer-credits { width: calc(100% - 36px); }
++  .footer-text-glow { font-size: clamp(42px,11vw,64px); }
++  .footer-description { font-size: 16px; }
++  .footer-primary-links { gap: 14px; }
++  .footer-primary-links .footer-glass-pill { font-size: 14px; }
++  .footer-email-row { gap: 8px; }
++  .footer-email-row a { font-size: clamp(14px,3.8vw,17px); }
++  .footer-secondary-links { gap: 8px 20px; }
+ }
+-@media(prefers-reduced-motion:reduce){
+-  .cinematic-footer-wrapper{height:auto;clip-path:none}
+-  .cinematic-footer{position:relative;inset:auto;height:auto;min-height:0}
+-  .footer-center{padding-block:65px}
+-  .cinematic-footer-wrapper *{animation:none!important;transition:none!important}
++@media (prefers-reduced-motion: reduce) {
++  .cinematic-footer-wrapper { height: auto; clip-path: none; }
++  .cinematic-footer { position: relative; inset: auto; min-height: 0; height: auto; }
++  .cinematic-footer-wrapper * { animation: none!important; transition: none!important; }
+ }
+diff --git a/components/ui/motion-footer.tsx b/components/ui/motion-footer.tsx
+index 412b10943389a945512a8f9595d0776d89d1d521..16329dd29e708ff2793dd3d2404b071fc01ec2ac 100644
+--- a/components/ui/motion-footer.tsx
++++ b/components/ui/motion-footer.tsx
+@@ -1,7 +1,7 @@
+ "use client";
+ 
+ import * as React from "react";
+-import { ArrowUp, ArrowUpRight, Check, Copy, FileText, Heart, Mail, MapPin, Pause, Phone, Play, Sparkle, type LucideIcon } from "lucide-react";
++import { ArrowUp, ArrowUpRight, Check, Copy, MapPin, Pause, Phone, Play } from "lucide-react";
+ import { cn } from "@/lib/utils";
+ import { revealFooterForKeyboard } from "@/app/lib/ui-accessibility";
+ import "./motion-footer.css";
+@@ -31,7 +31,6 @@ function subscribeMotion(callback: () => void) {
+ }
+ const readMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const serverMotion = () => false;
+-const specialties = ["PHP & CodeIgniter", "MySQL", "Front-end development", "Back-end development"];
+ 
+ export interface CinematicFooterProps {
+   className?: string;
+@@ -60,8 +59,6 @@ export function CinematicFooter({ className, id = "contact", name = "Sean Villan
+   const mounted = React.useRef(false);
+   const reducedMotion = React.useSyncExternalStore(subscribeMotion, readMotion, serverMotion);
+   const stopMotion = (paused ?? localPaused) || reducedMotion;
+-  // Decorative only: the real contact links stay in the footer below.
+-  const orbitIcons = [Mail, phone ? Phone : null, resumeHref ? FileText : null, location ? MapPin : null].filter((Icon): Icon is LucideIcon => Icon !== null);
+ 
+   React.useEffect(() => {
+     mounted.current = true;
+@@ -89,10 +86,6 @@ export function CinematicFooter({ className, id = "contact", name = "Sean Villan
+         const context = gsap.context(() => {
+           const media = gsap.matchMedia();
+           media.add("(min-width: 801px) and (min-height: 871px) and (prefers-reduced-motion: no-preference)", () => {
+-            gsap.fromTo(root.querySelector(".footer-giant-bg-text"), { y: 70, scale: .92 }, {
+-              y: 0, scale: 1, ease: "none",
+-              scrollTrigger: { trigger: root, start: "top bottom", end: "bottom bottom", scrub: true },
+-            });
+             // Content never becomes transparent: direct contact links remain usable mid-scroll.
+             gsap.from(root.querySelector(".footer-center"), {
+               y: 36, ease: "none",
+@@ -175,22 +168,8 @@ export function CinematicFooter({ className, id = "contact", name = "Sean Villan
+     if (root) revealFooterForKeyboard(root, event.target, !reducedMotion && window.matchMedia("(min-width: 801px) and (min-height: 871px)").matches);
+   }}>
+     <footer className="cinematic-footer" aria-labelledby={headingId}>
+-      <div className="footer-aurora" aria-hidden="true" />
+-      <div className="footer-bg-grid" aria-hidden="true" />
+-      <div className="footer-giant-bg-text" aria-hidden="true">{name.split(" ")[0].toUpperCase()}</div>
+-      <div className="footer-marquee" aria-hidden="true"><div className="footer-marquee-track">{[0, 1].map(copy => <div className="footer-marquee-group" key={copy}>{specialties.map(item => <React.Fragment key={item}><span>{item}</span><Sparkle className="footer-marquee-star" size={18} fill="currentColor" strokeWidth={0} aria-hidden="true" focusable="false" /></React.Fragment>)}</div>)}</div></div>
+-
+       <div className="footer-center">
+         <div className="footer-headline">
+-          <div className="footer-portal" aria-hidden="true">
+-            <span className="portal-halo" />
+-            <span className="portal-ring" />
+-            <span className="portal-core" />
+-            <span className="portal-orbit">
+-              {orbitIcons.map((Icon, index) => <span className="portal-chip" key={index} style={{ "--a": `${Math.round(35 + (index * 360) / orbitIcons.length)}deg` } as React.CSSProperties}><span><Icon size={18} /></span></span>)}
+-            </span>
+-          </div>
+-          <p className="footer-eyebrow"><span /> OPEN TO CONVERSATIONS</p>
+           <h2 id={headingId} className="footer-text-glow">Have something<br />in <em>mind?</em></h2>
+         </div>
+         <p className="footer-description">{description}</p>
+@@ -210,7 +189,6 @@ export function CinematicFooter({ className, id = "contact", name = "Sean Villan
+ 
+       <div className="footer-credits">
+         <p>© {new Date().getFullYear()} {name}<span>Web developer. Always curious.</span></p>
+-        <div className="footer-crafted">Crafted with <Heart size={15} className="footer-heart" aria-hidden="true" /><span className="sr-only">care</span> by <strong>{name.split(" ")[0]}</strong></div>
+         <MagneticButton as="a" href={topHref} className="footer-back-top" aria-label="Back to top" onClick={event => {
+           if (topHref !== "#top" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+           const top = document.getElementById("top");
+diff --git a/components/ui/pharmacy-project.tsx b/components/ui/pharmacy-project.tsx
+index 943edea166cd56b11961d81b61b4dfbe7a885494..cc47fe8a494a2217b588ae74a349f4d69d28cf5b 100644
+--- a/components/ui/pharmacy-project.tsx
++++ b/components/ui/pharmacy-project.tsx
+@@ -1,7 +1,7 @@
+ "use client";
+ 
+-import { useEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
+-import { ArrowDownToLine, ArrowUpRight, Check, Database } from "lucide-react";
++import { useRef, useState, type ReactElement, type ReactNode } from "react";
++import { ArrowDownToLine, ArrowUpRight, Check, Database, Minus, Plus } from "lucide-react";
+ import { pharmacyProject, profile } from "@/app/lib/portfolio-profile";
+ import "@/app/pharmacy-map.css";
+ 
+@@ -61,24 +61,9 @@ const modules: Module[] = [
+ 
+ export function PharmacyProject() {
+   const [active, setActive] = useState<ModuleId | null>("pos");
+-  const systemRef = useRef<HTMLDivElement>(null);
+   const detailRef = useRef<HTMLDivElement>(null);
+   const current = modules.find(module => module.id === active) ?? null;
+ 
+-  /* One boot-up when the map first scrolls into view; the flow lights only run while it is on screen. */
+-  useEffect(() => {
+-    const element = systemRef.current;
+-    if (!element) return;
+-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) element.dataset.boot = "pending";
+-    const observer = new IntersectionObserver(entries => {
+-      const entry = entries[entries.length - 1];
+-      element.dataset.live = String(entry.isIntersecting);
+-      if (entry.isIntersecting && element.dataset.boot === "pending") element.dataset.boot = "on";
+-    }, { threshold: .3 });
+-    observer.observe(element);
+-    return () => observer.disconnect();
+-  }, []);
+-
+   /* On a phone the detail sits below the whole map: bring it into view only if it is off screen. */
+   const select = (id: ModuleId) => {
+     const next = active === id ? null : id;
+@@ -90,10 +75,10 @@ export function PharmacyProject() {
+     });
+   };
+ 
+-  return <article className="pharmacy-project" aria-labelledby="pharmacy-title" data-scroll-reveal data-spotlight>
++  return <article className="pharmacy-project" aria-labelledby="pharmacy-title" data-scroll-reveal>
+     <div className="pharmacy-summary">
+-      <div className="pharmacy-kicker"><span className="eyebrow">FEATURED TEAM PROJECT</span><span className="project-status"><i aria-hidden="true" />{pharmacyProject.status}</span></div>
+       <h3 id="pharmacy-title">{pharmacyProject.name}<span>Online point of sale & inventory system.</span></h3>
++      <div className="pharmacy-kicker"><span>Team project</span><span className="project-status">{pharmacyProject.status}</span></div>
+       <p className="pharmacy-project-title">{pharmacyProject.title}</p>
+       <dl className="pharmacy-facts"><div><dt>My role</dt><dd>Front-end & back-end web developer</dd></div><div><dt>Development</dt><dd>{pharmacyProject.period} · Ongoing</dd></div></dl>
+       <p className="pharmacy-description">I contributed to the point of sale, inventory, user access, and transaction history features of our team’s pharmacy system, working on the front end and back end. My work also includes database integration, debugging, and improving the interface.</p>
+@@ -101,23 +86,22 @@ export function PharmacyProject() {
+       <p id="pharmacy-live-note" className="pharmacy-live-note">The live system opens to the staff sign-in page.<br />Cashier login — Username: <code>cashier</code> · Password: <code>cashier123</code></p>
+     </div>
+ 
+-    <div className="pharmacy-system" ref={systemRef} aria-label="Pharmacy system map">
+-      <div className="system-map-heading"><span className="pharmacy-cross" aria-hidden="true" /><div><strong>Pharxmaco</strong><span>POINT OF SALE & INVENTORY</span></div><span className="system-map-label">SYSTEM MAP</span></div>
++    <div className="pharmacy-system" aria-label="Pharmacy system map">
++      <div className="system-map-heading"><strong>Inside the project</strong><span className="system-map-label">Pharxmaco</span></div>
+       <p className="system-map-intro">Modules I contributed to. Select one for details.</p>
+ 
+       <div className="pmap-board">
+-        {modules.map(({ id, step, side, row, title, detail, Icon, preview }) => {
++        {modules.map(({ id, title, detail, Icon }) => {
+           const open = active === id;
+-          return <button key={id} type="button" className="pmap-card" data-side={side} data-row={row} data-reveal-detail style={{ "--step": step } as CSSProperties}
++          return <button key={id} type="button" className="pmap-card"
+             aria-expanded={open} aria-controls="pmap-detail" onClick={() => select(id)}>
+             <span className="pmap-card-head">
+               <span className="pmap-icon"><Icon /></span>
+               <span className="pmap-names"><span className="pmap-title" id={`pmap-title-${id}`}>{title}</span><span className="pmap-sub">{detail}</span></span>
+             </span>
+-            <span className="pmap-preview" aria-hidden="true">{preview}</span>
++            <span className="pmap-toggle" aria-hidden="true">{open ? <Minus size={17} /> : <Plus size={17} />}</span>
+           </button>;
+         })}
+-        <span className="pmap-spine" aria-hidden="true"><i className="pmap-dot" /></span>
+         <div className="pmap-foundation">
+           <span className="pmap-foundation-label">Built on</span>
+           <span className="pmap-stack"><b>PHP / CodeIgniter 4</b><i className="pmap-join" aria-hidden="true" /><span className="sr-only"> with </span><b><Database size={14} strokeWidth={1.7} aria-hidden="true" />MySQL</b></span>
+@@ -126,8 +110,8 @@ export function PharmacyProject() {
+ 
+       <div className="pmap-detail" id="pmap-detail" ref={detailRef} role="region" aria-live="polite" aria-labelledby={current ? `pmap-title-${current.id}` : undefined} hidden={!current}>
+         {current && <div className="pmap-detail-body" key={current.id}>
+-          <span className="pmap-icon pmap-detail-icon" aria-hidden="true"><current.Icon /></span>
+           <div><p className="pmap-detail-summary">{current.summary}</p><ul>{current.points.map(point => <li key={point}><Check size={14} strokeWidth={2} aria-hidden="true" />{point}</li>)}</ul></div>
++          <div className="pmap-preview" aria-hidden="true"><span className="pmap-preview-label">Sample data</span>{current.preview}</div>
+         </div>}
+       </div>
+       <p className="system-map-caption">Project overview · {pharmacyProject.period} · previews use sample data</p>
+@@ -139,8 +123,8 @@ export function PharmacyProject() {
+     </figure>}
+ 
+     <div className="pharmacy-details">
+-      <div><span className="eyebrow">MY CONTRIBUTION</span><p>I contributed to POS and sales transactions, inventory and automatic stock updates, authentication and role-based access, and transaction history with return and refund processing.</p><p className="pharmacy-scope">Sales forecasting is part of the wider project scope.</p></div>
+-      <div><span className="eyebrow">TECHNOLOGIES USED</span><div className="project-tags">{pharmacyProject.technologies.map(tool => <span key={tool}>{tool}</span>)}</div></div>
++      <div><h4>My contribution</h4><p>I contributed to POS and sales transactions, inventory and automatic stock updates, authentication and role-based access, and transaction history with return and refund processing.</p><p className="pharmacy-scope">Sales forecasting is part of the wider project scope.</p></div>
++      <div><h4>Technologies used</h4><div className="project-tags">{pharmacyProject.technologies.map(tool => <span key={tool}>{tool}</span>)}</div></div>
+     </div>
+   </article>;
+ }
+diff --git a/components/ui/toolkit.tsx b/components/ui/toolkit.tsx
+index a6d4a44c2c93c6486cb83d7a03e5bf6e1346c668..2443430760a216bec4f5a21486e469cd33f311cc 100644
+--- a/components/ui/toolkit.tsx
++++ b/components/ui/toolkit.tsx
+@@ -29,7 +29,7 @@ function Logo({ name }: { name: Logo }): ReactElement {
+ /** Each chip carries data-reveal-detail="pop": scroll-motion.ts staggers them in about 40ms apart. */
+ export function Toolkit() {
+   return <div className="toolkit" data-scroll-reveal data-reveal-stagger>
+-    <span className="eyebrow" data-reveal-detail>MY DEVELOPMENT TOOLKIT</span>
++    <h3 className="toolkit-heading" data-reveal-detail>My development toolkit</h3>
+     <div className="toolkit-groups">
+       {groups.map(group => <div className="toolkit-group" key={group.id}>
+         <p className="toolkit-group-title" id={`toolkit-${group.id}`}>{group.title}</p>
