@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CS
 import { ArrowDownToLine, ArrowUpRight, ChevronDown } from "lucide-react";
 import { pharmacyProject, profile } from "@/app/lib/portfolio-profile";
 import { PharmacyPreview, projectChapters } from "./pharmacy-preview";
-import { ForecastPreview } from "./forecast-preview";
 import { RealScreens } from "./extra-work";
 
 function useMediaQuery(query: string) {
@@ -149,7 +148,6 @@ export function PharmacyProject({ paused = false }: { paused?: boolean }) {
       <div><h4>Behind the interface</h4><p>I built the system’s POS and sales transactions (cashier shifts, held sales, discounts and receipts), inventory with automatic batch-based stock updates, expiry tracking, quarantine and damaged items, branch inventory and stock transfers, and authentication with admin and cashier roles, login throttling and activity logs. I also built transaction history with refunds, exchanges and stock restoration, a sales forecasting module using Holt’s linear trend, reports with PDF and Excel export, and database backup and restore.</p><p className="work-scope-note">Includes database integration, debugging, and interface improvements.</p></div>
       <div><h4>Technologies used</h4><p className="work-full-stack">{pharmacyProject.technologies.join(" / ")}</p></div>
     </div>
-    <ForecastPreview />
     <RealScreens />
     <section className="work-case-study" aria-labelledby="case-study-title">
       <h4 id="case-study-title">Case study</h4>

@@ -14,7 +14,7 @@ A single-page portfolio that showcases the **Pharxmaco** drugstore POS, inventor
 
 - Scroll-driven 3D hero and intro animation, with a pause button and support for reduced-motion settings
 - Interactive walkthrough of the pharmacy system (point of sale, inventory, transaction history)
-- Sales forecasting preview and a short case study of the project
+- A short case study of the project
 - Responsive layout for desktop and mobile
 - Accessible navigation: skip link, keyboard support, and labelled landmarks
 - Downloadable résumé (PDF)
@@ -43,7 +43,7 @@ npm start
 
 ```text
 app/          Pages, global styles, and helper modules (profile data lives in app/lib/portfolio-profile.ts)
-components/   UI sections (hero, project walkthrough, forecast preview, about, footer)
+components/   UI sections (hero, project walkthrough, about, footer)
 public/       Static files, including the résumé in public/downloads/
 ```
 

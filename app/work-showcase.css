@@ -329,22 +329,6 @@
 }
 .work-project[data-paused=true] *, .work-project[data-paused=true] *::before { animation: none !important; transition: none !important; }
 
-/* Sales forecasting preview */
-.work-forecast { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 56px; align-items: center; border-top: 1px solid #354969; margin-top: 56px; padding-top: 40px; }
-.work-forecast-kicker { display: block; margin-bottom: 14px; color: var(--lavender); font: 600 12px/1.5 var(--body); letter-spacing: .18em; text-transform: uppercase; }
-.work-forecast h4 { margin: 0 0 14px; font: 500 clamp(24px, 3vw, 34px)/1.2 var(--display); }
-.work-forecast-copy p { margin: 0; font-size: 14px; line-height: 1.85; color: #c1cde6; max-width: 52ch; }
-.work-forecast-figure { margin: 0; min-width: 0; }
-.work-forecast-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; padding: 24px; background: #101b31; border: 1px solid #354969; border-radius: 12px; }
-.work-forecast-grid svg { width: 100%; height: auto; display: block; }
-.work-forecast-reorder-title { margin: 0 0 12px; color: var(--lavender); font: 600 11px/1.5 var(--body); letter-spacing: .16em; text-transform: uppercase; }
-.work-forecast-reorder ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.work-forecast-reorder li { display: grid; gap: 2px; padding: 12px 14px; background: #0b1120; border: 1px solid #2d3b59; border-radius: 8px; font-size: 13px; }
-.work-forecast-reorder li strong { font-weight: 600; color: #eef2ff; }
-.work-forecast-reorder li span { color: #b2bed6; font-size: 12px; }
-.work-forecast-reorder li em { font-style: normal; color: var(--lavender); font-size: 12px; }
-.work-forecast-figure figcaption { margin-top: 12px; font-size: 12px; color: #b7c6e2; }
-
 /* Case study */
 .work-case-study { border-top: 1px solid #354969; margin-top: 56px; padding-top: 30px; }
 .work-case-study h4 { margin: 0 0 22px; font: 500 17px/1.4 var(--display); }
@@ -369,10 +353,8 @@
 .more-project-links a { color: var(--lavender); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 1000px) {
-  .work-forecast { grid-template-columns: 1fr; gap: 28px; }
   .work-case-study dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .work-forecast-grid { grid-template-columns: 1fr; padding: 16px; }
   .work-case-study dl { grid-template-columns: 1fr; gap: 22px; }
 }
