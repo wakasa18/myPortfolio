@@ -6,6 +6,7 @@ import { CinematicFooter } from "@/components/ui/motion-footer";
 import { PharmacyProject } from "@/components/ui/pharmacy-project";
 import { MoreProjects } from "@/components/ui/extra-work";
 import { AboutSection } from "@/components/ui/about-section";
+import { BlurReveal } from "@/components/ui/blur-reveal";
 import { Starfield } from "@/components/ui/starfield";
 import { dismissWhenOutside } from "./lib/ui-accessibility";
 import { profile } from "./lib/portfolio-profile";
@@ -83,8 +84,8 @@ export default function Home() {
 
       <section id="work" className="work-section wrap section-space">
         <div className="section-heading work-heading">
-          <h2 data-scroll-reveal>Selected <span className="serif-word">work</span></h2>
-          <p data-scroll-reveal data-reveal-delay="90">My front-end and back-end contributions to our ongoing pharmacy system.</p>
+          <h2><BlurReveal text="Selected" /> <span className="serif-word"><BlurReveal text="work" start={1} /></span></h2>
+          <p><BlurReveal text="My front-end and back-end contributions to our ongoing pharmacy system." start={2} /></p>
         </div>
         <PharmacyProject paused={stopMotion} />
         <MoreProjects />
