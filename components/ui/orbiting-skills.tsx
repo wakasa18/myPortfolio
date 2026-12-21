@@ -7,8 +7,8 @@ import { logos } from "./toolkit";
 interface SkillConfig { id: keyof typeof logos; label: string; orbitRadius: number; size: number; speed: number; phaseShift: number; }
 
 const third = (2 * Math.PI) / 3;
-const inner = { orbitRadius: 100, speed: 1 };
-const outer = { orbitRadius: 180, speed: -0.6 };
+const inner = { orbitRadius: 100, speed: 0.35 };
+const outer = { orbitRadius: 180, speed: -0.2 };
 const skillsConfig: SkillConfig[] = [
   { id: "html", label: "HTML5", size: 40, phaseShift: 0, ...inner },
   { id: "css", label: "CSS3", size: 45, phaseShift: third, ...inner },
@@ -56,12 +56,37 @@ export default function OrbitingSkills() {
     return () => cancelAnimationFrame(frame);
   }, [isPaused]);
 
+  // Full size near the middle of the screen, smaller and fainter as it scrolls away.
+  useEffect(() => {
+    const node = ref.current;
+    const stage = node?.firstElementChild as HTMLElement | null;
+    if (!node || !stage) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = node.getBoundingClientRect();
+      const distance = Math.abs(rect.top + rect.height / 2 - window.innerHeight / 2) / ((window.innerHeight + rect.height) / 2);
+      const away = node.closest('[data-motion="paused"]') ? 0 : Math.min(Math.max((distance - 0.15) / 0.75, 0), 1);
+      stage.style.scale = String(1 - 0.6 * away);
+      stage.style.opacity = String(1 - 0.5 * away);
+    };
+    const request = () => { frame ||= requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+    };
+  }, []);
+
   // Decorative: the Toolkit lists the same tools as text.
   return <div ref={ref} aria-hidden="true" className="w-full flex justify-center mt-14">
     <div className="relative w-[420px] h-[420px] shrink-0 flex items-center justify-center max-[460px]:[zoom:0.72]" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
       <div className="absolute w-56 h-56 rounded-full blur-2xl bg-[radial-gradient(circle,#bec8ff26,transparent_70%)]" />
       <div className="relative z-10 w-20 h-20 box-border rounded-full flex items-center justify-center border border-solid border-[#2d3b59] bg-[#253658] text-[#bec8ff] shadow-[0_0_40px_#bec8ff33]">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="w-9 h-9" style={{ transform: `rotate(${time * 20}deg)` }}><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" /></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="w-9 h-9" style={{ transform: `rotate(${time * 7}deg)` }}><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" /></svg>
       </div>
       <OrbitPath radius={100} />
       <OrbitPath radius={180} dashed />
