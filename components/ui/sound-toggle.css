@@ -1,0 +1,8 @@
+.sound-toggle{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff33;background:#0b1120d9;color:#fff;font-size:11px;cursor:pointer;backdrop-filter:blur(8px)}
+.sound-bars{display:flex;align-items:flex-end;gap:2px;height:12px}
+.sound-bars i{width:2px;height:4px;background:currentColor}
+.sound-toggle[aria-pressed="true"] .sound-bars i{animation:sound-bar .8s ease-in-out infinite alternate}
+.sound-bars i:nth-child(2){animation-delay:-.5s!important}
+.sound-bars i:nth-child(3){animation-delay:-.25s!important}
+@keyframes sound-bar{to{height:12px}}
+@media (prefers-reduced-motion:reduce){.sound-bars i{animation:none!important;height:8px}}
