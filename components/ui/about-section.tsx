@@ -5,7 +5,7 @@ import { ArrowDownToLine } from "lucide-react";
 import { profile } from "@/app/lib/portfolio-profile";
 import { startAboutMotion } from "@/app/lib/about-motion";
 import { Toolkit } from "./toolkit";
-import { OrbitingSkills } from "./orbiting-skills";
+import OrbitingSkills from "./orbiting-skills";
 
 const resumeFormat = profile.resumeHref.split(".").pop()?.toUpperCase() ?? "FILE";
 const [degreeName, degreeField] = profile.degree.split(" in ");
